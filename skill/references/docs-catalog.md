@@ -1,6 +1,6 @@
 # Pawabase docs catalog
 
-Generated from the docs checkout at commit `e446b6a`. Use this only to find a page; the target deployment and installed SDK remain the contract. Paths are relative to [Pawabase docs](https://github.com/Pawabase/pawabase-docs).
+Generated from the docs checkout at commit `ea400b4`. Use this only to find a page; the target deployment and installed SDK remain the contract. Paths are relative to [Pawabase docs](https://github.com/Pawabase/pawabase-docs).
 
 ## activity
 
@@ -62,7 +62,7 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `auth/password-policy.mdx` — Password policy
 - `auth/protect-your-forms.mdx` — Protect your forms
 - `auth/react.mdx` — Auth in React
-- `auth/redirect-urls.mdx` — Redirect URLs
+- `auth/redirect-urls.mdx` — Redirect URLs and email links
 - `auth/roles.mdx` — Roles
 - `auth/sessions.mdx` — Sessions
 - `auth/sign-in-activity.mdx` — Sign-in activity
@@ -96,6 +96,17 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `backups/overview.mdx` — Backups
 - `backups/restore.mdx` — Restore
 
+## builtin
+
+- `builtin/bachs/get-started.mdx` — Get started with Bachs
+- `builtin/bachs/operate.mdx` — Updates, going live and troubleshooting
+- `builtin/bachs/react.mdx` — Settings, events and your own rules
+- `builtin/bachs/rest-api.mdx` — Bachs REST API
+- `builtin/bachs/sdk.mdx` — Bachs in the SDK
+- `builtin/bachs/verification.mdx` — How a payment is verified
+- `builtin/how-they-work.mdx` — How integrations work
+- `builtin/overview.mdx` — Integrations
+
 ## cloud
 
 - `cloud/billing.mdx` — Billing
@@ -103,9 +114,24 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `cloud/plans-and-limits.mdx` — Plans and limits
 - `cloud/team.mdx` — Team
 
+## code
+
+- `code/api.mdx` — Code API
+- `code/apps.mdx` — Apps and projects
+- `code/command-line.mdx` — Command line and CI
+- `code/conditions.mdx` — Conditions
+- `code/deploying.mdx` — Deploying code
+- `code/flows.mdx` — Writing flows
+- `code/language.mdx` — The .pwa language
+- `code/overview.mdx` — Pawabase as code
+- `code/workspace.mdx` — The Code view
+
 ## concepts
 
-- `concepts/how-pawabase-fits-together.mdx` — How Pawabase fits together
+- `concepts/definitions-and-data.mdx` — Definitions and data
+- `concepts/how-pawabase-fits-together.mdx` — How Pawabase works
+- `concepts/projects-and-environments.mdx` — Projects and environments
+- `concepts/request-lifecycle.mdx` — The life of a request
 - `concepts/studio-tour.mdx` — A tour of Studio
 
 ## database
@@ -138,6 +164,13 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `database/troubleshooting.mdx` — Troubleshooting
 - `database/typescript-types.mdx` — TypeScript types
 - `database/write.mdx` — Write records
+- `database/your-own-database.mdx` — Your own database
+
+## developers
+
+- `developers/admin-client.mdx` — Admin client
+- `developers/management-client.mdx` — Management client
+- `developers/overview.mdx` — Developer tools
 
 ## environments
 
@@ -161,6 +194,24 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `guides/realtime-chat.mdx` — A realtime chat
 - `guides/scheduled-jobs.mdx` — Scheduled jobs
 - `guides/signed-in-app.mdx` — Build an app with signed-in users
+
+## integrations
+
+- `integrations/clients.mdx` — Apps, clients and connections
+- `integrations/connected-apps.mdx` — Connected apps
+- `integrations/errors.mdx` — Errors and troubleshooting
+- `integrations/example-app.mdx` — Example: Connect Pawabase to a product
+- `integrations/management-api.mdx` — Management API
+- `integrations/oauth-flow.mdx` — The OAuth flow
+- `integrations/overview.mdx` — Integrations
+- `integrations/personal-tokens.mdx` — Personal access tokens
+- `integrations/platform-apps.mdx` — Platform apps and claim links
+- `integrations/project-api.mdx` — Inside a project
+- `integrations/register-an-app.mdx` — Register an app
+- `integrations/rest-quickstart.mdx` — REST quickstart
+- `integrations/scopes-and-roles.mdx` — Scopes and roles
+- `integrations/sdk.mdx` — Client libraries
+- `integrations/security.mdx` — Security
 
 ## logic
 
@@ -190,6 +241,19 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `mail/template-language.mdx` — Template language
 - `mail/templates.mdx` — Templates
 - `mail/troubleshooting.mdx` — Mail troubleshooting
+
+## mcp
+
+- `mcp/claude-code.mdx` — Claude Code
+- `mcp/claude-desktop.mdx` — Claude Desktop
+- `mcp/codex.mdx` — Codex
+- `mcp/cursor.mdx` — Cursor
+- `mcp/custom-client.mdx` — Build a custom MCP client
+- `mcp/keys.mdx` — API keys and permissions
+- `mcp/overview.mdx` — Connect AI tools with MCP
+- `mcp/self-hosted.mdx` — Self-hosted MCP
+- `mcp/troubleshooting.mdx` — Troubleshoot MCP connections
+- `mcp/vscode.mdx` — VS Code and Copilot
 
 ## policies
 
@@ -224,7 +288,7 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 
 ## quickstarts
 
-- `quickstarts/agent.mdx` — Quickstart: an AI assistant
+- `quickstarts/agent.mdx` — AI assistant
 - `quickstarts/javascript.mdx` — JavaScript
 - `quickstarts/node.mdx` — Node.js
 - `quickstarts/python.mdx` — Python
@@ -276,34 +340,3 @@ Generated from the docs checkout at commit `e446b6a`. Use this only to find a pa
 - `storage/troubleshooting.mdx` — Troubleshooting
 - `storage/upload.mdx` — Upload
 - `storage/urls-and-links.mdx` — Links and URLs
-
-## tools
-
-- `developers/admin-client.mdx` — Admin client
-- `iac/agents.mdx` — Agents, knowledge and connections
-- `iac/buckets.mdx` — Buckets
-- `iac/ci-cd.mdx` — CI/CD with GitHub Actions
-- `iac/commands.mdx` — Commands
-- `iac/emulate.mdx` — Emulate
-- `iac/events.mdx` — Events and schedules
-- `iac/examples.mdx` — Examples
-- `iac/fields.mdx` — Fields
-- `iac/flow-blocks.mdx` — Flow blocks
-- `iac/flows.mdx` — Flows
-- `iac/limits.mdx` — Limits and roadmap
-- `iac/mail-templates.mdx` — Mail templates
-- `iac/overview.mdx` — Infrastructure as code
-- `iac/plan-and-deploy.mdx` — Plan and deploy
-- `iac/policies.mdx` — Policies
-- `iac/project.mdx` — Project files
-- `iac/quickstart.mdx` — Quickstart
-- `iac/relations-and-indexes.mdx` — Relations and indexes
-- `iac/roles.mdx` — Roles
-- `iac/routes.mdx` — Routes
-- `iac/schemas.mdx` — Schemas
-- `iac/secrets-and-env.mdx` — Secrets and env
-- `iac/tables.mdx` — Tables
-- `iac/validate.mdx` — Validate
-- `iac/webhooks.mdx` — Webhooks
-- `developers/management-client.mdx` — Management client
-- `developers/overview.mdx` — Tools

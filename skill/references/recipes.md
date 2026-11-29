@@ -1,7 +1,7 @@
 # Recipes
 
 Complete patterns for the jobs people ask for most. Each one says what to set up in the environment (Studio, the management
-client or `pawabase-iac`), the code, and how to prove it. Names such as `tasks` or `support` are examples: use the project's
+client or `.pwa` code), the code, and how to prove it. Names such as `tasks` or `support` are examples: use the project's
 own. Before copying, confirm every method in the installed package ([source map](source-map.md)).
 
 ## 1. Add Pawabase to an existing project

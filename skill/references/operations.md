@@ -10,7 +10,7 @@ data, users, keys or secrets. A client's key must belong to the environment it n
 | --- | --- | --- |
 | **Studio** | Exploring, designing tables and policies, reading Activity | Every change is audited; schema changes show a migration preview |
 | **Management clients** (secret key, server only) | Scripts, provisioning, CI checks | TypeScript `manage(client, env)` from `@pawabase/client/manage` and `admin(client, env)` from `@pawabase/client/admin`; Python `pb.manage.<area>` and `pb.admin.<area>`. `pb.manage.environment("staging")` re-binds to another environment the key may manage |
-| **`pawabase-iac`** | Definitions reviewed in git | Python declarations; `pawabase validate` (offline), `emulate`, `plan` (reads the real environment), `deploy` (writes). See [platform lifecycle](platform-lifecycle.md) |
+| **`.pwa` code + `pawabase` CLI** | Definitions reviewed in git | The whole environment as `.pwa` files; `pawabase pull`, `plan` (changes nothing), `deploy`, `install`, `rollback`. See [platform lifecycle](platform-lifecycle.md) |
 
 ```python
 pb = Pawabase(url, os.environ["PAWABASE_SECRET_KEY"], project=project, environment="staging")
@@ -52,4 +52,4 @@ steps. Reproduce as the intended caller first; use a secret key only as a contro
 runtime's `ARCHITECTURE.md`, route modules and tests are the source, not guesses about service boundaries.
 
 Docs: `environments/overview.mdx`, `environments/promote.mdx`, `developers/management-client.mdx`, `developers/admin-client.mdx`,
-`iac/overview.mdx`, `activity/overview.mdx`, `backups/overview.mdx`.
+`code/overview.mdx`, `activity/overview.mdx`, `backups/overview.mdx`.

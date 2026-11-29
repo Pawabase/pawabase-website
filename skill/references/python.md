@@ -82,8 +82,8 @@ except ForbiddenError as error:
 ## Not in this package
 
 There is no function kit any more: Pawabase does not run uploaded functions. Put server logic in flows, custom routes,
-schedules and jobs, or in your own service that calls Pawabase. Versioned definitions as code are the separate `pawabase-iac`
-package (`validate`, `plan`, `deploy`); it is not this client.
+schedules and jobs, or in your own service that calls Pawabase. Versioned definitions as code are `.pwa` files, deployed with the separate
+`pawabase` command line tool (https://github.com/Pawabase/pawabase-cli); it is not this client.
 
 Verified in the package source (`pawabase/client.py`, `data.py`, `auth.py`, `storage.py`, `realtime.py`, `ai.py`,
 `callables.py`, `captcha.py`, `manage/`, `admin.py`, `errors.py`). Read `help()` on the installed object for exact arguments.
