@@ -1,18 +1,19 @@
 import type { ReactNode } from "react";
 
-import { InnerRails, Rule, Sky } from "@/components/home/Home";
+import { InnerRails, Rule } from "@/components/home/Home";
 import { Closing } from "@/components/home/Sections";
 import { Footer } from "@/components/landing/Footer";
 import { ScrollMotion } from "@/components/landing/ScrollMotion";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { SiteNav } from "./SiteNav";
+import "../product/frame.css";
 import "./page.css";
 
 /*
- * The frame every page outside the home and product pages uses: the home page's shell between its rails, a sky
- * hero with the site navigation, bands of content that each open on a bleeding rule, the closing band if wanted,
- * and the footer.
+ * The frame every page outside the home and product pages uses: the home page's shell between its rails, the
+ * product pages' hero (the home hero's lighter surface, handing over with its stepped foot) with the site navigation,
+ * bands of content that each open on a bleeding rule, the closing band if wanted, and the footer.
  */
 
 export function SitePage({ title, description, closing = true, children }: { title: string; description: string; closing?: boolean; children: ReactNode }) {
@@ -33,11 +34,10 @@ export function SitePage({ title, description, closing = true, children }: { tit
   );
 }
 
-/** A page's opening: the sky and the navigation, a two-part headline (the second part in orange), a line, actions. */
-export function PageHero({ title, quiet, line, note, compact = false, children }: { title: string; quiet?: string; line?: string; note?: string; compact?: boolean; children?: ReactNode }) {
+/** A page's opening on the hero surface: the navigation, a two-part headline (the second part quiet, as on the home page), a line, actions, and an optional picture under them. */
+export function PageHero({ title, quiet, line, note, compact = false, picture, children }: { title: string; quiet?: string; line?: string; note?: string; compact?: boolean; picture?: ReactNode; children?: ReactNode }) {
   return (
     <section className={`ix-hero sp-hero ${compact ? "compact" : ""}`} aria-labelledby="page-title" data-plain="">
-      <Sky seed={31} />
       <SiteNav />
       <div className="sp-hero-copy">
         <h1 id="page-title" data-reveal="up">
@@ -48,6 +48,7 @@ export function PageHero({ title, quiet, line, note, compact = false, children }
         {note && <p className="sp-note" data-reveal="up">{note}</p>}
         {children && <div className="sp-hero-actions" data-reveal="up">{children}</div>}
       </div>
+      {picture && <div className="sp-hero-picture" data-reveal="up">{picture}</div>}
     </section>
   );
 }

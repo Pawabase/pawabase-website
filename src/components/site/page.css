@@ -4,13 +4,15 @@
  */
 
 /* ── hero ── */
-.sp-hero { min-height: min(560px, 82svh); }
-.sp-hero.compact { min-height: 0; }
-.sp-hero-copy { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 72px 24px 88px; text-align: center; }
-.sp-hero.compact .sp-hero-copy { padding: 64px 24px 72px; }
+.sp-hero { display: flex; flex-direction: column; }
+.sp-hero-copy { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: clamp(56px, 7vw, 96px) 24px clamp(48px, 6vw, 80px); text-align: center; }
+.sp-hero.compact .sp-hero-copy { padding: 56px 24px 64px; }
 .sp-hero-copy h1 { margin: 0; max-width: 18ch; font-size: clamp(40px, 5.6vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; color: var(--ix-text); text-wrap: balance; }
 .sp-hero-copy h1 span { display: block; }
-.sp-hero-copy h1 .hot { color: var(--ix-orange); }
+/* the second line is quiet, as on the home page */
+.sp-hero-copy h1 .hot { color: rgba(252, 248, 245, 0.42); }
+/* a picture under the words, cut by the hero's foot like the product pages' */
+.sp-hero-picture { display: flex; justify-content: center; width: min(100% - 48px, 1040px); margin: 0 auto -8px; }
 .sp-hero-copy p { margin: 22px 0 0; max-width: 58ch; font-size: 17px; line-height: 1.6; color: var(--ix-muted); text-wrap: balance; }
 .sp-hero-copy p.sp-note { margin-top: 10px; font: 12.5px var(--ix-mono); color: var(--ix-faint); }
 .sp-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 32px; }
@@ -94,6 +96,7 @@
 .sp-reader hr { margin: 32px 0; border: 0; border-top: 1px dashed var(--ix-dash); }
 
 /* ── a company page's closing call ── */
+.sp-cta-line { margin: 18px 0 0; max-width: 52ch; font-size: 17px; line-height: 1.6; color: var(--ix-muted); text-wrap: balance; }
 .sp-cta { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .sp-cta p { margin: 16px 0 0; max-width: 52ch; font-size: 17px; line-height: 1.65; }
 

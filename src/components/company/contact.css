@@ -1,0 +1,72 @@
+/*
+ * The contact page (pages/company/Contact.tsx), in the product pages' frame: a note being written in the hero; the ways to reach us
+ * as touching cells in one card, each with its address in a mono field; the topics as ruled rows; the questions below.
+ */
+
+/* ── the hero's note: a message window on the bento's dark card ── */
+.ct-note { width: min(100%, 620px); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.07); border-bottom: 0; border-radius: 16px 16px 0 0;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #1d1d21 0%, #18181b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 40px 80px -40px rgba(0, 0, 0, 0.8); text-align: left; }
+.ct-note-bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: rgba(252, 248, 245, 0.5); font-size: 12.5px; }
+.ct-dots { display: flex; gap: 6px; }
+.ct-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(252, 248, 245, 0.12); }
+.ct-note dl { margin: 0; }
+.ct-note dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; height: 42px; padding: 0 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.ct-note dt { color: rgba(252, 248, 245, 0.4); font-size: 13px; }
+.ct-note dd { margin: 0; overflow: hidden; color: rgba(252, 248, 245, 0.82); font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.ct-note dd b { display: inline-flex; padding: 3px 10px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; background: rgba(255, 255, 255, 0.04); font: 500 12.5px var(--ix-mono); color: #fcf8f5; }
+.ct-note-body { padding: 20px 20px 8px; }
+.ct-note-body p { margin: 0 0 10px; color: rgba(252, 248, 245, 0.72); font-size: 14.5px; line-height: 1.6; }
+.ct-note-body i { display: block; height: 8px; margin: 14px 0 0; border-radius: 4px; background: rgba(252, 248, 245, 0.07); }
+.ct-note-body i.s { width: 58%; }
+.ct-note-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 26px; }
+.ct-send { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 8px; background: #fcf8f5; color: #101315; font-size: 13px; font-weight: 600; }
+.ct-reply { display: inline-flex; align-items: center; gap: 8px; color: rgba(252, 248, 245, 0.45); font: 12px var(--ix-mono); }
+.ct-reply i { width: 6px; height: 6px; border-radius: 50%; background: var(--ix-orange); box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.5); }
+.motion-enabled .ct-reply i { animation: ct-ping 2.4s ease-out infinite; }
+@keyframes ct-ping { 70%, 100% { box-shadow: 0 0 0 7px rgba(255, 106, 0, 0); } }
+
+/* the matte tile the site uses for icons */
+.ct-tile { display: grid; flex: none; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 11px;
+  background: linear-gradient(180deg, #2a2a2f 0%, #202024 100%); color: rgba(252, 248, 245, 0.72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09); }
+
+/* ── the ways to reach us: touching cells divided by fine lines ── */
+.ct-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ct-channel { display: flex; flex-direction: column; gap: 18px; padding: 28px 28px 26px; }
+.ct-channel + .ct-channel { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.ct-channel-head { display: flex; align-items: center; gap: 14px; }
+.ct-channel h3 { margin: 0; color: #f4f4f5; font-size: 17px; font-weight: 550; letter-spacing: -0.01em; }
+.ct-tag { margin-left: auto; padding: 3px 9px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; color: rgba(252, 248, 245, 0.5); font: 11.5px var(--ix-mono); white-space: nowrap; }
+.ct-field { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 6px 0 14px; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 10px; background: rgba(0, 0, 0, 0.28); }
+.ct-field code { flex: 1; min-width: 0; overflow: hidden; color: #f4f4f5; font: 13.5px var(--ix-mono); white-space: nowrap; text-overflow: ellipsis; }
+.ct-field button { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04); color: rgba(252, 248, 245, 0.7); font: inherit; font-size: 12.5px; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.ct-field button:hover { border-color: rgba(255, 255, 255, 0.16); color: #fcf8f5; }
+.ct-field button:focus-visible, .ct-open:focus-visible, .ct-topics a:focus-visible { outline: 2px solid var(--ix-orange); outline-offset: 3px; }
+.ct-channel p { margin: 0; color: #8b8b94; font-size: 14.5px; line-height: 1.6; }
+.ct-open { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: #f4f4f5; font-size: 14px; font-weight: 550; text-decoration: none; transition: color 0.2s ease; }
+.ct-open:hover { color: var(--ix-orange); }
+.ct-open svg { transition: transform 0.2s ease; }
+.ct-open:hover svg { transform: translateX(3px); }
+
+/* ── the topics: ruled rows, each one an email ── */
+.ct-topics ul { margin: 0; padding: 6px 0; list-style: none; }
+.ct-topics li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ct-topics a { display: flex; align-items: center; gap: 18px; padding: 18px 28px; color: inherit; text-decoration: none; transition: background-color 0.2s ease; }
+.ct-topics a:hover { background: rgba(255, 255, 255, 0.025); }
+.ct-topic { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.ct-topic b { color: #f4f4f5; font-size: 15.5px; font-weight: 550; }
+.ct-topic span { color: #8b8b94; font-size: 14px; line-height: 1.5; }
+.ct-go { display: inline-flex; flex: none; align-items: center; gap: 8px; color: rgba(252, 248, 245, 0.55); font-size: 13.5px; font-weight: 550; transition: color 0.2s ease; }
+.ct-topics a:hover .ct-go { color: var(--ix-orange); }
+.ct-go svg { transition: transform 0.2s ease; }
+.ct-topics a:hover .ct-go svg { transform: translateX(3px); }
+
+@media (max-width: 900px) {
+  .ct-channels { grid-template-columns: minmax(0, 1fr); }
+  .ct-channel + .ct-channel { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .ct-topics a { flex-wrap: wrap; padding: 16px 20px; }
+  .ct-go { width: 100%; padding-left: 56px; }
+  .ct-note dl > div { grid-template-columns: 60px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ct-reply i { animation: none !important; } }

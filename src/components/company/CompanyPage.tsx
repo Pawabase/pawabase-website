@@ -5,8 +5,8 @@ import { Rule } from "@/components/home/Home";
 import { PageHero, SitePage } from "@/components/site/SitePage";
 
 /*
- * The company pages (about, careers, contact, blog) in the home page's system: the sky hero with the site navigation,
- * bands of content between the rails, and a closing call on the hero's sky.
+ * The company pages (about, careers, contact, blog) in the home page's system: the product pages' hero with the site
+ * navigation, bands of content between the rails, and a closing call.
  */
 
 export const COMPANY_EMAIL = "hello@pawabase.com";
@@ -19,11 +19,12 @@ export function CompanyShell({ title, description, children }: { title: string; 
   );
 }
 
-/** The opening: a two-part headline (the second part in orange), a line and actions. ``label`` and ``icon`` are kept for callers but not shown. */
+/** The opening: a two-part headline (the second part quiet), a line and actions. ``label`` and ``icon`` are kept for callers but not shown. */
 export function CompanyHero({
   title,
   quiet,
   description,
+  picture,
   children,
 }: {
   label?: string;
@@ -31,10 +32,11 @@ export function CompanyHero({
   quiet?: string;
   description: string;
   icon?: IconName;
+  picture?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <PageHero title={title} quiet={quiet} line={description}>
+    <PageHero title={title} quiet={quiet} line={description} picture={picture}>
       {children}
     </PageHero>
   );
@@ -68,30 +70,16 @@ export function ArrowLink({ href, children, external }: { href: string; children
   );
 }
 
-/** The closing call, on the hero's sky. */
+/** The closing call, in the home page's closing manner: the silver line, a quiet second line, one action. */
 export function CompanyCta({ title, description, href, label }: { title: string; description: string; href: string; label: string }) {
   return (
-    <section className="ix-section ix-closing-band" aria-label={title} data-plain="">
-      <Rule />
-      <div className="ix-closing-sky" aria-hidden="true">
-        <svg className="ix-clouds" preserveAspectRatio="none">
-          <filter id="sp-cta-clouds" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.0034 0.006" numOctaves="5" seed="7" />
-            <feColorMatrix values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 0.89  0 0 0 1.35 -0.62" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#sp-cta-clouds)" />
-        </svg>
-      </div>
-      <div className="ix-closing" data-reveal="up">
-        <div>
-          <h2>{title}</h2>
-          <p style={{ margin: "14px 0 0", maxWidth: "52ch", fontSize: 17, lineHeight: 1.6, color: "var(--ix-muted)" }}>{description}</p>
-        </div>
-        <div className="ix-closing-actions">
-          <a href={href} className="btn btn-light btn-lg">
-            {label} <Icon name="arrowRight" size={16} />
-          </a>
-        </div>
+    <section className="ix-section ix-closing" aria-label={title} data-plain="">
+      <h2 data-reveal="up">{title}</h2>
+      <p className="sp-cta-line" data-reveal="up">{description}</p>
+      <div className="ix-closing-actions" data-reveal="up">
+        <a href={href} className="btn btn-light btn-lg">
+          {label} <Icon name="arrowRight" size={16} />
+        </a>
       </div>
     </section>
   );
