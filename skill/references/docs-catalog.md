@@ -1,6 +1,6 @@
 # Pawabase docs catalog
 
-Generated from the docs checkout at commit `ea400b4`. Use this only to find a page; the target deployment and installed SDK remain the contract. Paths are relative to [Pawabase docs](https://github.com/Pawabase/pawabase-docs).
+Generated from the docs checkout at commit `e63b86e`. Use this only to find a page; the target deployment and installed SDK remain the contract. Paths are relative to [Pawabase docs](https://github.com/Pawabase/pawabase-docs).
 
 ## activity
 
@@ -10,6 +10,22 @@ Generated from the docs checkout at commit `ea400b4`. Use this only to find a pa
 - `activity/overview.mdx` — Activity
 - `activity/requests.mdx` — Requests, routes and traces
 - `activity/status-page.mdx` — Status page
+
+## admin
+
+- `admin/backup-and-privacy.mdx` — Backups and privacy
+- `admin/insight.mdx` — Events and statistics
+- `admin/invitations.mdx` — Invitations
+- `admin/machines.mdx` — Machines
+- `admin/management-client.mdx` — Management client
+- `admin/organizations.mdx` — Organizations
+- `admin/overview.mdx` — Admin client
+- `admin/recipes.mdx` — Recipes
+- `admin/roles-and-permissions.mdx` — Roles and permissions
+- `admin/sessions-and-devices.mdx` — Sessions and devices
+- `admin/setup.mdx` — Set it up
+- `admin/sso.mdx` — Company logins
+- `admin/users.mdx` — Users
 
 ## ai
 
@@ -117,13 +133,33 @@ Generated from the docs checkout at commit `ea400b4`. Use this only to find a pa
 ## code
 
 - `code/api.mdx` — Code API
-- `code/apps.mdx` — Apps and projects
+- `code/apps.mdx` — Apps
+- `code/ci.mdx` — CI
 - `code/command-line.mdx` — Command line and CI
 - `code/conditions.mdx` — Conditions
-- `code/deploying.mdx` — Deploying code
-- `code/flows.mdx` — Writing flows
-- `code/language.mdx` — The .pwa language
+- `code/declarations.mdx` — Declarations
+- `code/deploying.mdx` — Deploying
+- `code/errors.mdx` — Errors and warnings
+- `code/files.mdx` — Files and layout
+- `code/flow-blocks.mdx` — Every block
+- `code/flow-control.mdx` — Branches and loops
+- `code/flow-data.mdx` — Reading and writing data
+- `code/flow-recipes.mdx` — Flow recipes
+- `code/flow-starts-and-answers.mdx` — Starts and answers
+- `code/flows.mdx` — Flows
+- `code/how-it-works.mdx` — How it works
 - `code/overview.mdx` — Pawabase as code
+- `code/quickstart.mdx` — Quickstart
+- `code/reference/access.mdx` — Access
+- `code/reference/ai.mdx` — AI
+- `code/reference/api-and-events.mdx` — APIs and events
+- `code/reference/data.mdx` — Data
+- `code/reference/operations.mdx` — Operations
+- `code/reference/storage-mail-realtime.mdx` — Storage, mail and realtime
+- `code/seeds.mdx` — Seeds
+- `code/syntax.mdx` — Syntax
+- `code/troubleshooting.mdx` — Troubleshooting
+- `code/variables.mdx` — Variables
 - `code/workspace.mdx` — The Code view
 
 ## concepts
@@ -165,12 +201,6 @@ Generated from the docs checkout at commit `ea400b4`. Use this only to find a pa
 - `database/typescript-types.mdx` — TypeScript types
 - `database/write.mdx` — Write records
 - `database/your-own-database.mdx` — Your own database
-
-## developers
-
-- `developers/admin-client.mdx` — Admin client
-- `developers/management-client.mdx` — Management client
-- `developers/overview.mdx` — Developer tools
 
 ## environments
 
