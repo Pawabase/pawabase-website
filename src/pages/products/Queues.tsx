@@ -1,103 +1,56 @@
-import { useState } from "react";
-
-import { Icon } from "@/components/Icon";
-import { SectionHead } from "@/components/home/Home";
-import { ProductFrame, useTicker } from "@/components/product/ProductFrame";
-import { StackArt } from "@/components/product/objects";
-import { ProductHero } from "@/components/product/sections";
-
-import "./queues.css";
-
-/*
- * Queues, told through one job that will not give up. The hero is a stack of jobs. Then: retries as a track whose gaps grow, a job
- * hopping along it; a departures board of what runs next; and a failed job you can run again. Nothing here appears on another
- * product page.
- */
-
-const WAITS = [1, 2, 4, 8];
-
-function Backoff() {
-  const at = useTicker(1200, WAITS.length + 1) % (WAITS.length + 2);
-  return (
-    <section className="ix-section" aria-labelledby="qu-backoff-title" data-plain="">
-      <SectionHead id="qu-backoff-title" title="It tries again, and waits a little longer each time" lead="When a job fails, it waits before trying again, longer after each failure, so a struggling service gets room to recover. Retries survive restarts." />
-      <div className="qu-track" data-reveal="up" aria-hidden="true">
-        <span className={`qu-stop ${at >= 0 ? "past" : ""}`}><i />Try 1</span>
-        {WAITS.map((wait, i) => (
-          <span key={wait} className="qu-leg" style={{ flexGrow: wait }}>
-            <span className="qu-gap"><em>waits {wait}×</em></span>
-            <span className={`qu-stop ${at > i ? "past" : ""} ${i === WAITS.length - 1 ? "end" : ""}`}><i />{i === WAITS.length - 1 ? "Done" : `Try ${i + 2}`}</span>
-          </span>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const BOARD: [string, string, string][] = [
-  ["09:00", "WEEKLY DIGEST", "MONDAYS"],
-  ["12:00", "SYNC CUSTOMERS", "HOURLY"],
-  ["00:00", "NIGHTLY REPORT", "NIGHTLY"],
-  ["03:30", "CLEAN UP FILES", "DAILY"],
-];
-
-function Flap({ text, width }: { text: string; width: number }) {
-  return <span className="qu-flaps">{text.padEnd(width).split("").map((ch, i) => <i key={i}>{ch}</i>)}</span>;
-}
-
-function Board() {
-  return (
-    <section className="ix-section ix-band" aria-labelledby="qu-board-title" data-plain="">
-      <SectionHead id="qu-board-title" title="Next departures" lead="Run work every hour, every night, or on any timetable you write. Schedules live with your project, not in a crontab on some server." />
-      <div className="qu-board" data-reveal="up" aria-hidden="true">
-        <div className="qu-board-head"><span>Time</span><span>Job</span><span>Repeats</span></div>
-        {BOARD.map(([time, job, repeat]) => (
-          <div key={job} className="qu-board-row"><Flap text={time} width={5} /><Flap text={job} width={14} /><em>{repeat}</em></div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Again() {
-  const [fixed, setFixed] = useState(false);
-  return (
-    <section className="ix-section" aria-labelledby="qu-again-title" data-plain="">
-      <SectionHead id="qu-again-title" title="Nothing fails quietly" lead="A job that runs out of tries is kept with the reason it failed. Fix the cause, then run it again, one job or all of them." />
-      <div className="qu-again" data-reveal="up">
-        <div className={`qu-job ${fixed ? "fixed" : ""}`}>
-          <header><span className="qu-icon"><Icon name="queues" size={18} variant="Linear" /></span><b>Sync customer</b><em>{fixed ? "Completed" : "Failed after 4 tries"}</em></header>
-          <p>{fixed ? "Ran again and finished in 1.2 s." : "The CRM didn't answer in time."}</p>
-          <button type="button" className="btn btn-light btn-sm" onClick={() => setFixed(!fixed)}>{fixed ? "Show the failure again" : "Run again"}</button>
-        </div>
-        <ul className="qu-why">
-          <li><b>The reason, in words</b><span>What went wrong on the last try.</span></li>
-          <li><b>Every try</b><span>When each one ran and how it ended.</span></li>
-          <li><b>Run all failed</b><span>Once a service is back, send every failed job again.</span></li>
-        </ul>
-      </div>
-    </section>
-  );
-}
+import { Points, ProductArticle } from "@/components/product/Article";
 
 export default function QueuesPage() {
   return (
-    <ProductFrame
+    <ProductArticle
       name="Queues"
-      description="Background jobs with durable retries, schedules, and failed jobs you can see and run again."
-      hero={
-        <ProductHero
-          title="Work that doesn't"
-          quiet="make people wait."
-          lead="Move slow work into the background, retry what fails, and run jobs on a schedule."
-          art={<StackArt />}
-          notes={["Retries that survive restarts", "Schedules", "Run again in one click"]}
-        />
-      }
-    >
-      <Backoff />
-      <Board />
-      <Again />
-    </ProductFrame>
+      title="Background Jobs and Queues with Retries | Pawabase"
+      description="Background jobs with durable retries and schedules, plus failed jobs you can see, inspect and run again."
+      heading="Work that happens after the request"
+      lead={<p>Some work shouldn't make people wait: sending mail, calling a slow service, building a report. Hand it to a background job, answer at once, and let Pawabase run it, retry it and keep it if it fails.</p>}
+      docs="/automation/jobs"
+      related={["Flows", "Webhooks", "Observability"]}
+      sections={[
+        {
+          title: "Background jobs",
+          body: (
+            <p>Any flow can start another flow as a background job, now or after a delay, with one step. The job runs on its own and the request that started it answers straight away. There is no queue to set up and no worker to deploy: Pawabase runs the workers.</p>
+          ),
+        },
+        {
+          title: "Retries that give a service room",
+          body: (
+            <p>When a job fails it is tried again, waiting a little longer after each failure, so a struggling service gets room to recover instead of being hammered. Retries survive restarts, and every attempt is in the run history with its error.</p>
+          ),
+        },
+        {
+          title: "Nothing fails quietly",
+          body: (
+            <p>A job that runs out of attempts isn't lost. It waits in the failed list with the reason it failed. Read the error, fix the cause, then run it again: one job, or every job that failed for the same reason. You can also set an alarm on failed jobs, so someone hears about it before a customer does.</p>
+          ),
+        },
+        {
+          title: "Schedules",
+          body: (
+            <>
+              <p>Schedules start work on their own: every night at 01:00 in your time zone, every five minutes, the first of the month.</p>
+              <Points
+                items={[
+                  ["Cron or an interval", "each schedule reads its cron expression in the time zone you give it."],
+                  ["No overlap", "skip a run while the previous one is still working."],
+                  ["Catch up", "run once for a time that was missed while nothing was running."],
+                  ["Run now", "start a scheduled flow by hand from Studio to try it."],
+                ]}
+              />
+            </>
+          ),
+        },
+      ]}
+      questions={[
+        ["What happens when a job fails?", "It's retried with a growing wait. If it keeps failing it waits in the failed list with its error, ready to run again."],
+        ["Can a schedule use my time zone?", "Yes. Each schedule reads its cron expression in the time zone you give it."],
+        ["How do I start a job?", "From any flow, with one step that runs another flow in the background, now or after a delay."],
+      ]}
+    />
   );
 }

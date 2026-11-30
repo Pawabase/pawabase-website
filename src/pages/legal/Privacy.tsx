@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           <li><strong>Portability:</strong> Request a copy of your data in a structured, machine-readable format.</li>
           <li><strong>Opt-out:</strong> Unsubscribe from marketing communications or object to certain processing.</li>
         </ul>
-        <p>To exercise these rights, please contact us at <a href="mailto:hello@pawabase.com">hello@pawabase.com</a>.</p>
+        <p>To exercise these rights, please contact us at <a href="mailto:teams@pawabase.com">teams@pawabase.com</a>.</p>
       </section>
 
       <section>
@@ -118,7 +118,7 @@ export default function PrivacyPage() {
         <h2>11. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us:</p>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:hello@pawabase.com">hello@pawabase.com</a></li>
+          <li><strong>Email:</strong> <a href="mailto:teams@pawabase.com">teams@pawabase.com</a></li>
           <li><strong>Website:</strong> <a href="https://pawabase.com">https://pawabase.com</a></li>
         </ul>
       </section>

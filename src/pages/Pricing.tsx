@@ -15,7 +15,7 @@ import "./pricing.css";
  * Numbers come from Cloud's price list (usePlans, with the bundled copy in components/pricing/catalog.json).
  */
 
-const SALES = "hello@pawabase.com";
+const SALES = "teams@pawabase.com";
 
 /** The opening: a short headline, the currency, then the plans themselves, with Enterprise under them. */
 function Hero() {

@@ -1,75 +1,52 @@
-import { ProductFrame, Questions } from "@/components/product/ProductFrame";
-import { ChipsArt, GlyphArt, RelayArt, RingArt, RowsArt, TimelineArt } from "@/components/product/objects";
-import { Bento, Compare, Pipeline, ProductHero, Tour } from "@/components/product/sections";
-
-/* Webhooks: a signed event on a wire as the hero; in and out side by side; the path of an outgoing event; a tour of routing,
-   retries and signatures; inbound as a bento; questions. */
+import { Points, ProductArticle } from "@/components/product/Article";
 
 export default function WebhooksPage() {
   return (
-    <ProductFrame
+    <ProductArticle
       name="Webhooks"
+      title="Webhooks: Inbound Triggers, Signed Outbound Events | Pawabase"
       description="Inbound webhooks that start flows, and signed, retried outbound events with a history of every delivery."
-      hero={
-        <ProductHero
-          title="Talk to other services,"
-          quiet="both ways."
-          lead="Receive webhooks that start flows, and send signed events to the services you use."
-          art={<RelayArt />}
-          notes={["Signed", "Retried", "Every delivery kept"]}
-        />
-      }
-    >
-      <Compare
-        title="In and out"
-        lead="One place for both directions."
-        sides={[
-          { icon: "add", title: "Inbound", line: "Receive webhooks that start flows.", rows: [["A URL", "For each service that calls you"], ["Checked", "It really came from who it says"], ["Then", "A flow starts"]] },
-          { icon: "send", title: "Outbound", line: "Send signed events to the services you use.", rows: [["Events", "The ones you choose"], ["Signed", "Receivers can confirm it is you"], ["Retried", "Until it is delivered"]], lit: true },
-        ]}
-      />
-
-      <Pipeline
-        band
-        title="The path of an outgoing event"
-        lead="Signed, sent, and tried again if it fails."
-        stages={[
-          { icon: "events", label: "Something happens", line: "An order is created, a user signs up." },
-          { icon: "filter", label: "Routed", line: "Each event goes where you chose." },
-          { icon: "verified", label: "Signed", line: "Receivers can confirm it came from you." },
-          { icon: "send", label: "Delivered", line: "Or tried again, waiting a little longer." },
-        ]}
-      />
-
-      <Tour
-        title="A closer look"
-        lead="Routing, retries and proof of origin."
-        stops={[
-          { label: "Routing", title: "Choose which events go where", line: "Send each event to the services that need it.", points: ["orders.created to your warehouse", "user.created to your CRM", "orders.updated to your analytics"], art: <ChipsArt words={["orders.created", "orders.updated", "user.created", "invoices.created", "orders.deleted"]} /> },
-          { label: "Retries", title: "A delivery that fails is tried again", line: "No answer or a server error, and the delivery waits and tries again.", points: ["First try: no answer", "Second try: server error", "Third try: delivered"], art: <TimelineArt items={["third try: delivered", "second try: server error", "first try: no answer"]} /> },
-          { label: "Signatures", title: "Every delivery is signed", line: "Receivers can confirm it really came from you.", points: ["A signature on every delivery", "A secret per endpoint", "Easy to check on the other side"], art: <RingArt icon="verified" /> },
-          { label: "History", title: "See every delivery", line: "What was sent, and how the receiver answered.", points: ["Every attempt", "The receiver's answer", "Send again in one click"], art: <RowsArt icons={["send", "send", "send"]} /> },
-        ]}
-      />
-
-      <Bento
-        band
-        title="Receive them too"
-        lead="A URL for each service that needs to reach you."
-        tiles={[
-          { title: "Payments", line: "A payment succeeded? Start the flow that ships the order.", art: <GlyphArt icon="key" /> },
-          { title: "Source control", line: "A new push can run whatever should follow it.", art: <GlyphArt icon="code" /> },
-          { title: "Forms and shipping", line: "Make sure a webhook really came from who it says, then start a flow when it calls.", art: <RelayArt />, size: "wide" },
-        ]}
-      />
-
-      <Questions
-        items={[
-          ["How does a receiver know an event came from me?", "Every delivery is signed. The receiver checks the signature with the endpoint's secret."],
-          ["What if the other service is down?", "The delivery is tried again, waiting a little longer each time, and every attempt is kept."],
-          ["Can an incoming webhook start a flow?", "Yes. Each service gets its own URL, the webhook is checked, and then the flow you chose starts."],
-        ]}
-      />
-    </ProductFrame>
+      heading="Talk to other services, both ways"
+      lead={<p>Tell other services what happened in your app, and let them tell you. Every delivery is signed, retried when the other side is down, and logged in both directions.</p>}
+      docs="/automation/webhooks"
+      related={["Flows", "Queues", "Observability"]}
+      sections={[
+        {
+          title: "Out: tell other services what happened",
+          body: (
+            <>
+              <p>An order was paid, a user signed up, a record changed. Pick the events, by exact name or by a pattern such as <code>order.*</code>, give the address, and Pawabase delivers each one.</p>
+              <p>Every delivery carries a signature so the receiver can check it came from you, and if the receiver is down it is tried again with a growing wait, up to the number of attempts you choose.</p>
+            </>
+          ),
+        },
+        {
+          title: "In: let other services tell you",
+          body: (
+            <>
+              <p>An incoming hook is an address a payment provider, a code host or a form tool can call. Each hook checks the caller's signature before anything runs, then starts a flow or raises an event that several flows can react to.</p>
+              <Points
+                items={[
+                  ["HMAC signatures", "SHA-256 or SHA-512, as most providers send them."],
+                  ["Timestamped signatures", "to refuse old requests replayed later."],
+                  ["A shared token", "for services that can only send a secret header."],
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "Every delivery on the record",
+          body: (
+            <p>Each attempt, in either direction, is logged with its status and the response that came back. See exactly what was sent and what the other side said, and send a delivery again once the receiver is fixed. Set an alarm on failed deliveries to hear about a broken integration early.</p>
+          ),
+        },
+      ]}
+      questions={[
+        ["How does the receiver know a webhook came from me?", "Every outgoing delivery is signed. The receiver checks the signature with the secret you share with it."],
+        ["What if the receiver is down?", "Pawabase retries with a growing wait, up to the number of attempts you set, and logs every attempt."],
+        ["Can a payment provider start a flow?", "Yes. Give it an incoming hook's address; the hook checks its signature and starts the flow."],
+      ]}
+    />
   );
 }

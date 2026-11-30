@@ -94,7 +94,7 @@ export default function CookiesPage() {
         <h2>7. Contact Us</h2>
         <p>If you have any questions about our use of cookies, please contact us:</p>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:hello@pawabase.com">hello@pawabase.com</a></li>
+          <li><strong>Email:</strong> <a href="mailto:teams@pawabase.com">teams@pawabase.com</a></li>
           <li><strong>Website:</strong> <a href="https://pawabase.com">https://pawabase.com</a></li>
         </ul>
       </section>

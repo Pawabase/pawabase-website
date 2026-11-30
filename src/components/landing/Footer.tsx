@@ -1,16 +1,14 @@
 import { SiX } from "@icons-pack/react-simple-icons";
 
-import { SIGN_IN, SIGN_UP, DOCS } from "@/lib/links";
-
 import { FooterNavLink } from "./FooterNavLink";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { FOOTER_LINK_GROUPS } from "./footerLinks";
 import "@/components/site/footer.css";
 
 /*
- * The footer, laid out the way Resend's is: the navigation bar again at the top, a huge faint wordmark cut off by a hairline
- * with a soft light under it, then a narrow side column (what Pawabase is, the newsletter, the social links) beside the link
- * columns. Black and grey; nothing orange but the logo.
+ * The footer in one layer: a narrow side column (the logo, what Pawabase is, the newsletter, the social links) beside the link
+ * columns, the copyright line, and last of all the huge faint wordmark, cut off by the bottom of the page. Black and grey; nothing
+ * orange but the logo.
  */
 
 function LinkedIn() {
@@ -26,36 +24,14 @@ const SOCIALS = [
   { label: "Pawabase on LinkedIn", href: "https://www.linkedin.com/company/pawabase/", icon: <LinkedIn /> },
 ];
 
-const BAR = [
-  { label: "Platform", href: "/#platform" },
-  { label: "Docs", href: DOCS },
-  { label: "Company", href: "/company" },
-  { label: "Blog", href: "/blog" },
-  { label: "Pricing", href: "/pricing" },
-];
-
 export function Footer() {
   return (
     <footer className="sf" aria-label="Pawabase footer">
-      <div className="sf-bar">
-        <a href="/" className="sf-logo" aria-label="Pawabase home">
-          <img src="/brand/horizontal-dark.svg" width={120} height={29} alt="Pawabase" />
-        </a>
-        <nav className="sf-bar-links" aria-label="Footer">
-          {BAR.map((l) => (
-            <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{l.label}</a>
-          ))}
-        </nav>
-        <div className="sf-bar-actions">
-          <a href={SIGN_IN} className="btn btn-ghost btn-sm">Sign in</a>
-          <a href={SIGN_UP} className="btn btn-light btn-sm">Get started</a>
-        </div>
-      </div>
-
-      <div className="sf-mark" aria-hidden="true"><span>pawabase</span></div>
-
       <div className="sf-main">
         <div className="sf-side">
+          <a href="/" className="sf-logo" aria-label="Pawabase home">
+            <img src="/brand/horizontal-dark.svg" width={120} height={29} alt="Pawabase" />
+          </a>
           <p className="sf-tag">One system, every team.</p>
           <p className="sf-line">Product updates and engineering notes, now and then.</p>
           <FooterNewsletter />
@@ -81,6 +57,8 @@ export function Footer() {
       </div>
 
       <p className="sf-base">© {new Date().getFullYear()} Pawabase</p>
+
+      <div className="sf-mark" aria-hidden="true"><span>pawabase</span></div>
     </footer>
   );
 }

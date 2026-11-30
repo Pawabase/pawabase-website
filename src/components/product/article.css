@@ -1,0 +1,44 @@
+/* Product pages as articles: one centred column of text on the dark canvas. */
+
+.pa { min-height: 100vh; background: #050506; color: #fcf8f5; overflow-x: clip; }
+.pa main > section::before, .pa main > section::after { display: none; }
+
+.pa-article { width: min(100% - 40px, 700px); margin: 0 auto; padding: clamp(56px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); }
+
+.pa-head { padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); text-align: center; }
+.pa-crumb { margin: 0 0 20px; color: rgba(252, 248, 245, 0.42); font-size: 13.5px; }
+.pa-head h1 { margin: 0; font-size: clamp(36px, 5.4vw, 56px); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.pa-lead { margin-top: 22px; color: rgba(252, 248, 245, 0.66); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.65; }
+.pa-lead p { margin: 0; }
+.pa-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+
+.pa-sec { padding-top: clamp(40px, 5vw, 56px); }
+.pa-sec h2 { margin: 0 0 16px; color: #fcf8f5; font-size: clamp(22px, 2.4vw, 27px); font-weight: 550; line-height: 1.25; letter-spacing: -0.02em; }
+.pa-sec p, .pa-points li { color: rgba(252, 248, 245, 0.68); font-size: 17px; line-height: 1.75; }
+.pa-sec p { margin: 0; }
+.pa-sec p + p, .pa-sec p + .pa-points, .pa-points + p { margin-top: 18px; }
+.pa-sec b, .pa-sec strong { color: #fcf8f5; font-weight: 550; }
+.pa-sec code { padding: 1px 6px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 5px; background: rgba(255, 255, 255, 0.04); color: #ece8e2; font: 0.84em var(--ix-mono, ui-monospace, monospace); }
+.pa-sec a { color: #fcf8f5; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 4px; }
+.pa-sec a:hover { text-decoration-color: #ff6a00; }
+
+.pa-points { margin: 0; padding: 0; list-style: none; }
+.pa-points li { position: relative; padding-left: 22px; }
+.pa-points li + li { margin-top: 10px; }
+.pa-points li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 8px; height: 1px; background: rgba(252, 248, 245, 0.4); }
+
+.pa-faq { margin: 0; }
+.pa-faq > div { padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.pa-faq > div:first-child { border-top: 0; padding-top: 0; }
+.pa-faq dt { color: #fcf8f5; font-size: 17px; font-weight: 550; }
+.pa-faq dd { margin: 6px 0 0; color: rgba(252, 248, 245, 0.66); font-size: 16.5px; line-height: 1.7; }
+
+.pa-next ul { margin: 0; padding: 0; list-style: none; }
+.pa-next li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.pa-next li:first-child { border-top: 0; padding-top: 0; }
+.pa-next a { font-size: 17px; font-weight: 550; }
+.pa-next span { color: rgba(252, 248, 245, 0.5); font-size: 15.5px; }
+
+.pa-end { margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(36px, 5vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.08); text-align: center; }
+.pa-end p { margin: 0; color: rgba(252, 248, 245, 0.66); font-size: 17px; }
+.pa-end .pa-actions { margin-top: 20px; }

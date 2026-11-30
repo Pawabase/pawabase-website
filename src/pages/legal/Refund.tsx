@@ -59,7 +59,7 @@ export default function RefundPage() {
           <li>Any relevant documentation or screenshots</li>
         </ul>
         <p>
-          Send your refund request to <a href="mailto:hello@pawabase.com">hello@pawabase.com</a>. We will review your request and respond within 3-5 business days.
+          Send your refund request to <a href="mailto:teams@pawabase.com">teams@pawabase.com</a>. We will review your request and respond within 3-5 business days.
         </p>
       </section>
 
@@ -81,7 +81,7 @@ export default function RefundPage() {
         <h2>8. Contact Us</h2>
         <p>If you have any questions about this Refund Policy, please contact us:</p>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:hello@pawabase.com">hello@pawabase.com</a></li>
+          <li><strong>Email:</strong> <a href="mailto:teams@pawabase.com">teams@pawabase.com</a></li>
           <li><strong>Website:</strong> <a href="https://pawabase.com">https://pawabase.com</a></li>
         </ul>
       </section>

@@ -1,111 +1,73 @@
-import { useState } from "react";
-
-import { Icon } from "@/components/Icon";
-import { SectionHead } from "@/components/home/Home";
-import { Picture } from "@/components/home/Platform";
-import { ProductFrame, useTicker } from "@/components/product/ProductFrame";
-import { ProductHero } from "@/components/product/sections";
-
-import "./storage.css";
-
-/*
- * Storage, told through one file. The hero is a picture and its smaller copy. Then: a slider that asks the same image for a different
- * size, the address changing with it; three ways to hand out a file, drawn as doors; and where the bytes live, local disk or an
- * S3-compatible service. Nothing here appears on another product page.
- */
-
-const WIDTHS = [64, 160, 320, 640, 1280];
-
-function Sizes() {
-  const [at, setAt] = useState(2);
-  const w = WIDTHS[at];
-  return (
-    <section className="ix-section" aria-labelledby="st-sizes-title" data-plain="">
-      <SectionHead id="st-sizes-title" title="Upload once, ask for any size" lead="Thumbnails and previews are made the first time they are asked for, then kept. Change the width in the address and you get that size." />
-      <div className="st-sizes" data-reveal="up">
-        <div className="st-frame" aria-hidden="true">
-          <span className="st-pic" style={{ width: `${18 + at * 18}%` }}>
-            <svg viewBox="0 0 120 90" preserveAspectRatio="none"><path d="M0 90 L36 50 L56 68 L82 38 L120 78 L120 90 Z" /><circle cx="90" cy="24" r="7" /></svg>
-          </span>
-        </div>
-        <div className="st-controls">
-          <code className="st-url">/storage/v1/products/lamp.jpg<b>?w={w}</b></code>
-          <input type="range" min={0} max={WIDTHS.length - 1} step={1} value={at} onChange={(e) => setAt(Number(e.target.value))} aria-label="Image width" />
-          <div className="st-ticks">{WIDTHS.map((x, i) => <span key={x} className={i === at ? "on" : ""}>{x}px</span>)}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Doors() {
-  const left = 30 - (useTicker(1000, 0) % 31);
-  return (
-    <section className="ix-section ix-band" aria-labelledby="st-doors-title" data-plain="">
-      <SectionHead id="st-doors-title" title="Three ways out the door" lead="Decide per bucket how files leave it. Public for what anyone may see, private behind your rules, or a link for one person that stops working when you say." />
-      <div className="st-doors" data-reveal="up">
-        <article className="st-door open">
-          <div className="st-arch" aria-hidden="true"><span className="st-leaf" /></div>
-          <h3>Public</h3>
-          <p>Anyone with the address can see it. Logos, product images, anything meant to be seen.</p>
-        </article>
-        <article className="st-door locked">
-          <div className="st-arch" aria-hidden="true"><span className="st-leaf" /><span className="st-lock"><Icon name="lock" size={18} variant="Linear" /></span></div>
-          <h3>Private</h3>
-          <p>Only the people your rules allow. Every download is checked, like every row.</p>
-        </article>
-        <article className="st-door timed">
-          <div className="st-arch" aria-hidden="true"><span className="st-leaf" /><span className="st-clock">{String(left).padStart(2, "0")}<small>days</small></span></div>
-          <h3>Share link</h3>
-          <p>One file, to anyone, to view or download, until the day you choose.</p>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function Where() {
-  const [s3, setS3] = useState(false);
-  return (
-    <section className="ix-section" aria-labelledby="st-where-title" data-plain="">
-      <SectionHead id="st-where-title" title="Your bytes, where you want them" lead="Keep files on local disk or on any S3-compatible service. Your app, your rules and your links stay exactly the same.">
-        <div className="st-pick" role="radiogroup" aria-label="Where files are kept">
-          <button type="button" role="radio" aria-checked={!s3} onClick={() => setS3(false)}>Local disk</button>
-          <button type="button" role="radio" aria-checked={s3} onClick={() => setS3(true)}>S3-compatible</button>
-        </div>
-      </SectionHead>
-      <div className={`st-where ${s3 ? "s3" : ""}`} data-reveal="up" aria-hidden="true">
-        <div className="st-app"><span>Your app</span><code>/storage/v1/…</code></div>
-        <span className="st-pipe"><i /></span>
-        <div className="st-bucket"><Icon name="storage" size={22} variant="Linear" /><b>products</b><small>bucket</small></div>
-        <span className="st-pipe"><i /></span>
-        <div className="st-backend">
-          <span className={!s3 ? "on" : ""}><Icon name="database" size={18} variant="Linear" />Local disk</span>
-          <span className={s3 ? "on" : ""}><Icon name="globe" size={18} variant="Linear" />S3-compatible</span>
-        </div>
-      </div>
-    </section>
-  );
-}
+import { Points, ProductArticle } from "@/components/product/Article";
 
 export default function StoragePage() {
   return (
-    <ProductFrame
+    <ProductArticle
       name="Storage"
-      description="File storage with per-action access rules, share links that expire, image resizing, folders and S3-compatible backends."
-      hero={
-        <ProductHero
-          title="Files with the same rules"
-          quiet="as your data."
-          lead="Buckets for uploads, images and documents, with access rules, share links and image resizing built in."
-          art={<Picture />}
-          notes={["Rules per action", "Share links that expire", "Resized on request"]}
-        />
-      }
-    >
-      <Sizes />
-      <Doors />
-      <Where />
-    </ProductFrame>
+      title="File Storage with Access Rules and Share Links | Pawabase"
+      description="Buckets with a rule for every action, uploads checked by their real contents, image versions from the address, signed links and share links you can revoke."
+      heading="Files with the same rules as your data"
+      lead={<p>Buckets for uploads, images and documents, with a rule for every action, uploads checked by what's actually in them, images in any size from their address, and links that end when you say.</p>}
+      docs="/storage/overview"
+      related={["Access policies", "Database", "Flows"]}
+      sections={[
+        {
+          title: "Most file leaks are a setting someone forgot",
+          body: (
+            <>
+              <p>The usual setup puts files in an object store and writes the rules somewhere else: a public bucket for anything shown in a page, signed URLs generated in a handler for everything else, and an image service bolted on for thumbnails. The rules live in three places, and the bucket that was public for avatars ends up holding invoices.</p>
+              <p>In Pawabase the rules are part of the bucket and use the same rule language as your tables.</p>
+            </>
+          ),
+        },
+        {
+          title: "Five rules per bucket",
+          body: (
+            <>
+              <p>A bucket has a rule for reading a file, uploading to a new key, listing the bucket, uploading over an existing key, and deleting. Two of them surprise people, and both are there on purpose.</p>
+              <Points
+                items={[
+                  ["Adding isn't overwriting", "an upload to a new key asks the upload rule, an upload to an existing key asks the replace rule, so people can add files to a shared folder without overwriting anyone's."],
+                  ["Public doesn't have to mean browsable", "listing follows reading when it's unset, so set who may list on every public bucket and avatars stay viewable without the folder being walkable."],
+                ]}
+              />
+              <p>A storage rule decides from the file's key and the person asking. Put the owner's id first in the key, as in <code>7f3c…/2026/contract.pdf</code>, and one rule, “the first segment equals the caller's id”, keeps everyone to their own folder for every action.</p>
+            </>
+          ),
+        },
+        {
+          title: "Uploads, checked on the way in",
+          body: (
+            <p>Each bucket can accept only some types, such as <code>image/*</code> or <code>application/pdf</code>, checked against the file's real contents rather than the type the browser claimed, and can set the largest file it takes. The answer to an upload has the key, the size, the content type decided from the bytes, an etag that changes whenever the file is replaced, and the file's stable address. For large files, your server creates a short-lived signed upload link tied to one key, and the device sends the file straight to storage.</p>
+          ),
+        },
+        {
+          title: "Every size of an image from one original",
+          body: (
+            <p>Turn on transformations for a bucket and add options to an image's address: width, height, fit, format (including AVIF and WebP, or automatic), quality, rotation, or a crop. The version is made when it's first asked for and the original never changes, so there are no thumbnails to generate or keep in sync. Resizing works through public addresses, signed links and share links, and the read rule is checked every time, so a small version is never shown to someone who couldn't open the original.</p>
+          ),
+        },
+        {
+          title: "Links for people outside your app",
+          body: (
+            <>
+              <p>A <b>share link</b> lets someone with no account open one file until a time you choose, from a minute to a year, as view only, download only, or both. It never grants access to anything else, Studio counts how often it was opened, and a revoked link stops working at once.</p>
+              <p>A <b>signed link</b> does the same for a short time, up to seven days, for things like a download button or an image in an email. Public buckets serve files at a stable address on your gateway that doesn't change when the file is replaced.</p>
+            </>
+          ),
+        },
+        {
+          title: "Files belong to records",
+          body: (
+            <p>Storage holds the bytes; your tables hold what they mean. Keep the file's key on the record, such as an <code>avatar_key</code> on a profile, and build the address when you show it. A key doesn't change when a domain moves or a link expires. If you run Pawabase on your own servers, point it at local disk or any S3-compatible store and the addresses stay the same.</p>
+          ),
+        },
+      ]}
+      questions={[
+        ["Can I keep a bucket public without people browsing it?", "Yes. Make it public and set who may list objects to Nobody: every file opens at its address, but nobody can list the keys."],
+        ["Do I need to create thumbnails?", "No. Add width, height and format to the image's address and Pawabase serves that version."],
+        ["How do I send a file to someone without an account?", "Create a share link from the file in Studio or with a secret key. It opens that one file until it expires or you revoke it."],
+      ]}
+    />
   );
 }

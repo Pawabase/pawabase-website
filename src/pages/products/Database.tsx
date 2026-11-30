@@ -1,163 +1,81 @@
-import { useState } from "react";
-
-import { Icon } from "@/components/Icon";
-import { SectionHead } from "@/components/home/Home";
-import { ProductFrame, useTicker } from "@/components/product/ProductFrame";
-import { TableArt } from "@/components/product/objects";
-import { ProductHero } from "@/components/product/sections";
-
-import "./database.css";
-
-/*
- * Database, told through the table itself. The hero is a table. Then: the same table blown up with notes pinned to its parts;
- * a value being tried against a field's type and refused when it does not fit; the history of changes as a rail you can step back
- * along; and a switch between the Postgres we run and the one you bring. Nothing here appears on another product page.
- */
-
-const COLS: [string, string][] = [["id", "ULID"], ["customer", "Reference"], ["total", "Decimal"], ["status", "Text"]];
-const ROWS: [string, string, string, string][] = [
-  ["01JC9A41", "Ada Lovelace", "128.00", "paid"],
-  ["01JC9A40", "Grace Hopper", "64.50", "shipped"],
-  ["01JC9A3F", "Alan Turing", "212.00", "pending"],
-  ["01JC9A3E", "Radia Perlman", "310.00", "paid"],
-];
-
-function Annotated() {
-  return (
-    <section className="ix-section" aria-labelledby="db-anatomy-title" data-plain="">
-      <SectionHead id="db-anatomy-title" title="One table, four jobs" lead="A table in Pawabase is more than rows. Each part of it does something for your app the moment it exists." />
-      <div className="db-anatomy" data-reveal="up">
-        <div className="db-sheet" aria-hidden="true">
-          <div className="db-sheet-head">
-            {COLS.map(([name, type]) => <span key={name}><b>{name}</b><small>{type}</small></span>)}
-            <span className="db-lock"><Icon name="lock" size={14} variant="Linear" /></span>
-          </div>
-          {ROWS.map((r, i) => (
-            <div key={r[0]} className={`db-sheet-row ${i === 2 ? "hidden" : ""}`}>
-              <code>{r[0]}</code>
-              <span className="db-ref"><Icon name="link" size={12} variant="Linear" />{r[1]}</span>
-              <span className="num">{r[2]}</span>
-              <span><i className={`db-pill ${r[3]}`}>{r[3]}</i></span>
-            </div>
-          ))}
-          <div className="db-endpoint"><b>GET</b><code>/rest/v1/orders</code></div>
-        </div>
-        <p className="db-pin p1"><b>Every column has a type.</b> A total is a decimal, a date is a date. Wrong values never get in.</p>
-        <p className="db-pin p2"><b>Linked records.</b> A customer is a reference, fetched together with the order when you ask.</p>
-        <p className="db-pin p3"><b>Only the rows you may see.</b> A rule on the table hides the rest, in the database.</p>
-        <p className="db-pin p4"><b>An address from day one.</b> The table answers on the Data API without a line of server code.</p>
-      </div>
-    </section>
-  );
-}
-
-const TRIES: [string, string, boolean][] = [
-  ["Decimal", "128.00", true],
-  ["Decimal", "a lot", false],
-  ["Email", "ada@example.com", true],
-  ["Date", "next tuesday", false],
-  ["Date", "2026-11-14", true],
-  ["Email", "ada at example", false],
-];
-
-function Gate() {
-  const at = useTicker(1900, 0) % TRIES.length;
-  const [type, value, ok] = TRIES[at];
-  return (
-    <section className="ix-section ix-band" aria-labelledby="db-gate-title" data-plain="">
-      <SectionHead id="db-gate-title" title="Bad data stops at the door" lead="Each field knows what it holds. A write that does not fit is refused before it reaches the table, and your app is told why." />
-      <div className="db-gate" data-reveal="up">
-        <div className="db-types" aria-hidden="true">
-          {["Text", "Decimal", "Whole number", "Date", "Email", "URL", "JSON", "Reference", "Vector"].map((t) => <span key={t} className={t === type ? "on" : ""}>{t}</span>)}
-        </div>
-        <div className="db-try" aria-live="polite">
-          <span className="db-field">{type}</span>
-          <span key={at} className={`db-value ${ok ? "ok" : "no"}`}>{value}</span>
-          <span key={`v${at}`} className={`db-verdict ${ok ? "ok" : "no"}`}>{ok ? "Saved" : `Refused: not a ${type.toLowerCase()}`}</span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const CHANGES: [string, string][] = [
-  ["Create table orders", "Applied"],
-  ["Add field shipped_at", "Applied"],
-  ["Index orders by status", "Applied"],
-  ["Drop field coupon", "Applied"],
-  ["Add field discount", "Waiting for you"],
-];
-
-function History() {
-  const [at, setAt] = useState(CHANGES.length - 1);
-  return (
-    <section className="ix-section" aria-labelledby="db-history-title" data-plain="">
-      <SectionHead id="db-history-title" title="Every change, kept and undoable" lead="Preview a change before it runs. Step back through the ones you made. A dropped field or table can come back." />
-      <div className="db-history" data-reveal="up">
-        <ol className="db-rail">
-          {CHANGES.map(([what, state], i) => (
-            <li key={what} className={`${i === at ? "at" : ""} ${i > at ? "after" : ""}`}>
-              <button type="button" onClick={() => setAt(i)} aria-pressed={i === at}>
-                <i />
-                <span>{what}</span>
-                <small>{state}</small>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="db-history-card">
-          <small>Your table as of</small>
-          <b>{CHANGES[at][0]}</b>
-          <p>{at === CHANGES.length - 1 ? "This change is waiting. Read what it will do, then apply it." : `${CHANGES.length - 1 - at} later change${CHANGES.length - 1 - at === 1 ? "" : "s"} would be undone. Nothing runs until you say so.`}</p>
-          <span className="btn btn-light btn-sm">{at === CHANGES.length - 1 ? "Apply change" : "Restore to here"}</span>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Hosting() {
-  const [own, setOwn] = useState(false);
-  return (
-    <section className="ix-section ix-band" aria-labelledby="db-host-title" data-plain="">
-      <SectionHead id="db-host-title" title="Postgres, ours or yours" lead="Your tables are Postgres tables. Use the database Pawabase runs for you, or connect your own and keep everything else the same.">
-        <div className="db-switch" role="radiogroup" aria-label="Where Postgres runs">
-          <button type="button" role="radio" aria-checked={!own} onClick={() => setOwn(false)}>We run it</button>
-          <button type="button" role="radio" aria-checked={own} onClick={() => setOwn(true)}>Bring your own</button>
-        </div>
-      </SectionHead>
-      <div className={`db-host ${own ? "own" : ""}`} data-reveal="up" aria-hidden="true">
-        <div className="db-box">
-          <span className="db-box-name">Pawabase</span>
-          <div className="db-box-parts">{["API", "Rules", "Editor", "Flows"].map((p) => <span key={p}>{p}</span>)}</div>
-          <div className="db-pg in"><Icon name="database" size={20} variant="Linear" /> Postgres</div>
-        </div>
-        <span className="db-wire"><i /></span>
-        <div className="db-pg out"><Icon name="database" size={20} variant="Linear" /> Your Postgres</div>
-      </div>
-    </section>
-  );
-}
+import { Points, ProductArticle } from "@/components/product/Article";
 
 export default function DatabasePage() {
   return (
-    <ProductFrame
+    <ProductArticle
       name="Database"
-      description="Postgres tables with an API, access rules, an editor, relations, vector search and safe schema changes."
-      hero={
-        <ProductHero
-          title="Real Postgres tables,"
-          quiet="ready to use."
-          lead="Every table comes with an API, access rules and an editor from the moment you create it."
-          art={<TableArt />}
-          notes={["Postgres", "An API from day one", "Access rules on every row"]}
-        />
-      }
-    >
-      <Annotated />
-      <Gate />
-      <History />
-      <Hosting />
-    </ProductFrame>
+      title="Postgres Database with an Instant API | Pawabase"
+      description="Postgres tables that come with a REST API, access rules, live updates and safe schema changes from the moment you define them."
+      heading="A Postgres table that is already an API"
+      lead={<p>Define a table in Studio or in a .pwa file, and Pawabase creates it in Postgres, serves it over REST, checks every write against its columns and applies your access rules to every row.</p>}
+      docs="/database/overview"
+      related={["Data API", "Access policies", "Realtime"]}
+      sections={[
+        {
+          title: "The table is the backend",
+          body: (
+            <>
+              <p>On a typical stack, adding an <code>orders</code> table means writing a migration, a model, a set of endpoints, request validation, a permission check on each endpoint, a way to page through results, and some screen where the team can fix a wrong row. Each layer can disagree with the others, and the permission check is the one that gets forgotten.</p>
+              <p>In Pawabase those layers are properties of the table. The columns say what a valid row looks like. The operations say which of list, get, create, update and delete are served, and the rule on each says who may use it. The rules run inside the database query, so a list only ever contains rows the caller may read, and its count is right.</p>
+            </>
+          ),
+        },
+        {
+          title: "Columns that check themselves",
+          body: (
+            <>
+              <p>Each column has a type: short and long text, integers and decimals, yes or no, dates and times, ULIDs and UUIDs, email addresses and URLs, JSON, lists, nested objects, shared shapes, and vectors for search by meaning.</p>
+              <p>On top of the type a column can be required, unique, limited in length or range, held to a pattern, or held to a list of allowed values. A write that doesn't fit is refused with 422, one entry per field, each naming the field, so your form can put the message beside the right input. Read-only columns are returned and never accepted; write-only columns, such as a PIN, are accepted and never returned.</p>
+            </>
+          ),
+        },
+        {
+          title: "Records that belong to someone",
+          body: (
+            <>
+              <p>Set an owner field on a table and it is filled with the signed-in person's id when they create a record, so nobody can create a record for someone else. One rule, “owns the record”, then keeps every customer to their own orders on every list, read, update and delete.</p>
+              <p>Every record gets an id (a ULID by default, which sorts by creation time) and keeps <code>created_at</code> and <code>updated_at</code> for you.</p>
+            </>
+          ),
+        },
+        {
+          title: "Change the shape without losing data",
+          body: (
+            <>
+              <p>When you change a table's definition, Pawabase compares it with the real table and shows a plan: the statements it would run, with risky ones marked <b>Needs review</b>. Adding a column or an index is safe. Changing a type or removing a column is not, so the old values are kept beside the column until you purge them.</p>
+              <p>Apply the plan and a migration is recorded with its SQL, who applied it and when. If the change was a mistake, roll it back and the data comes back with it. If someone changes a table with SQL directly, Studio says so, and you either accept the table as it now is or put it back.</p>
+            </>
+          ),
+        },
+        {
+          title: "Everything around the table",
+          body: (
+            <Points
+              items={[
+                ["Relations", "belongs_to and has_many links, returned together with ?expand=."],
+                ["Indexes", "on one column with a switch, on several at once, unique, or partial."],
+                ["Full-text search", "name a table's search fields and ?q= searches them."],
+                ["Search by meaning", "vector fields, filled in on every save by your embedding model."],
+                ["Table editor and SQL editor", "browse and fix rows in Studio, or run SQL when you need it."],
+                ["Import and export", "CSV or JSON in, as new rows or as an upsert; CSV or JSON out."],
+                ["TypeScript types", "generated from your tables, so a misspelt column is a compile error."],
+                ["Events and caching", "every write raises an event for flows and webhooks, and clears cached answers."],
+              ]}
+            />
+          ),
+        },
+        {
+          title: "Your Postgres, if you prefer",
+          body: (
+            <p>Projects on Pawabase Cloud use a database we run. A project can instead use a Postgres you run yourself, on your own server or cloud account. You never hand over its address or password: a small program, pawabase-connector, runs next to it and connects out to Pawabase over one encrypted connection, so you open no port. The API, rules, flows and Studio then work exactly as they do on ours. Bringing your own database is in beta.</p>
+          ),
+        },
+      ]}
+      questions={[
+        ["Is it real Postgres?", "Yes. Each table is an ordinary Postgres table you can query with SQL and reach with your own tools."],
+        ["What happens when I remove a column?", "The API stops serving it at once, but its values are kept aside until you purge them, so the change can be rolled back with the data."],
+        ["Can I serve a table I already have?", "Yes. Point a table definition at the existing table, including one with integer keys, and it gets an API and a Studio editor without moving the data."],
+      ]}
+    />
   );
 }

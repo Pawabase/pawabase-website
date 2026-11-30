@@ -100,7 +100,7 @@ export default function DpaPage() {
 
       <section>
         <h2>12. Contact Us</h2>
-        <p>For questions about this DPA, please contact us at <a href="mailto:hello@pawabase.com">hello@pawabase.com</a>.</p>
+        <p>For questions about this DPA, please contact us at <a href="mailto:teams@pawabase.com">teams@pawabase.com</a>.</p>
       </section>
     </LegalShell>
   );

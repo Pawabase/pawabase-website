@@ -38,7 +38,7 @@ export default function AcceptableUsePage() {
           <li>Implement appropriate security measures for your applications and data</li>
           <li>Not attempt to bypass security features or access controls</li>
           <li>Not probe, scan, or test the vulnerability of our systems without written permission</li>
-          <li>Report any security vulnerabilities you discover to <a href="mailto:hello@pawabase.com">hello@pawabase.com</a></li>
+          <li>Report any security vulnerabilities you discover to <a href="mailto:teams@pawabase.com">teams@pawabase.com</a></li>
         </ul>
       </section>
 
@@ -59,7 +59,7 @@ export default function AcceptableUsePage() {
       <section>
         <h2>6. Reporting Violations</h2>
         <p>
-          If you become aware of any violation of this AUP, please report it to us immediately at <a href="mailto:hello@pawabase.com">hello@pawabase.com</a>. Include as much detail as possible about the violation.
+          If you become aware of any violation of this AUP, please report it to us immediately at <a href="mailto:teams@pawabase.com">teams@pawabase.com</a>. Include as much detail as possible about the violation.
         </p>
       </section>
 
@@ -90,7 +90,7 @@ export default function AcceptableUsePage() {
         <h2>9. Contact Us</h2>
         <p>If you have any questions about this Acceptable Use Policy, please contact us:</p>
         <ul>
-          <li><strong>Email:</strong> <a href="mailto:hello@pawabase.com">hello@pawabase.com</a></li>
+          <li><strong>Email:</strong> <a href="mailto:teams@pawabase.com">teams@pawabase.com</a></li>
           <li><strong>Website:</strong> <a href="https://pawabase.com">https://pawabase.com</a></li>
         </ul>
       </section>

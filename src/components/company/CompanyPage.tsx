@@ -9,7 +9,7 @@ import { PageHero, SitePage } from "@/components/site/SitePage";
  * navigation, bands of content between the rails, and a closing call.
  */
 
-export const COMPANY_EMAIL = "hello@pawabase.com";
+export const COMPANY_EMAIL = "teams@pawabase.com";
 
 export function CompanyShell({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
