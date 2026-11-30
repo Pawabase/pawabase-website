@@ -13,7 +13,7 @@ const out = (name) => new URL(`public/email/${name}`, ROOT);
 const png = (svg, width) => new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
 
 // the wordmark, light on dark, 120 px at 2x
-writeFileSync(out("logo.png"), png(readFileSync(new URL("public/brand/horizontal-dark.svg", ROOT), "utf8"), 240));
+writeFileSync(out("logo.png"), png(readFileSync(new URL("public/brand/horizontal-dark.svg", ROOT), "utf8"), 280));
 
 // social marks: ivory at 60% on the footer band, 20 px at 2x
 const ICONS = new URL("node_modules/@icons-pack/react-simple-icons/icons/", ROOT);

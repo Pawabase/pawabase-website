@@ -15,12 +15,12 @@
 .sn.scrolled { width: min(100% - 32px, 1140px); height: 48px; border-color: rgba(255, 255, 255, 0.11);
   background: linear-gradient(180deg, rgba(26, 26, 30, 0.86), rgba(18, 18, 21, 0.86)); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -16px rgba(0, 0, 0, 0.85); }
-.sn.scrolled .sn-logo img { width: 112px; }
+.sn.scrolled .sn-logo img { width: 132px; }
 .sn-logo img { transition: width 0.3s ease; }
 /* and it stays where it is when the page would take it away */
 .sn.stuck { position: fixed; top: 8px; left: 50%; margin: 0; transform: translateX(-50%); }
 .sn-logo { display: flex; flex: none; }
-.sn-logo img { display: block; width: 124px; height: auto; }
+.sn-logo img { display: block; width: 140px; height: auto; }
 .sn-divider { flex: none; width: 1px; height: 20px; margin: 0 12px; background: rgba(255, 255, 255, 0.1); }
 
 .sn-links { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }

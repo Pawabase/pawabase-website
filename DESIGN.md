@@ -1,21 +1,31 @@
-# Pawabase Core design system
+# Pawabase design system
 
-The approved identity is the circular Core mark and outlined **Pawabase** wordmark from `pawabase-logo-kit`. Use the supplied vectors; do not redraw, rotate, stretch, recolor, add effects, or fill the crescent opening.
+The identity is the capsule and code mark (a filled rear lobe behind an outlined capsule holding `< >`) with the outlined
+**pawabase** wordmark, from `pawabase-brand-kit` (see its `Pawabase-Brand-Guide.pdf`). Use the generated files in `public/brand`
+(built by `scripts/brand/build.py` from the kit); do not redraw, stretch, thicken the strokes, swap the brackets, add effects, or
+type the wordmark as text.
 
 ## Palette
 
+From the brand kit:
+
 | Ink | Value | Role |
 | --- | --- | --- |
-| Ink | `#101315` | Dark canvas, text and controls on light backgrounds |
-| Graphite | `#34383F` | Borders, secondary logo shape on dark backgrounds |
-| Gray | `#70757D` | Secondary logo shape on light backgrounds, metadata |
-| Warm white | `#F5F3EE` | Primary text and actions on dark backgrounds, light canvas |
+| Orange | `#FF6A00` | The mark, and accents with restraint: the active, chosen or live thing |
+| Ivory | `#FCF8F5` | Text and primary actions on dark surfaces; light canvas |
+| Near black | `#090909` | Dark canvas (the site uses `#050506`), text on light |
+| Quiet border | `#292827` | Fine, low-contrast borders |
 
-Use only these four inks. Surface, hover, focus, and subdued text tones may be made with opacity or `color-mix` between these inks. No orange, lavender, colored status fills, or multicolor chart palettes. Show status with explicit labels, icons and line styles as well as tonal contrast. Keep primary text and controls clearly legible.
+Type is Plus Jakarta Sans: medium headings, regular body, generous spacing. No drop shadows, glossy cards or decorative glows.
 
 ## Logo and icons
 
-Use `horizontal-dark.svg` on dark surfaces and `horizontal-light.svg` on light surfaces. Symbol size is at least 24px, horizontal width at least 156px, with clear space of one quarter of the symbol diameter. Use the dedicated adaptive favicon and supplied touch icon. Provider logos remain third-party identities.
+- `horizontal-dark.svg` (orange mark, ivory lettering) on dark surfaces; `horizontal-light.svg` (orange mark, near-black lettering) on light.
+- `horizontal-white.svg` and `horizontal-black.svg`: single-colour lockups. The docs use these, not the coloured ones.
+- `mark.svg` (orange), `mark-white.svg`, `mark-ivory.svg`, `mark-black.svg`: the symbol alone, centred in a 256 square, for avatars, favicons and compact spots.
+- `cloud-dark.svg` / `cloud-light.svg`: the Pawabase Cloud lockup.
+
+Minimum widths: lockup 140 px, symbol 32 px. Keep clear space of half the capsule's height on every side.
 
 ## Components
 

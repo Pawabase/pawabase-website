@@ -222,7 +222,7 @@ export function SiteNav() {
     <div ref={slot} className="sn-slot">
     <nav ref={nav} className={`sn${scrolled ? " scrolled" : ""}${stuck ? " stuck" : ""}`} aria-label="Main" onMouseLeave={() => later(() => setOpen(null), 180)} onMouseEnter={() => window.clearTimeout(hover.current)}>
       <a href="/" className="sn-logo" aria-label="Pawabase home">
-        <img src="/brand/horizontal-dark.svg" width={124} height={30} alt="Pawabase" />
+        <img src="/brand/horizontal-dark.svg" width={140} height={21} alt="Pawabase" />
       </a>
       <span className="sn-divider" aria-hidden="true" />
 

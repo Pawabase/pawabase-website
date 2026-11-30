@@ -30,7 +30,7 @@ export function Footer() {
       <div className="sf-main">
         <div className="sf-side">
           <a href="/" className="sf-logo" aria-label="Pawabase home">
-            <img src="/brand/horizontal-dark.svg" width={120} height={29} alt="Pawabase" />
+            <img src="/brand/horizontal-dark.svg" width={140} height={21} alt="Pawabase" />
           </a>
           <p className="sf-tag">One system, every team.</p>
           <p className="sf-line">Product updates and engineering notes, now and then.</p>
@@ -58,7 +58,7 @@ export function Footer() {
 
       <p className="sf-base">© {new Date().getFullYear()} Pawabase</p>
 
-      <div className="sf-mark" aria-hidden="true"><span>pawabase</span></div>
+      <div className="sf-mark" aria-hidden="true"><i /></div>
     </footer>
   );
 }

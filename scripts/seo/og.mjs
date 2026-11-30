@@ -13,12 +13,14 @@ import { C, ROOT, line, png, rect } from "./lib.mjs";
 
 const W = 1200;
 const H = 630;
-const logo = readFileSync(`${ROOT}/public/brand/horizontal-dark.svg`, "utf8").replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
+const file = readFileSync(`${ROOT}/public/brand/horizontal-dark.svg`, "utf8");
+const logo = file.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
+const view = file.match(/viewBox="([^"]+)"/)[1];
+const [, , vw, vh] = view.split(/\s+/).map(Number);
 
-// The logo file is 655 x 128. Centred, about half the image wide.
-const logoW = 540;
-const scale = logoW / 655;
-const logoH = 128 * scale;
+// The logo, centred, about half the image wide, drawn from its own viewBox.
+const logoW = 600;
+const logoH = (vh / vw) * logoW;
 
 /** A small plus where a rail meets a rule: the site's own marker. */
 const plus = (x, y) => `<path d="M${x - 7} ${y} h14 M${x} ${y - 7} v14" stroke="${C.line3}" stroke-width="1.5" stroke-linecap="round"/>`;
@@ -37,7 +39,7 @@ export const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height=
   ${line(0, RULE_T, W, RULE_T, { stroke: C.line })}
   ${line(0, RULE_B, W, RULE_B, { stroke: C.line })}
   ${plus(RAIL_L, RULE_T)}${plus(RAIL_R, RULE_T)}${plus(RAIL_L, RULE_B)}${plus(RAIL_R, RULE_B)}
-  <g transform="translate(${(W - logoW) / 2} ${(H - logoH) / 2}) scale(${scale})">${logo}</g>
+  <svg x="${(W - logoW) / 2}" y="${(H - logoH) / 2}" width="${logoW}" height="${logoH}" viewBox="${view}">${logo}</svg>
 </svg>
 `;
 
