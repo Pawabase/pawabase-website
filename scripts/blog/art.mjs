@@ -1,6 +1,5 @@
 /**
- * The blog's own pictures: covers and diagrams drawn as SVG in the site's language (halftone dots lit orange, striped bars, dashed
- * rails, Plus Jakarta Sans), and rendered to PNG with the real font so the image pipeline can optimise them. Each picture is written
+ * The blog's diagrams, drawn as SVG in the site's language (orange on near-black, dashed rails, Plus Jakarta Sans) and rendered to PNG with the real font so the image pipeline can optimise them. Each picture is written
  * as <name>.svg (to edit) and <name>.png (what the post uses) into the post's own assets folder.
  *
  *   node scripts/blog/art.mjs
@@ -8,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { C, FAMILY, esc, fit, measure, png } from "../seo/lib.mjs";
+import { C, FAMILY, esc, measure, png } from "../seo/lib.mjs";
 import { CONTENT } from "./collect.mjs";
 
 const ORANGE = "#ff6a00";
@@ -42,53 +41,6 @@ const frame = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="$
   ${inner}
 </svg>`;
 
-/** The hero's field: thin striped bars in clusters, a few warm. */
-function bars(x0, y0, w, h, { count = 160, seed = 7, warmth = 0.12 } = {}) {
-  const rand = seeded(seed);
-  const out = [];
-  for (let i = 0; i < count; i++) {
-    const cx = x0 + Math.pow(rand(), 0.8) * w;
-    const bh = h * (0.08 + rand() * 0.42) * (0.5 + (cx - x0) / w);
-    const by = y0 + rand() * (h - bh);
-    const warm = rand() < warmth;
-    const width = rand() < 0.35 ? 4 : 2.5;
-    const op = (0.18 + rand() * 0.6) * (0.4 + (cx - x0) / w);
-    out.push(`<rect x="${cx.toFixed(1)}" y="${by.toFixed(1)}" width="${width}" height="${bh.toFixed(1)}" fill="url(#${warm ? "stripeWarm" : "stripe"})" opacity="${op.toFixed(2)}"/>`);
-  }
-  return `<defs>
-    <pattern id="stripe" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#dcdce1"/></pattern>
-    <pattern id="stripeWarm" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="${ORANGE}"/></pattern>
-  </defs>${out.join("")}`;
-}
-
-/** Rails and rules with plus marks: the site's own frame. */
-const rails = (w, h, inset = 80, top = 70) => {
-  const plus = (x, y) => `<path d="M${x - 7} ${y} h14 M${x} ${y - 7} v14" stroke="rgba(252,248,245,.42)" stroke-width="1.5" stroke-linecap="round"/>`;
-  return `<line x1="${inset}" y1="0" x2="${inset}" y2="${h}" stroke="${LINE}" stroke-dasharray="3 8"/>
-  <line x1="${w - inset}" y1="0" x2="${w - inset}" y2="${h}" stroke="${LINE}" stroke-dasharray="3 8"/>
-  <line x1="0" y1="${top}" x2="${w}" y2="${top}" stroke="${LINE}"/>
-  <line x1="0" y1="${h - top}" x2="${w}" y2="${h - top}" stroke="${LINE}"/>
-  ${plus(inset, top)}${plus(w - inset, top)}${plus(inset, h - top)}${plus(w - inset, h - top)}`;
-};
-
-/** A cover: 1600 x 900, a kicker, the title large, a line under it, and a picture on the right. */
-function cover({ kicker, title, line, art }) {
-  const W = 1600;
-  const H = 900;
-  const x = 150;
-  const head = fit(title, { sizes: [92, 84, 76, 68, 60], weight: 700, max: 820, lines: 3, spacing: -3 });
-  const lh = Math.round(head.size * 1.04);
-  const top = 360 - ((head.lines.length - 1) * lh) / 2;
-  const sub = fit(line, { sizes: [28, 26, 24], weight: 500, max: 760, lines: 2 });
-  return frame(W, H, `${art}
-  ${rails(W, H)}
-  <circle cx="${x + 6}" cy="${top - head.size - 28}" r="6" fill="${ORANGE}"/>
-  ${t(x + 24, top - head.size - 20, kicker.toUpperCase(), { size: 20, weight: 700, fill: ORANGE, spacing: 3 })}
-  ${head.lines.map((l, i) => `<text x="${x}" y="${top + i * lh}" font-family="${FAMILY}" font-weight="700" font-size="${head.size}" fill="url(#silver)" letter-spacing="-3">${esc(l)}</text>`).join("\n  ")}
-  ${sub.lines.map((l, i) => t(x, top + (head.lines.length - 1) * lh + 70 + i * 40, l, { size: sub.size, fill: MUTED })).join("\n  ")}
-  ${t(x, H - 110, "PAWABASE BLOG", { size: 17, weight: 700, fill: FAINT, spacing: 3 })}`);
-}
-
 // ── brand marks ───────────────────────────────────────────────────────────
 
 /**
@@ -116,20 +68,6 @@ function pawabaseMark(x, y, size) {
   return `<g transform="translate(${x} ${y}) scale(${size / 256})">${inner}</g>`;
 }
 
-/** The ten platforms of the ranking: name, Simple Icons name (or none), and what each is best for. */
-const PLATFORMS = [
-  ["Pawabase", "pawabase", "Complete products and SaaS"],
-  ["Supabase", "Supabase", "Postgres primitives you assemble yourself"],
-  ["Firebase", "Firebase", "Mobile apps deep in Google's ecosystem"],
-  ["Convex", "Convex", "Reactive apps written in TypeScript"],
-  ["Appwrite", "Appwrite", "An open-source backend you self-host"],
-  ["AWS Amplify", null, "Teams standardised on AWS"],
-  ["PocketBase", "Pocketbase", "Small apps on a single server"],
-  ["Nhost", "Nhost", "GraphQL-first teams on Postgres"],
-  ["Xano", null, "No-code builders who need a backend"],
-  ["Back4App", null, "Existing Parse Server apps"],
-];
-
 /** A platform's logo inside a rounded tile; a name tile when there's no mark to draw. */
 function logoTile(x, y, w, h, [name, icon], { hot = false, label = true } = {}) {
   const box = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(w * 0.16)}" fill="${hot ? "rgba(255,106,0,.1)" : "#121214"}" stroke="${hot ? "rgba(255,106,0,.6)" : "rgba(252,248,245,.12)"}"/>`;
@@ -145,44 +83,6 @@ function logoTile(x, y, w, h, [name, icon], { hot = false, label = true } = {}) 
 }
 
 // ── the pictures ──────────────────────────────────────────────────────────
-
-/** The ranking's cover: the title, and the ten logos in rank order, the first lit. */
-function rankingCover() {
-  const W = 1600;
-  const H = 900;
-  const x = 150;
-  const tiles = PLATFORMS.map((p, i) => {
-    const col = i % 4;
-    const row = Math.floor(i / 4);
-    const tx = 905 + col * 150 + (row === 2 ? 150 : 0);
-    const ty = 180 + row * 175;
-    return `${logoTile(tx, ty, 132, 132, p, { hot: i === 0 })}${t(tx + 10, ty - 10, String(i + 1).padStart(2, "0"), { size: 15, weight: 700, fill: i === 0 ? ORANGE : FAINT, mono: true })}`;
-  }).join("");
-  const head = fit("The 10 best backend platforms of 2026", { sizes: [80, 72, 66, 60], weight: 700, max: 660, lines: 4, spacing: -3 });
-  const lh = Math.round(head.size * 1.04);
-  return frame(W, H, `${tiles}
-  ${rails(W, H)}
-  <circle cx="${x + 6}" cy="${232 - head.size}" r="6" fill="${ORANGE}"/>
-  ${t(x + 24, 240 - head.size, "THE 2026 RANKING", { size: 20, weight: 700, fill: ORANGE, spacing: 3 })}
-  ${head.lines.map((l, i) => `<text x="${x}" y="${300 + i * lh}" font-family="${FAMILY}" font-weight="700" font-size="${head.size}" fill="url(#silver)" letter-spacing="-3">${esc(l)}</text>`).join("\n  ")}
-  ${t(x, 330 + head.lines.length * lh, "Ranked on what decides whether a", { size: 26, fill: MUTED })}
-  ${t(x, 368 + head.lines.length * lh, "backend carries a product past launch.", { size: 26, fill: MUTED })}
-  ${t(x, H - 110, "PAWABASE BLOG", { size: 17, weight: 700, fill: FAINT, spacing: 3 })}`);
-}
-
-/** One platform's header in the ranking: its rank, its logo, its name and what it's best for. */
-function rankCard(i) {
-  const W = 1600;
-  const H = 520;
-  const [name, , best] = PLATFORMS[i];
-  const first = i === 0;
-  return frame(W, H, `${first ? `<radialGradient id="glow1" cx="85%" cy="30%" r="55%"><stop offset="0" stop-color="${ORANGE}" stop-opacity=".22"/><stop offset="1" stop-color="${ORANGE}" stop-opacity="0"/></radialGradient><rect width="${W}" height="${H}" fill="url(#glow1)"/>` : ""}
-  <text x="90" y="${H / 2 + 120}" font-family="${FAMILY}" font-weight="800" font-size="330" fill="none" stroke="${first ? "rgba(255,106,0,.7)" : "rgba(252,248,245,.16)"}" stroke-width="2.5" letter-spacing="-16">${String(i + 1).padStart(2, "0")}</text>
-  ${logoTile(560, 130, 260, 260, PLATFORMS[i], { hot: first, label: false })}
-  ${t(880, 228, first ? "#1 OF 10 · OUR PICK" : `#${i + 1} OF 10`, { size: 20, weight: 700, fill: first ? ORANGE : FAINT, spacing: 3 })}
-  ${t(876, 312, name, { size: 84, weight: 700, fill: IVORY, spacing: -3 })}
-  ${t(880, 370, `Best for: ${best}`, { size: 26, fill: MUTED })}`);
-}
 
 /** The frameworks Pawabase has setup guides for, as a strip of their marks. */
 function frameworks() {
@@ -206,27 +106,6 @@ function frameworks() {
   ${t(130, 128, "Typed SDKs for TypeScript and Python, and setup guides for the frameworks you already use.", { size: 23, fill: MUTED })}
   ${tiles}`);
 }
-
-/** The comparison's cover: Pawabase's mark against Supabase's. */
-function versusCover() {
-  const W = 1600;
-  const H = 900;
-  const x = 150;
-  return frame(W, H, `${rails(W, H)}
-  <rect x="975" y="335" width="230" height="230" rx="44" fill="#121214" stroke="rgba(252,248,245,.14)"/>
-  ${pawabaseMark(1010, 370, 160)}
-  ${t(1312, 466, "vs", { size: 44, weight: 700, fill: MUTED, anchor: "middle" })}
-  <rect x="1385" y="365" width="170" height="170" rx="34" fill="#121214" stroke="rgba(252,248,245,.14)"/>
-  ${mark("Supabase", 1420, 400, 100)}
-  <circle cx="${x + 6}" cy="${172}" r="6" fill="${ORANGE}"/>
-  ${t(x + 24, 180, "COMPARISON", { size: 20, weight: 700, fill: ORANGE, spacing: 3 })}
-  <text x="${x}" y="300" font-family="${FAMILY}" font-weight="700" font-size="92" fill="url(#silver)" letter-spacing="-3">Pawabase</text>
-  <text x="${x}" y="396" font-family="${FAMILY}" font-weight="700" font-size="92" fill="url(#silver)" letter-spacing="-3">vs Supabase</text>
-  ${t(x, 470, "Both start from Postgres. One hands you primitives;", { size: 28, fill: MUTED })}
-  ${t(x, 510, "the other hands you the whole system.", { size: 28, fill: MUTED })}
-  ${t(x, H - 110, "PAWABASE BLOG", { size: 17, weight: 700, fill: FAINT, spacing: 3 })}`);
-}
-
 
 /** A labelled node: a rounded tile with a mono label and a line. */
 const tile = (x, y, w, h, label, sub, { hot = false } = {}) => `<g>
@@ -285,27 +164,6 @@ function stitchedVsOne() {
   ${t(870, 118, "One project, one bill, one set of users and rules.", { size: 22, fill: MUTED })}
   <rect x="1035" y="436" width="300" height="70" rx="35" fill="#121214" stroke="rgba(255,106,0,.6)"/>
   ${t(1185, 480, "Pawabase", { size: 30, weight: 700, anchor: "middle" })}`);
-}
-
-/** How the ranking was scored: weighted criteria as bars. */
-function rubric() {
-  const W = 1600;
-  const H = 820;
-  const rows = [["Completeness out of the box", 25], ["Access control model", 15], ["Developer experience", 15], ["Automation: jobs, flows, email", 15], ["AI readiness", 10], ["Operations: environments, logs, backups", 10], ["Price and lock-in", 10]];
-  const x = 120;
-  const barX = 760;
-  const max = 25;
-  const body = rows.map(([label, w], i) => {
-    const y = 200 + i * 80;
-    const len = (w / max) * 620;
-    return `${t(x, y + 26, label, { size: 26, weight: 500 })}
-    <rect x="${barX}" y="${y}" width="620" height="36" rx="18" fill="rgba(252,248,245,.05)"/>
-    <rect x="${barX}" y="${y}" width="${len.toFixed(0)}" height="36" rx="18" fill="url(#sun)"/>
-    ${t(barX + 640, y + 27, `${w}%`, { size: 22, weight: 700, fill: IVORY, mono: true })}`;
-  }).join("\n  ");
-  return frame(W, H, `${t(x, 92, "HOW WE SCORED", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
-  ${t(x, 134, "Seven criteria, weighted by what decides whether a backend carries a product past launch.", { size: 24, fill: MUTED })}
-  ${body}`);
 }
 
 /** Where the work lives: built in, or code you write and run. */
@@ -383,30 +241,6 @@ function oneRule() {
 /** The AI providers a Pawabase environment can connect, for the gateway post. */
 const PROVIDERS = [["OpenAI", null], ["Anthropic", "Anthropic"], ["Gemini", "Googlegemini"], ["Mistral", "Mistralai"], ["Groq", null], ["xAI", null]];
 
-/** The gateway post's cover: the title, and the providers' tiles drawing into the Pawabase gateway. */
-function gatewayCover() {
-  const W = 1600;
-  const H = 900;
-  const x = 150;
-  const tiles = PROVIDERS.map((p, i) => {
-    const ty = 168 + i * 96;
-    const wire = `<path d="M 1062 ${ty + 40} C 1180 ${ty + 40}, 1200 450, 1300 450" fill="none" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 7" stroke-width="2"/>`;
-    return wire + logoTile(980, ty, 82, 82, p, { label: false });
-  }).join("");
-  return frame(W, H, `${tiles}
-  <rect x="1300" y="370" width="160" height="160" rx="36" fill="#121214" stroke="rgba(252,248,245,.14)"/>
-  ${pawabaseMark(1330, 400, 100)}
-  ${rails(W, H)}
-  <circle cx="${x + 6}" cy="172" r="6" fill="${ORANGE}"/>
-  ${t(x + 24, 180, "INTRODUCING", { size: 20, weight: 700, fill: ORANGE, spacing: 3 })}
-  <text x="${x}" y="292" font-family="${FAMILY}" font-weight="700" font-size="80" fill="url(#silver)" letter-spacing="-3">Call any AI model</text>
-  <text x="${x}" y="376" font-family="${FAMILY}" font-weight="700" font-size="80" fill="url(#silver)" letter-spacing="-3">without exposing</text>
-  <text x="${x}" y="460" font-family="${FAMILY}" font-weight="700" font-size="80" fill="url(#silver)" letter-spacing="-3">your keys</text>
-  ${t(x, 530, "One address for every model. Keys on the server,", { size: 27, fill: MUTED })}
-  ${t(x, 570, "your rules on every call.", { size: 27, fill: MUTED })}
-  ${t(x, H - 110, "PAWABASE BLOG", { size: 17, weight: 700, fill: FAINT, spacing: 3 })}`);
-}
-
 /** Keys in the browser, or keys behind the gateway. */
 function keysDiagram() {
   const W = 1600;
@@ -460,31 +294,23 @@ function baasStack() {
 
 const POSTS = {
   "2026/11-24-what-is-a-baas": {
-    cover: cover({ kicker: "Guide", title: "What is a BaaS?", line: "Backend as a service, explained: what's inside, how it works, and when it's the right choice.", art: `${bars(900, 140, 620, 600, { seed: 44, warmth: 0.16 })}` }),
     "baas-stack": baasStack(),
   },
   "2026/11-16-call-ai-models-without-exposing-your-keys": {
-    cover: gatewayCover(),
     keys: keysDiagram(),
   },
   "2026/11-15-introducing-pawabase": {
-    cover: cover({ kicker: "Announcing", title: "Introducing Pawabase", line: "The complete backend for anything you build, from a weekend project to the system a company runs on.", art: `${bars(900, 140, 620, 600, { seed: 9 })}` }),
     "one-system": oneSystem(),
     frameworks: frameworks(),
     "stitched-vs-one": stitchedVsOne(),
   },
   "2026/11-13-best-backend-as-a-service-platforms-2026": {
-    cover: rankingCover(),
-    rubric: rubric(),
-    ...Object.fromEntries(PLATFORMS.map((_, i) => [`rank-${String(i + 1).padStart(2, "0")}`, rankCard(i)])),
   },
   "2026/11-11-pawabase-vs-supabase": {
-    cover: versusCover(),
     "where-the-work-lives": whereTheWorkLives(),
     "one-rule": oneRule(),
   },
   "2026/11-09-build-a-saas-backend-in-an-afternoon": {
-    cover: cover({ kicker: "Guide", title: "A SaaS backend in one afternoon", line: "Tables, rules, sign-in, organizations, email and jobs, then production. One system, start to finish.", art: `${bars(900, 140, 620, 600, { seed: 31, warmth: 0.2 })}` }),
     afternoon: afternoon(),
   },
 };

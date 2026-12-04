@@ -234,3 +234,30 @@ a.bp-page:hover { color: var(--ix-text); background: rgba(252, 248, 245, 0.04); 
 @media (prefers-reduced-motion: reduce) {
   .bp-lightbox[open] { animation: none !important; }
 }
+
+
+/* ── the plain blog: pictures and titles, nothing around them ─────────────── */
+.bp-card-link, .bp-featured { border: 0; background: none; border-radius: 0; }
+.bp-card-link:hover, .bp-featured:hover { border-color: transparent; }
+.bp-card-media, .bp-featured .bp-card-media { border: 0; border-radius: 12px; }
+.bp-card-body { padding: 16px 2px 0; gap: 8px; }
+.bp-card-title { font-size: 19px; }
+.bp-featured { gap: clamp(24px, 3vw, 48px); margin-bottom: 56px; }
+.bp-featured-body { padding: 0; }
+.bp-cover .bp-picture { border: 0; border-radius: 12px; }
+.bp-post-head .bp-meta { margin-top: 20px; }
+.bp-post-head h1 { margin-top: 28px; }
+.bp-intro { border-bottom: 0; }
+.bp-card-meta { gap: 14px; font-size: 14px; }
+.bp-card-topic { color: var(--ix-text); }
+.bp-topics { margin: 0 0 36px; border-bottom: 0; gap: 26px; }
+.bp-topics a { padding: 0; border-bottom: 0; margin: 0; font-size: 15px; }
+.bp-card-link:hover .bp-card-media, .bp-featured:hover .bp-card-media { filter: brightness(1.08); }
+.bp-card-media { transition: filter 0.2s ease; }
+
+/* the contents: quiet, sticky beside the text; the section being read is lit */
+.bp-toc .bp-side-label { margin: 0 0 14px; color: var(--ix-faint); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.bp-toc a { border-left-color: transparent; }
+.bp-toc a.on { border-left-color: var(--ix-orange); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

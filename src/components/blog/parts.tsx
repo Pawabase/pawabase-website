@@ -24,16 +24,13 @@ function CardMedia({ post, eager, sizes }: { post: Post; eager: boolean; sizes: 
   );
 }
 
-/** Topic, date and reading time, in one quiet line. */
+/** The category, then the date: one quiet line. */
 function CardMeta({ post }: { post: Post }) {
   return (
     <span className="bp-card-meta">
       {post.draft && <span className="bp-draft">Draft</span>}
-      <span className="bp-card-topic">{post.category ?? post.tags[0] ?? "Blog"}</span>
-      <span aria-hidden="true">·</span>
+      {post.category && <span className="bp-card-topic">{post.category}</span>}
       <time dateTime={post.date}>{shortDate(post.date)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{post.readingTime} min read</span>
     </span>
   );
 }
@@ -50,7 +47,6 @@ export function PostCell({ post, eager = false }: { post: Post; eager?: boolean 
         <span className="bp-card-body">
           <CardMeta post={post} />
           <span className="bp-card-title">{post.title}</span>
-          <span className="bp-card-text">{post.description}</span>
         </span>
       </a>
     </li>
@@ -66,12 +62,6 @@ export function FeaturedPost({ post }: { post: Post }) {
         <CardMeta post={post} />
         <span className="bp-featured-title">{post.title}</span>
         <span className="bp-featured-text">{post.description}</span>
-        <span className="bp-meta">
-          <span className="bp-avatars" aria-hidden="true">
-            {authorsOf(post).map((a) => (a.avatar ? <img key={a.id} src={a.avatar} alt="" width={22} height={22} /> : <span key={a.id}>{a.name[0]}</span>))}
-          </span>
-          <span>{authorsOf(post).map((a) => a.name).join(", ")}</span>
-        </span>
       </span>
     </a>
   );

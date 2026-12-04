@@ -4,7 +4,10 @@ import { Icon } from "@/components/Icon";
 import { SitePage } from "@/components/site/SitePage";
 import { SiteNav } from "@/components/site/SiteNav";
 import { FeaturedPost, Pagination, PostCell } from "@/components/blog/parts";
-import { PER_PAGE, POSTS, TAGS, pageCount, postsTagged, tagNamed, type Post } from "@/lib/blog";
+import { PER_PAGE, POSTS, pageCount, postsTagged, tagNamed, tagSlug, type Post } from "@/lib/blog";
+
+/** The few main categories, in the order the newest post of each appears. Only those with a page of their own. */
+const CATEGORIES = [...new Set(POSTS.map((p) => p.category).filter((c): c is string => Boolean(c)))].filter((c) => tagNamed(tagSlug(c)));
 
 import "@/components/blog/blog.css";
 
@@ -24,19 +27,18 @@ function Header({ title, line, count }: { title: string; line: string; count?: s
           <h1>{title}{count && <span className="bp-count">{count}</span>}</h1>
           <p>{line}</p>
         </div>
-        <a href="/blog/rss.xml" className="sp-link bp-rss"><Icon name="send" size={14} /> RSS feed</a>
       </div>
     </header>
   );
 }
 
 function Topics({ active }: { active?: string }) {
-  if (TAGS.length < 2) return null;
+  if (CATEGORIES.length < 2) return null;
   return (
-    <nav className="bp-topics" aria-label="Topics">
-      <a href="/blog" aria-current={!active ? "page" : undefined}>All posts</a>
-      {TAGS.map((t) => (
-        <a key={t.slug} href={`/blog/tag/${t.slug}`} aria-current={active === t.slug ? "page" : undefined}>{t.name}</a>
+    <nav className="bp-topics" aria-label="Categories">
+      <a href="/blog" aria-current={!active ? "page" : undefined}>All</a>
+      {CATEGORIES.map((c) => (
+        <a key={c} href={`/blog/tag/${tagSlug(c)}`} aria-current={active === tagSlug(c) ? "page" : undefined}>{c}</a>
       ))}
     </nav>
   );
@@ -74,10 +76,10 @@ export function BlogList({ page = 1 }: { page?: number }) {
   const featured = page === 1 ? shown[0] : undefined;
   return (
     <SitePage title={page > 1 ? `Blog, page ${page}` : "Blog"} description="Product updates and engineering notes from the people building Pawabase.">
-      <Header title="Blog" line={page > 1 ? `Page ${page} of ${pages}.` : "Product updates, guides and engineering notes from the people building Pawabase."} />
+      <Header title="Blog" line={page > 1 ? `Page ${page} of ${pages}.` : "Product updates and engineering notes."} />
       <section className="bp-list" aria-label="Posts" data-plain="">
-        {featured && <FeaturedPost post={featured} />}
         <Topics />
+        {featured && <FeaturedPost post={featured} />}
         <Grid shown={featured ? shown.slice(1) : shown} rest={POSTS.slice(end)} key={page} />
         <Pagination page={page} pages={pages} />
       </section>
