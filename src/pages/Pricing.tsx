@@ -27,7 +27,7 @@ function Hero() {
       <SiteNav />
       <div className="pr-hero-copy">
         <h1 id="page-title" data-reveal="up">Start free. Grow on a plan that fits.</h1>
-        <p data-reveal="up">Every plan has the whole system. Paid plans add room, longer history and compute credit for database servers of your own.</p>
+        <p data-reveal="up">Every project gets a database of its own, on every plan. Paid plans add projects, bigger databases and longer history.</p>
         <div className="pr-hero-tools" data-reveal="up">
           <CurrencyPicker />
           <span>Billed monthly in naira</span>
@@ -61,8 +61,8 @@ function Hero() {
 
 const STEPS = [
   {
-    title: "Your plan's credit comes first",
-    copy: "Each paid plan brings compute credit every month for database servers and their storage. What a month leaves unused carries into the next one.",
+    title: "Every project has its own database",
+    copy: "Not a shared one. Your plan sets its size: 1 vCPU and 1 GB on Free and Starter, more on Pro and Business.",
     art: (
       <svg viewBox="0 0 160 72" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
@@ -75,8 +75,8 @@ const STEPS = [
     ),
   },
   {
-    title: "Buy credits when you need more",
-    copy: "Credits you buy never expire. They are used after the plan's credit, and a bigger server only starts when there is enough to run it to the month's end.",
+    title: "Grow a database by the hour",
+    copy: "On a paid plan, run any project's database bigger, up to 16 vCPU and 32 GB, without a restart. You pay only for what is above your plan's size, for the hours it runs. Dedicated servers are a separate product any plan can add.",
     art: (
       <svg viewBox="0 0 160 72" aria-hidden="true">
         {[0, 1, 2].map((i) => <rect key={i} x={20} y={46 - i * 12} width="62" height="10" rx="5" className="pr-art-fill" />)}
@@ -102,7 +102,7 @@ const STEPS = [
 function Credits() {
   return (
     <section className="ix-section pr-sec" aria-labelledby="credits-title" data-plain="">
-      <SectionHead id="credits-title" title="How credits work" lead="Shared usage comes with the plan. Servers of your own are paid with credits." />
+      <SectionHead id="credits-title" title="How it works" lead="Your plan sets your projects and how big their databases are. Anything bigger is paid by the hour from credits." />
       <ol className="pr-steps" data-reveal="up">
         {STEPS.map((step, i) => (
           <li key={step.title}>
@@ -165,9 +165,10 @@ function Compare() {
 }
 
 const QUESTIONS: [string, string][] = [
-  ["What is compute credit?", "Money on your plan for database servers of your own and their storage. A server is charged by the hour at the size it runs, and the credit pays for it first."],
+  ["Is my database shared with other customers?", "No. Every project, on every plan, has a PostgreSQL database of its own. Your plan sets its size, and on a paid plan you can make it bigger by the hour."],
+  ["What is a dedicated server?", "A whole server for one project's database, separate from the plans. Any organization can add one; it is charged by the hour at the size it runs, from your credits."],
   ["What happens when a project reaches its plan's amounts?", "With the spend cap on (the default), that usage stops until next month or until you move up a plan. With it off, the extra is charged from your credits at the price list's rates."],
-  ["Do credits expire?", "Credits you buy never expire. The compute credit that comes with a plan is for its month, and what is left carries into the next month once."],
+  ["Do credits expire?", "No. Credits you buy never expire. They pay for bigger databases, extra projects beyond your plan's, dedicated servers, and usage beyond your plan when the spend cap is off."],
   ["Which currencies can I pay in?", "Plans and credits are charged in naira through Paystack. The currency picker shows the prices in your currency as a guide only."],
 ];
 
@@ -189,7 +190,7 @@ function Questions() {
 
 export default function PricingPage() {
   return (
-    <SitePage title="Pricing" description="Pawabase Cloud pricing: start free, then plans with compute credit, more room and longer history. Billed monthly in naira.">
+    <SitePage title="Pricing" description="Pawabase Cloud pricing: every project has its own database. Start free, then plans with more projects, bigger databases and longer history. Billed monthly in naira.">
       <Hero />
       <Credits />
       <Compare />

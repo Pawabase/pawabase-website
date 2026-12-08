@@ -11,17 +11,18 @@
    "included": {
     "requests": 100000,
     "bandwidth": 5,
-    "database": 0.5,
+    "database": 1,
     "files": 1,
     "users": 50000,
     "emails": 100,
     "flow_runs": 1000,
     "realtime_messages": 200000
    },
-   "projects": 2,
+   "projects": 1,
    "perks": [
+    "1 project",
+    "A database of its own: 1 vCPU, 1 GB memory, 1 GB storage",
     "Community support",
-    "1 backup kept",
     "Request logs for 1 day"
    ],
    "traffic": [
@@ -38,6 +39,10 @@
    "assurances": [
     "spend_controls"
    ],
+   "database": "micro",
+   "database_storage_gb": 1,
+   "extra_project": 0,
+   "listed": true,
    "retention": {
     "request_retention_days": 1,
     "firewall_event_retention_days": 1,
@@ -49,30 +54,37 @@
     "job_run_retention_days": 1,
     "mail_log_retention_days": 3,
     "alarm_event_retention_days": 7
+   },
+   "database_size": {
+    "code": "micro",
+    "label": "Micro",
+    "cpu": 1,
+    "memory_gb": 1
    }
   },
   {
    "key": "starter",
    "label": "Starter",
    "description": "For a first app in production.",
-   "monthly": 3200000,
-   "compute_credit": 2800000,
+   "monthly": 1500000,
+   "compute_credit": 0,
    "included": {
     "requests": 2000000,
     "bandwidth": 100,
-    "database": 4,
+    "database": 10,
     "files": 25,
     "users": 75000,
     "emails": 1000,
     "flow_runs": 25000,
     "realtime_messages": 3000000
    },
-   "projects": 10,
+   "projects": 2,
    "perks": [
-    "\u20a628,000 of compute credit every month",
+    "2 projects, more at \u20a69,000 a month each",
+    "Each database: 1 vCPU, 1 GB memory, 10 GB storage",
+    "Bigger databases by the hour",
     "Email support, replies within 2 business days",
-    "3 backups kept",
-    "Spend cap, limits and alerts"
+    "7 days of backups"
    ],
    "traffic": [
     300,
@@ -81,13 +93,17 @@
    ],
    "own_emails": 25000,
    "history": "starter",
-   "backups": 3,
+   "backups": 7,
    "environments": 5,
    "contact": false,
    "support": "Email, within 2 business days",
    "assurances": [
     "spend_controls"
    ],
+   "database": "micro",
+   "database_storage_gb": 10,
+   "extra_project": 900000,
+   "listed": true,
    "retention": {
     "request_retention_days": 3,
     "firewall_event_retention_days": 3,
@@ -99,30 +115,37 @@
     "job_run_retention_days": 7,
     "mail_log_retention_days": 14,
     "alarm_event_retention_days": 30
+   },
+   "database_size": {
+    "code": "micro",
+    "label": "Micro",
+    "cpu": 1,
+    "memory_gb": 1
    }
   },
   {
    "key": "pro",
    "label": "Pro",
    "description": "For apps in production.",
-   "monthly": 6000000,
-   "compute_credit": 5000000,
+   "monthly": 4000000,
+   "compute_credit": 0,
    "included": {
     "requests": 5000000,
     "bandwidth": 250,
-    "database": 8,
+    "database": 10,
     "files": 100,
     "users": 100000,
     "emails": 5000,
     "flow_runs": 100000,
     "realtime_messages": 5000000
    },
-   "projects": 100,
+   "projects": 3,
    "perks": [
-    "\u20a650,000 of compute credit every month",
+    "3 projects, more at \u20a612,000 a month each",
+    "Each database: 1 vCPU, 2 GB memory, 10 GB storage",
+    "Bigger databases by the hour",
     "Email support, replies within 1 business day",
-    "7 backups kept",
-    "Spend cap, limits and alerts"
+    "30 days of backups"
    ],
    "traffic": [
     1000,
@@ -131,13 +154,17 @@
    ],
    "own_emails": 100000,
    "history": "pro",
-   "backups": 7,
+   "backups": 30,
    "environments": 50,
    "contact": false,
    "support": "Email, within 1 business day",
    "assurances": [
     "spend_controls"
    ],
+   "database": "mini",
+   "database_storage_gb": 10,
+   "extra_project": 1200000,
+   "listed": true,
    "retention": {
     "request_retention_days": 7,
     "firewall_event_retention_days": 7,
@@ -149,6 +176,147 @@
     "job_run_retention_days": 14,
     "mail_log_retention_days": 30,
     "alarm_event_retention_days": 90
+   },
+   "database_size": {
+    "code": "mini",
+    "label": "Mini",
+    "cpu": 1,
+    "memory_gb": 2
+   }
+  },
+  {
+   "key": "business",
+   "label": "Business",
+   "description": "For teams running several products.",
+   "monthly": 12000000,
+   "compute_credit": 0,
+   "included": {
+    "requests": 25000000,
+    "bandwidth": 1000,
+    "database": 20,
+    "files": 250,
+    "users": 250000,
+    "emails": 20000,
+    "flow_runs": 500000,
+    "realtime_messages": 25000000
+   },
+   "projects": 5,
+   "perks": [
+    "5 projects, more at \u20a625,000 a month each",
+    "Each database: 2 vCPU, 2 GB memory, 20 GB storage",
+    "Bigger databases by the hour",
+    "Priority support, 4-hour replies",
+    "Shared Slack or WhatsApp channel",
+    "30 days of backups",
+    "Longer history: 30-day request logs"
+   ],
+   "traffic": [
+    3000,
+    10000,
+    5000
+   ],
+   "own_emails": 500000,
+   "history": "team",
+   "backups": 30,
+   "environments": 50,
+   "contact": false,
+   "support": "Priority, within 4 hours",
+   "assurances": [
+    "spend_controls",
+    "shared_channel",
+    "onboarding",
+    "long_history"
+   ],
+   "database": "small",
+   "database_storage_gb": 20,
+   "extra_project": 2500000,
+   "listed": true,
+   "retention": {
+    "request_retention_days": 30,
+    "firewall_event_retention_days": 30,
+    "audit_retention_days": 365,
+    "login_event_retention_days": 180,
+    "flow_run_retention_days": 30,
+    "event_log_retention_days": 30,
+    "webhook_delivery_retention_days": 30,
+    "job_run_retention_days": 30,
+    "mail_log_retention_days": 90,
+    "alarm_event_retention_days": 180
+   },
+   "database_size": {
+    "code": "small",
+    "label": "Small",
+    "cpu": 2,
+    "memory_gb": 2
+   }
+  },
+  {
+   "key": "enterprise",
+   "label": "Enterprise",
+   "description": "For large organizations and regulated industries.",
+   "monthly": 0,
+   "compute_credit": 0,
+   "included": {
+    "requests": 100000000,
+    "bandwidth": 5000,
+    "database": 200,
+    "files": 1000,
+    "users": 1000000,
+    "emails": 100000,
+    "flow_runs": 2000000,
+    "realtime_messages": 100000000
+   },
+   "projects": 100,
+   "perks": [
+    "Custom amounts and database sizes",
+    "A contract, invoices and bank transfer",
+    "Custom SLA and security review",
+    "Volume pricing on dedicated servers",
+    "Everything in Business"
+   ],
+   "traffic": [
+    10000,
+    50000,
+    25000
+   ],
+   "own_emails": 2000000,
+   "history": "scale",
+   "backups": 30,
+   "environments": 50,
+   "contact": true,
+   "support": "Dedicated team",
+   "assurances": [
+    "spend_controls",
+    "shared_channel",
+    "onboarding",
+    "long_history",
+    "named_engineer",
+    "migration",
+    "compliance",
+    "sla",
+    "contract"
+   ],
+   "database": "medium",
+   "database_storage_gb": 50,
+   "extra_project": 0,
+   "listed": true,
+   "retention": {
+    "request_retention_days": 90,
+    "firewall_event_retention_days": 90,
+    "audit_retention_days": 730,
+    "login_event_retention_days": 365,
+    "flow_run_retention_days": 90,
+    "event_log_retention_days": 90,
+    "webhook_delivery_retention_days": 90,
+    "job_run_retention_days": 90,
+    "mail_log_retention_days": 365,
+    "alarm_event_retention_days": 365
+   },
+   "database_size": {
+    "code": "medium",
+    "label": "Medium",
+    "cpu": 2,
+    "memory_gb": 4
    }
   },
   {
@@ -192,6 +360,10 @@
     "onboarding",
     "long_history"
    ],
+   "database": "small",
+   "database_storage_gb": 20,
+   "extra_project": 0,
+   "listed": false,
    "retention": {
     "request_retention_days": 30,
     "firewall_event_retention_days": 30,
@@ -203,6 +375,12 @@
     "job_run_retention_days": 30,
     "mail_log_retention_days": 90,
     "alarm_event_retention_days": 180
+   },
+   "database_size": {
+    "code": "small",
+    "label": "Small",
+    "cpu": 2,
+    "memory_gb": 2
    }
   },
   {
@@ -251,6 +429,10 @@
     "compliance",
     "sla"
    ],
+   "database": "medium",
+   "database_storage_gb": 50,
+   "extra_project": 0,
+   "listed": false,
    "retention": {
     "request_retention_days": 90,
     "firewall_event_retention_days": 90,
@@ -262,65 +444,12 @@
     "job_run_retention_days": 90,
     "mail_log_retention_days": 365,
     "alarm_event_retention_days": 365
-   }
-  },
-  {
-   "key": "enterprise",
-   "label": "Enterprise",
-   "description": "For large organizations and regulated industries.",
-   "monthly": 0,
-   "compute_credit": 0,
-   "included": {
-    "requests": 100000000,
-    "bandwidth": 5000,
-    "database": 200,
-    "files": 1000,
-    "users": 1000000,
-    "emails": 200000,
-    "flow_runs": 2000000,
-    "realtime_messages": 100000000
    },
-   "projects": 100,
-   "perks": [
-    "Custom amounts and compute credit",
-    "A contract, invoices and bank transfer",
-    "Custom SLA and security review",
-    "Volume pricing on servers",
-    "Everything in Scale"
-   ],
-   "traffic": [
-    10000,
-    50000,
-    25000
-   ],
-   "own_emails": 2000000,
-   "history": "scale",
-   "backups": 30,
-   "environments": 50,
-   "contact": true,
-   "support": "Dedicated team",
-   "assurances": [
-    "spend_controls",
-    "shared_channel",
-    "onboarding",
-    "long_history",
-    "named_engineer",
-    "migration",
-    "compliance",
-    "sla",
-    "contract"
-   ],
-   "retention": {
-    "request_retention_days": 90,
-    "firewall_event_retention_days": 90,
-    "audit_retention_days": 730,
-    "login_event_retention_days": 365,
-    "flow_run_retention_days": 90,
-    "event_log_retention_days": 90,
-    "webhook_delivery_retention_days": 90,
-    "job_run_retention_days": 90,
-    "mail_log_retention_days": 365,
-    "alarm_event_retention_days": 365
+   "database_size": {
+    "code": "medium",
+    "label": "Medium",
+    "cpu": 2,
+    "memory_gb": 4
    }
   }
  ],
@@ -499,5 +628,54 @@
    "month": 53290000
   }
  ],
- "hours_per_month": 730
+ "hours_per_month": 730,
+ "database_sizes": [
+  {
+   "code": "micro",
+   "label": "Micro",
+   "cpu": 1,
+   "memory_gb": 1
+  },
+  {
+   "code": "mini",
+   "label": "Mini",
+   "cpu": 1,
+   "memory_gb": 2
+  },
+  {
+   "code": "small",
+   "label": "Small",
+   "cpu": 2,
+   "memory_gb": 2
+  },
+  {
+   "code": "medium",
+   "label": "Medium",
+   "cpu": 2,
+   "memory_gb": 4
+  },
+  {
+   "code": "large",
+   "label": "Large",
+   "cpu": 4,
+   "memory_gb": 8
+  },
+  {
+   "code": "xlarge",
+   "label": "X-Large",
+   "cpu": 8,
+   "memory_gb": 16
+  },
+  {
+   "code": "2xlarge",
+   "label": "2X-Large",
+   "cpu": 16,
+   "memory_gb": 32
+  }
+ ],
+ "database_prices": {
+  "cpu_hour": 1600,
+  "memory_gb_hour": 600,
+  "storage_gb_month": 40000
+ }
 }

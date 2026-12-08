@@ -25,8 +25,8 @@ export default function RefundPage() {
           offer refunds for partial months. When you move to Free, your plan stays until the end of the month you paid for.
         </p>
         <p>
-          The compute credit that comes with a plan is part of that plan. Credit left unused at the end of a month is not refunded or paid
-          out.
+          Earlier plans (Team and Scale) come with compute credit as part of the plan. Credit left unused at the end of a month is not
+          refunded or paid out.
         </p>
       </section>
 

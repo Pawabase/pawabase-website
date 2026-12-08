@@ -18,7 +18,7 @@ export type PricingMetric = {
 /** Pawabase Cloud's price list, as `prices.public` answers it (pawabase-cloud/backend/pawacloud/pricing.py `catalog()`). The website reads
  *  it live from Cloud (hooks/usePlans.ts); catalog.json is a copy of it for when Cloud cannot be reached. Regenerate the copy when the
  *  prices change, in pawabase-cloud/backend:
- *    .venv/bin/python -c "import json; from pawacloud import pricing; c = pricing.catalog(); print(json.dumps({k: c[k] for k in ('currency', 'minor_unit', 'plans', 'assurances', 'meters', 'servers', 'hours_per_month')}, indent=1))" > ../../pawabase-website/src/components/pricing/catalog.json */
+ *    .venv/bin/python -c "import json; from pawacloud import pricing; c = pricing.catalog(); print(json.dumps({k: c[k] for k in ("currency", "minor_unit", "plans", "assurances", "meters", "servers", "hours_per_month", "database_sizes", "database_prices")}, indent=1))" > ../../pawabase-website/src/components/pricing/catalog.json */
 export type CatalogPlan = {
   key: string;
   label: string;
@@ -36,6 +36,10 @@ export type CatalogPlan = {
   assurances: string[];
   included: Record<string, number>;
   retention: Record<string, number>;
+  listed?: boolean;
+  database_storage_gb?: number;
+  extra_project?: number;
+  database_size?: { code: string; label: string; cpu: number; memory_gb: number };
 };
 export type CatalogServer = { code: string; name: string; vcpus: number; memory_gb: number; hour: number; month: number };
 export type Catalog = { minor_unit: number; plans: CatalogPlan[]; assurances: Record<string, string>; servers?: CatalogServer[] };
@@ -48,9 +52,13 @@ const naira = (minor: number, unit: number) => `₦${Math.round(minor / unit).to
 type Row = { group: string; label: string; note?: string; value: (p: CatalogPlan, unit: number) => string };
 
 const ROWS: Row[] = [
+  { group: "Projects and databases", label: "Projects", value: (p) => (p.projects >= 100 ? "Unlimited" : String(p.projects)) },
+  { group: "Projects and databases", label: "Each project's database", note: "Its own PostgreSQL, not shared with anyone.", value: (p) => (p.database_size ? `${p.database_size.cpu} vCPU · ${p.database_size.memory_gb} GB` : "—") },
+  { group: "Projects and databases", label: "Database storage / project", value: (p) => (p.database_storage_gb ? size(p.database_storage_gb) : "—") },
+  { group: "Projects and databases", label: "Another project / month", value: (p, u) => (p.extra_project ? naira(p.extra_project, u) : "—") },
+  { group: "Projects and databases", label: "Bigger databases", note: "Up to 16 vCPU · 32 GB, by the hour.", value: (p) => (p.monthly ? "Included" : "—") },
   { group: "Included each month", label: "API requests / month", value: (p) => short(p.included.requests) },
   { group: "Included each month", label: "Monthly active users", value: (p) => short(p.included.users) },
-  { group: "Included each month", label: "Database", value: (p) => size(p.included.database) },
   { group: "Included each month", label: "File storage", value: (p) => size(p.included.files) },
   { group: "Included each month", label: "Bandwidth / month", value: (p) => size(p.included.bandwidth) },
   { group: "Included each month", label: "Flow runs / month", value: (p) => short(p.included.flow_runs) },
@@ -63,10 +71,8 @@ const ROWS: Row[] = [
   { group: "Logs and history", label: "Request log history", value: (p) => days(p.retention.request_retention_days) },
   { group: "Logs and history", label: "Flow run history", value: (p) => days(p.retention.flow_run_retention_days) },
   { group: "Logs and history", label: "Audit and sign-in history", value: (p) => days(p.retention.audit_retention_days) },
-  { group: "Servers and projects", label: "Compute credit / month", note: "Pays for database servers of your own. Buy more credits any time.", value: (p, u) => (p.compute_credit ? naira(p.compute_credit, u) : "—") },
-  { group: "Servers and projects", label: "Projects", value: (p) => (p.projects >= 100 ? "Unlimited" : String(p.projects)) },
-  { group: "Servers and projects", label: "Environments / project", value: (p) => String(p.environments) },
-  { group: "Servers and projects", label: "Backups kept", value: (p) => String(p.backups) },
+  { group: "More", label: "Environments / project", value: (p) => String(p.environments) },
+  { group: "More", label: "Backups kept", value: (p) => String(p.backups) },
   { group: "Support", label: "Support", value: (p) => p.support },
 ];
 
@@ -75,15 +81,16 @@ export type Enterprise = { name: string; description: string; perks: string[] } 
 
 export function fromCatalog(source: Catalog): { plans: Plan[]; metrics: PricingMetric[]; enterprise: Enterprise } {
   const unit = source.minor_unit || 100;
-  const shown = source.plans.filter((p) => !p.contact);
+  const shown = source.plans.filter((p) => !p.contact && p.listed !== false);
   const plans = shown.map((p) => ({
     name: p.label,
     price: String(p.monthly / unit),
     description: p.description,
     featured: p.key === "pro",
     features: [
-      p.compute_credit ? `${naira(p.compute_credit, unit)} compute credit every month` : "The free monthly allowance, no card",
-      p.projects >= 100 ? "Unlimited projects" : `${p.projects} projects`,
+      p.projects >= 100 ? "Unlimited projects" : `${p.projects} project${p.projects === 1 ? "" : "s"}${p.extra_project ? `, more at ${naira(p.extra_project, unit)}/mo` : ""}`,
+      p.database_size ? `Each with its own database: ${p.database_size.cpu} vCPU · ${p.database_size.memory_gb} GB` : "Its own database",
+      p.monthly ? "Bigger databases by the hour" : "The free monthly allowance, no card",
       `${short(p.included.requests)} API requests a month`,
       p.support === "Community" ? "Community support" : `${p.support.split(",")[0]} support`,
     ],
