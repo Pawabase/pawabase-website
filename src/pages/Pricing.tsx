@@ -74,12 +74,14 @@ function Plans() {
       </div>
       {enterprise && (
         <article className="ag-card pp-enterprise" data-reveal="up">
-          <div className="pp-enterprise-copy">
-            <h3>{enterprise.name}</h3>
-            <p>{enterprise.description} Custom amounts, a contract and invoices.</p>
+          <div className="pp-enterprise-top">
+            <div>
+              <h3>{enterprise.name}</h3>
+              <p>{enterprise.description} Custom amounts, a contract and invoices.</p>
+            </div>
+            <a href={SALES_LINK} className="btn">Talk to us <Arrow /></a>
           </div>
-          <ul className="pp-list pp-enterprise-list">{enterprise.perks.slice(0, 4).map((perk) => <li key={perk}><Tick />{perk}</li>)}</ul>
-          <a href={SALES_LINK} className="btn">Talk to us <Arrow /></a>
+          <ul className="pp-enterprise-perks">{enterprise.perks.slice(0, 4).map((perk) => <li key={perk}><Tick />{perk}</li>)}</ul>
         </article>
       )}
       <p className="ag-works pp-promises">No card for Free · Change or cancel any time · A spend cap is on by default · Your data is never deleted for a late payment</p>
@@ -87,57 +89,49 @@ function Plans() {
   );
 }
 
-const DATABASE_ROWS: [string, string, string][] = [
-  ["What it is", "A PostgreSQL database of the project's own", "A whole server for one project's database"],
-  ["Size", "Set by your plan, from 1 vCPU · 1 GB", "From 1 vCPU · 2 GB to 16 vCPU · 64 GB"],
-  ["Growing", "Up to 16 vCPU · 32 GB, by the hour, no restart", "Resize, add storage and read replicas"],
-  ["Billing", "In the plan; bigger sizes by the hour", "By the hour at the size it runs"],
-  ["Uses one of your plan's projects", "Yes", "No, it is a product of its own"],
-];
-
 function DatabasePricing() {
   const { sizes, dedicated } = usePlans();
   const { show } = useCurrency();
   return (
-    <section id="databases" className="ix-section" aria-labelledby="db-title" data-plain="">
+    <section id="databases" className="ix-section ix-band ag pp-band" aria-labelledby="db-title" data-plain="">
       <SectionHead id="db-title" title="Database pricing" lead="Each project's database comes with your plan. Make it bigger by the hour when you need to, or give a project a server of its own." />
-      <div className="pp-surface" data-reveal="up">
-        <table className="pp-rows pp-versus">
-          <caption className="sr-only">A plan's database compared with a dedicated server</caption>
-          <colgroup><col style={{ width: "28%" }} /><col /><col /></colgroup>
-          <thead><tr><th scope="col"><span className="sr-only">What</span></th><th scope="col">On your plan</th><th scope="col">Dedicated server</th></tr></thead>
-          <tbody>
-            {DATABASE_ROWS.map(([label, plan, server]) => (
-              <tr key={label}><th scope="row">{label}</th><td>{plan}</td><td>{server}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="pp-split">
-          <div>
-            <h3>Bigger databases</h3>
-            <p>Charged only above your plan's own size.</p>
-            <table className="pp-rows">
-              <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
-              <tbody>
-                {sizes.map((d) => (
-                  <tr key={d.code}><th scope="row">{d.label}</th><td>{d.cpu} vCPU · {d.memoryGb} GB</td><td className="num">{d.month ? `+${show(d.month)}` : "Included"}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div id="dedicated">
-            <h3>Dedicated servers</h3>
-            <p>In Lagos, on any plan. A 30 GB disk, backups and monitoring included.</p>
-            <table className="pp-rows">
-              <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">An hour</th><th scope="col" className="num">A month</th></tr></thead>
-              <tbody>
-                {dedicated.map((z) => (
-                  <tr key={z.code}><th scope="row">{z.name}</th><td>{z.vcpus} vCPU · {z.memoryGb} GB</td><td className="num">{show(z.hour)}</td><td className="num">{show(z.month)}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div className="pp-db" data-reveal="up">
+        <article className="ag-card pp-db-card">
+          <span className="ix-caps">On your plan</span>
+          <h3>A database of the project's own</h3>
+          <ul className="pp-db-facts">
+            <li><Tick />Comes with every plan, sized by the plan</li>
+            <li><Tick />Grow it to 16 vCPU · 32 GB without a restart</li>
+            <li><Tick />Pay only above your plan's size, by the hour</li>
+          </ul>
+          <table className="pp-rows pp-db-table">
+            <caption className="sr-only">Project database sizes and what each costs above the smallest</caption>
+            <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
+            <tbody>
+              {sizes.map((d) => (
+                <tr key={d.code}><th scope="row">{d.label}</th><td>{d.cpu} vCPU · {d.memoryGb} GB</td><td className="num">{d.month ? `+${show(d.month)}` : "Included"}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
+        <article id="dedicated" className="ag-card pp-db-card">
+          <span className="ix-caps">Dedicated server</span>
+          <h3>A whole server for one project</h3>
+          <ul className="pp-db-facts">
+            <li><Tick />In Lagos, on any plan, outside your plan's projects</li>
+            <li><Tick />30 GB disk, backups and monitoring included</li>
+            <li><Tick />Resize, add storage and read replicas</li>
+          </ul>
+          <table className="pp-rows pp-db-table">
+            <caption className="sr-only">Dedicated server sizes and prices</caption>
+            <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
+            <tbody>
+              {dedicated.map((z) => (
+                <tr key={z.code}><th scope="row">{z.name}</th><td>{z.vcpus} vCPU · {z.memoryGb} GB</td><td className="num">{show(z.month)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
       </div>
     </section>
   );
