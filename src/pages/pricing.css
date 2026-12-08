@@ -22,6 +22,16 @@
 .pp-price { display: flex; align-items: baseline; gap: 6px; margin: 22px 0 22px; }
 .pp-price b { font-size: clamp(30px, 2.7vw, 38px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ix-text); font-variant-numeric: tabular-nums; }
 .pp-price span { font-size: 13.5px; color: var(--ix-faint); }
+/* every card has the same rows in the same order, so the four read across like a table */
+.pp-specs { margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.pp-specs > div { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; height: 66px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.pp-specs > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.pp-specs dt { flex: none; font-size: 13px; color: rgba(252, 248, 245, 0.45); }
+.pp-specs dd { margin: 0; text-align: right; }
+.pp-specs dd b { display: block; font-size: 14px; font-weight: 500; color: rgba(252, 248, 245, 0.92); font-variant-numeric: tabular-nums; }
+.pp-specs dd span { display: block; margin-top: 2px; font-size: 12px; color: rgba(252, 248, 245, 0.4); }
+.pp-plan.is-featured .pp-specs dd b { color: #fff; }
+
 .pp-list { margin: 24px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .pp-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; color: rgba(252, 248, 245, 0.62); }
 .pp-list li + li { margin-top: 10px; }
@@ -49,6 +59,12 @@
 .pp-db-facts li + li { margin-top: 9px; }
 .pp-db-table th, .pp-db-table td { padding-left: 28px; padding-right: 28px; }
 .pp-db-table thead th { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.pp-more { border-top: 1px solid rgba(255, 255, 255, 0.055); }
+.pp-db-foot { max-width: none !important; margin: 0; padding: 14px 28px; border-top: 1px solid rgba(255, 255, 255, 0.055); font-size: 13.5px; color: rgba(252, 248, 245, 0.55); }
+.pp-more summary { cursor: pointer; list-style: none; padding: 14px 28px; font-size: 13.5px; color: rgba(252, 248, 245, 0.55); }
+.pp-more summary::-webkit-details-marker { display: none; }
+.pp-more summary::after { content: " +"; color: var(--ix-faint); }
+.pp-more[open] summary::after { content: " –"; }
 
 /* ── one surface, rows divided by hairlines ── */
 .pp-surface { margin: 0 var(--ix-gutter); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.065); border-radius: 16px;

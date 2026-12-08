@@ -11,6 +11,8 @@ export type Plan = {
   lead?: string;
   /** One line that sets the plan apart, shown in its own box. */
   highlight?: string;
+  /** The same rows, in the same order, on every plan's card: what lines the cards up. */
+  rows?: { label: string; value: string; note?: string }[];
 };
 
 export type PricingMetric = {
@@ -114,7 +116,18 @@ export function fromCatalog(source: Catalog): { plans: Plan[]; metrics: PricingM
       features.push(p.support.startsWith("Priority") ? "Priority support, 4-hour replies" : `Email support, ${p.support.split(", ")[1] ?? "replies in business days"}`);
       for (const key of p.assurances) if (!below.assurances.includes(key) && source.assurances[key]) features.push(source.assurances[key]);
     }
+    const rows = [
+      { label: "Projects", value: p.projects >= 100 ? "Unlimited" : String(p.projects), note: p.extra_project ? `more at ${naira(p.extra_project, unit)} each` : "" },
+      { label: "Database", value: db ? `${db.cpu} vCPU · ${db.memory_gb} GB` : "—", note: p.monthly ? "bigger by the hour" : "" },
+      { label: "Database storage", value: size(p.database_storage_gb || 1), note: "per project" },
+      { label: "API requests", value: short(p.included.requests), note: "a month" },
+      { label: "Active users", value: short(p.included.users), note: "a month" },
+      { label: "Request logs", value: days(p.retention.request_retention_days), note: "" },
+      { label: "Backups", value: `${p.backups} ${p.backups === 1 ? "day" : "days"}`, note: "" },
+      { label: "Support", value: p.support.split(",")[0], note: p.support.split(", ")[1] ?? "" },
+    ];
     return {
+      rows,
       key: p.key,
       name: p.label,
       price: String(p.monthly / unit),

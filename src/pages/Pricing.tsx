@@ -64,10 +64,14 @@ function Plans() {
               <p className="pp-plan-desc">{plan.description}</p>
               <div className="pp-price"><b>{paid ? show(Number(plan.price)) : zero}</b><span>/ month</span></div>
               <a href={SIGN_UP} className={`btn btn-block ${plan.featured ? "btn-light" : ""}`}>{paid ? `Choose ${plan.name}` : "Start for free"}</a>
-              <ul className="pp-list">
-                {plan.lead && <li className="pp-list-lead">{plan.lead}</li>}
-                {plan.features.map((f) => <li key={f}><Tick />{f}</li>)}
-              </ul>
+              <dl className="pp-specs">
+                {(plan.rows || []).map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd><b>{row.value}</b>{row.note ? <span>{row.note}</span> : null}</dd>
+                  </div>
+                ))}
+              </dl>
             </article>
           );
         })}
@@ -106,6 +110,7 @@ function DatabasePricing() {
           </ul>
           <table className="pp-rows pp-db-table">
             <caption className="sr-only">Project database sizes and what each costs above the smallest</caption>
+            <colgroup><col style={{ width: "34%" }} /><col /><col style={{ width: "30%" }} /></colgroup>
             <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
             <tbody>
               {sizes.map((d) => (
@@ -113,6 +118,7 @@ function DatabasePricing() {
               ))}
             </tbody>
           </table>
+          <p className="pp-db-foot">Database storage beyond your plan's: {show(400)} per GB a month</p>
         </article>
         <article id="dedicated" className="ag-card pp-db-card">
           <span className="ix-caps">Dedicated server</span>
@@ -124,13 +130,26 @@ function DatabasePricing() {
           </ul>
           <table className="pp-rows pp-db-table">
             <caption className="sr-only">Dedicated server sizes and prices</caption>
+            <colgroup><col style={{ width: "34%" }} /><col /><col style={{ width: "30%" }} /></colgroup>
             <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
             <tbody>
-              {dedicated.map((z) => (
+              {dedicated.slice(0, sizes.length || 7).map((z) => (
                 <tr key={z.code}><th scope="row">{z.name}</th><td>{z.vcpus} vCPU · {z.memoryGb} GB</td><td className="num">{show(z.month)}</td></tr>
               ))}
             </tbody>
           </table>
+          {dedicated.length > (sizes.length || 7) && (
+            <details className="pp-more">
+              <summary>{dedicated.length - (sizes.length || 7)} larger sizes, up to {dedicated[dedicated.length - 1].vcpus} vCPU · {dedicated[dedicated.length - 1].memoryGb} GB</summary>
+              <table className="pp-rows pp-db-table">
+                <tbody>
+                  {dedicated.slice(sizes.length || 7).map((z) => (
+                    <tr key={z.code}><th scope="row">{z.name}</th><td>{z.vcpus} vCPU · {z.memoryGb} GB</td><td className="num">{show(z.month)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
         </article>
       </div>
     </section>
