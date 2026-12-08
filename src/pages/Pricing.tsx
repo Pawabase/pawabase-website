@@ -1,6 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
-
-import { Arrow, Lines, SectionHead } from "@/components/home/Home";
+import { Arrow, SectionHead } from "@/components/home/Home";
 import { CurrencyPicker } from "@/components/pricing/CurrencyPicker";
 import { SitePage } from "@/components/site/SitePage";
 import { SiteNav } from "@/components/site/SiteNav";
@@ -10,145 +8,151 @@ import { SIGN_UP } from "@/lib/links";
 import "./pricing.css";
 
 /*
- * Pricing, its own page: a short headline with the plans right under it and Enterprise below them, how credits work in three
- * pictures, every limit in a grouped table whose head stays in view, and questions.
+ * Pricing, its own page, in the order a buyer reads it:
+ *   1. the plans as cards (price, who it is for, the button, then what it adds over the plan below it), Enterprise under them;
+ *   2. database pricing: a plan's own database next to a dedicated server, then the sizes and prices of each;
+ *   3. every limit, compared in grouped tables;
+ *   4. questions, then a last call to start.
  * Numbers come from Cloud's price list (usePlans, with the bundled copy in components/pricing/catalog.json).
  */
 
 const SALES = "teams@pawabase.com";
+const SALES_LINK = `mailto:${SALES}?subject=${encodeURIComponent("Pawabase Enterprise")}`;
 
-/** The opening: a short headline, the currency, then the plans themselves, with Enterprise under them. */
-function Hero() {
-  const { plans, enterprise } = usePlans();
-  const { show } = useCurrency();
-  const cuts = plans.slice(1).map((_, i) => (i + 1) / plans.length);
+function Check() {
   return (
-    <section className="pr-hero" aria-labelledby="page-title" data-plain="">
+    <svg className="pp-check" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3.5 8.5l3 3 6-7" />
+    </svg>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="pp-hero" aria-labelledby="page-title" data-plain="">
       <SiteNav />
-      <div className="pr-hero-copy">
-        <h1 id="page-title" data-reveal="up">Start free. Grow on a plan that fits.</h1>
-        <p data-reveal="up">Every project gets a database of its own, on every plan. Paid plans add projects, bigger databases and longer history.</p>
-        <div className="pr-hero-tools" data-reveal="up">
+      <div className="pp-hero-copy">
+        <span className="pr-mono pp-eyebrow">Pricing</span>
+        <h1 id="page-title" data-reveal="up">Every project gets a database of its own.</h1>
+        <p data-reveal="up">Start free with one project. Paid plans add projects, bigger databases, longer history and faster support. No locked features on any plan.</p>
+        <div className="pp-hero-tools" data-reveal="up">
           <CurrencyPicker />
-          <span>Billed monthly in naira</span>
+          <span>Billed monthly in naira through Paystack</span>
         </div>
       </div>
-      <div className="ix-panel ix-plans pr-plans" style={{ "--plans": plans.length } as CSSProperties} data-reveal="up">
-        <Lines v={cuts.map((x) => [x, 0, 1] as [number, number, number])} />
-        {plans.map((plan) => (
-          <article key={plan.name} className={`ix-cell ix-plan ${plan.featured ? "featured" : ""}`}>
-            <div className="ix-plan-name"><h3>{plan.name}</h3>{plan.featured && <span className="ix-caps">Popular</span>}</div>
-            <p>{plan.description}</p>
-            <div className="ix-price"><b>{Number(plan.price) ? show(Number(plan.price)) : "₦0"}</b><span>/ month</span></div>
-            <ul>{plan.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            <a href={SIGN_UP} className={`btn btn-block ${plan.featured ? "btn-light" : ""}`}>{Number(plan.price) ? `Choose ${plan.name}` : "Start free"}</a>
-          </article>
-        ))}
+      <Plans />
+    </section>
+  );
+}
+
+function Plans() {
+  const { plans, enterprise } = usePlans();
+  const { show, currency } = useCurrency();
+  const zero = new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(0);
+  return (
+    <div className="pp-plans-wrap">
+      <div className="pp-plans" style={{ "--n": plans.length } as React.CSSProperties} data-reveal="up">
+        {plans.map((plan) => {
+          const paid = Number(plan.price) > 0;
+          return (
+            <article key={plan.name} className={`pp-card ${plan.featured ? "is-featured" : ""}`}>
+              <header className="pp-card-head">
+                <h3>{plan.name}</h3>
+                {plan.featured && <span className="pp-badge">Most popular</span>}
+              </header>
+              <div className="pp-price">
+                <b>{paid ? show(Number(plan.price)) : zero}</b>
+                <span>/ month</span>
+              </div>
+              <p className="pp-card-desc">{plan.description}</p>
+              <a href={SIGN_UP} className={`btn btn-block ${plan.featured ? "btn-light" : ""}`}>{paid ? `Start with ${plan.name}` : "Start for free"}</a>
+              {plan.highlight && <p className="pp-highlight">{plan.highlight}</p>}
+              <div className="pp-features">
+                {plan.lead && <span className="pr-mono pp-lead">{plan.lead}</span>}
+                <ul>
+                  {plan.features.map((f) => (
+                    <li key={f}><Check />{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
       </div>
       {enterprise && (
-        <div className="pr-enterprise" data-reveal="up">
-          <div className="pr-enterprise-copy">
+        <div className="pp-enterprise" data-reveal="up">
+          <div>
             <h3>{enterprise.name}</h3>
-            <p>{enterprise.description}</p>
+            <p>{enterprise.description} Custom amounts, a contract and invoices.</p>
           </div>
-          <ul>{enterprise.perks.slice(1, 5).map((perk) => <li key={perk}>{perk}</li>)}</ul>
-          <a href={`mailto:${SALES}?subject=${encodeURIComponent("Pawabase Enterprise")}`} className="btn">Talk to us <Arrow /></a>
+          <ul>{enterprise.perks.slice(0, 4).map((perk) => <li key={perk}><Check />{perk}</li>)}</ul>
+          <a href={SALES_LINK} className="btn">Talk to us <Arrow /></a>
         </div>
       )}
-    </section>
+      <ul className="pp-promises" data-reveal="up">
+        <li><Check />No card for the Free plan</li>
+        <li><Check />Change or cancel your plan any time</li>
+        <li><Check />A spend cap is on by default</li>
+        <li><Check />Your data is never deleted for a late payment</li>
+      </ul>
+    </div>
   );
 }
 
-const STEPS = [
-  {
-    title: "Every project has its own database",
-    copy: "Not a shared one. Your plan sets its size: 1 vCPU and 1 GB on Free and Starter, more on Pro and Business.",
-    art: (
-      <svg viewBox="0 0 160 72" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i} transform={`translate(${8 + i * 38} 10)`}>
-            <rect width="30" height="52" rx="6" className="pr-art-frame" />
-            <rect x="6" y={44 - [34, 26, 38, 30][i]} width="18" height={[34, 26, 38, 30][i]} rx="3" className={i === 3 ? "pr-art-hot" : "pr-art-fill"} />
-          </g>
-        ))}
-      </svg>
-    ),
-  },
-  {
-    title: "Grow a database by the hour",
-    copy: "On a paid plan, run any project's database bigger, up to 16 vCPU and 32 GB, without a restart. You pay only for what is above your plan's size, for the hours it runs. Dedicated servers are a separate product any plan can add.",
-    art: (
-      <svg viewBox="0 0 160 72" aria-hidden="true">
-        {[0, 1, 2].map((i) => <rect key={i} x={20} y={46 - i * 12} width="62" height="10" rx="5" className="pr-art-fill" />)}
-        <rect x="20" y="10" width="62" height="10" rx="5" className="pr-art-hot" />
-        <circle cx="118" cy="36" r="20" className="pr-art-frame" />
-        <path d="M118 27v18M109 36h18" className="pr-art-line" />
-      </svg>
-    ),
-  },
-  {
-    title: "The spend cap keeps you in charge",
-    copy: "On by default: usage stops at what your plan includes instead of running up a bill. Turn it off to pay as you go, with a monthly limit and alerts.",
-    art: (
-      <svg viewBox="0 0 160 72" aria-hidden="true">
-        <path d="M8 18H152" className="pr-art-cap" />
-        <path d="M8 62C30 58 44 50 62 40S96 20 112 18H152" className="pr-art-line" />
-        <circle cx="112" cy="18" r="4" className="pr-art-dot" />
-      </svg>
-    ),
-  },
+const DATABASE_ROWS: [string, string, string][] = [
+  ["What it is", "A PostgreSQL database of the project's own", "A whole server for one project's database"],
+  ["Size", "Set by the plan, from 1 vCPU · 1 GB", "Nano (1 vCPU · 2 GB) to 16 vCPU · 64 GB"],
+  ["Bigger", "Up to 16 vCPU · 32 GB, by the hour, no restart", "Resize, add storage and read replicas"],
+  ["Billing", "Included in the plan; bigger sizes by the hour", "By the hour at the size it runs, from credits"],
+  ["Counts toward your plan's projects", "Yes", "No: it is a product of its own"],
+  ["Who it is for", "Almost every app", "Heavy traffic, large data, strict isolation"],
 ];
 
-function Credits() {
-  return (
-    <section className="ix-section pr-sec" aria-labelledby="credits-title" data-plain="">
-      <SectionHead id="credits-title" title="How it works" lead="Your plan sets your projects and how big their databases are. Anything bigger is paid by the hour from credits." />
-      <ol className="pr-steps" data-reveal="up">
-        {STEPS.map((step, i) => (
-          <li key={step.title}>
-            <span className="pr-step-art">{step.art}</span>
-            <span className="pr-mono pr-step-n">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{step.title}</h3>
-            <p>{step.copy}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function DedicatedServers() {
-  const { dedicated } = usePlans();
+function DatabasePricing() {
+  const { sizes, dedicated } = usePlans();
   const { show } = useCurrency();
-  if (!dedicated.length) return null;
   return (
-    <section id="dedicated" className="ix-section pr-sec" aria-labelledby="dedicated-title" data-plain="">
-      <SectionHead id="dedicated-title" title="Dedicated servers"
-        lead="A whole server for one project's database, in Lagos. Separate from the plans: any organization can add one, and it does not count toward your plan's projects. Charged by the hour at the size it runs, from your credits." />
-      <div className="pr-compare" data-reveal="up">
+    <section id="databases" className="ix-section pr-sec" aria-labelledby="db-title" data-plain="">
+      <SectionHead id="db-title" title="Database pricing" lead="Every project has a database of its own on the plan you choose. When a project outgrows it, make it bigger by the hour, or move it to a dedicated server." />
+      <div className="pp-table pp-versus" data-reveal="up">
         <table>
-          <caption className="sr-only">Dedicated server sizes and prices</caption>
-          <thead>
-            <tr>
-              <th scope="col"><span className="pr-mono">Size</span></th>
-              <th scope="col"><b>CPU · memory</b></th>
-              <th scope="col"><b>An hour</b></th>
-              <th scope="col"><b>A month</b></th>
-            </tr>
-          </thead>
+          <caption className="sr-only">A plan's database compared with a dedicated server</caption>
+          <thead><tr><th scope="col" /><th scope="col">On your plan</th><th scope="col">Dedicated server</th></tr></thead>
           <tbody>
-            {dedicated.map((z) => (
-              <tr key={z.code}>
-                <th scope="row">{z.name}</th>
-                <td>{z.vcpus} vCPU · {z.memoryGb} GB</td>
-                <td>{show(z.hour)}</td>
-                <td>{show(z.month)}</td>
-              </tr>
+            {DATABASE_ROWS.map(([label, plan, server]) => (
+              <tr key={label}><th scope="row">{label}</th><td>{plan}</td><td>{server}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="pr-note" data-reveal="up">Each server comes with its own 30 GB disk, backups and monitoring. Read replicas cost the same as a server of their size; more storage is added per GB a month.</p>
+      <div className="pp-two" data-reveal="up">
+        {sizes.length > 0 && (
+          <div className="pp-table">
+            <div className="pp-table-title"><h3>Project database sizes</h3><p>Charged only for what is above your plan's own size.</p></div>
+            <table>
+              <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">A month</th></tr></thead>
+              <tbody>
+                {sizes.map((d) => (
+                  <tr key={d.code}><th scope="row">{d.label}</th><td>{d.cpu} vCPU · {d.memoryGb} GB</td><td className="num">{d.month ? `+${show(d.month)}` : "Included"}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {dedicated.length > 0 && (
+          <div id="dedicated" className="pp-table">
+            <div className="pp-table-title"><h3>Dedicated servers</h3><p>In Lagos. Any plan can add one. Includes a 30 GB disk, backups and monitoring.</p></div>
+            <table>
+              <thead><tr><th scope="col">Size</th><th scope="col">CPU · memory</th><th scope="col" className="num">An hour</th><th scope="col" className="num">A month</th></tr></thead>
+              <tbody>
+                {dedicated.map((z) => (
+                  <tr key={z.code}><th scope="row">{z.name}</th><td>{z.vcpus} vCPU · {z.memoryGb} GB</td><td className="num">{show(z.hour)}</td><td className="num">{show(z.month)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -156,45 +160,45 @@ function DedicatedServers() {
 function Compare() {
   const { plans, metrics } = usePlans();
   const { show } = useCurrency();
-  const featured = plans.map((p) => !!p.featured);
+  const groups: { name: string; rows: typeof metrics }[] = [];
+  for (const m of metrics) {
+    const name = m.group || "More";
+    const last = groups[groups.length - 1];
+    if (last && last.name === name) last.rows.push(m);
+    else groups.push({ name, rows: [m] });
+  }
   return (
     <section id="compare" className="ix-section pr-sec" aria-labelledby="compare-title" data-plain="">
-      <SectionHead id="compare-title" title="Compare plans" lead="Everything each plan includes, side by side." />
-      <div className="pr-compare" data-reveal="up">
-        <table>
-          <caption className="sr-only">Pawabase Cloud plans compared</caption>
-          <thead>
-            <tr>
-              <th scope="col"><span className="pr-mono">Per organization</span></th>
-              {plans.map((plan) => (
-                <th key={plan.name} scope="col" className={plan.featured ? "featured" : ""}>
-                  <b>{plan.name}</b>
-                  <small>{Number(plan.price) ? `${show(Number(plan.price))} / month` : "Free"}</small>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {metrics.map((metric, i) => (
-              <Fragment key={metric.label}>
-                {metric.group && metric.group !== metrics[i - 1]?.group && (
-                  <tr className="pr-group"><th colSpan={plans.length + 1} scope="colgroup">{metric.group}</th></tr>
-                )}
-                <tr>
-                  <th scope="row">
-                    {metric.label}
-                    {metric.note ? <small>{metric.note}</small> : null}
-                  </th>
-                  {metric.values.map((value, j) => (
-                    <td key={`${metric.label}-${plans[j]?.name}`} className={featured[j] ? "featured" : ""}>
-                      {value === "Included" ? <span className="pr-yes" aria-label="Included">✓</span> : value === "—" ? <span className="pr-no" aria-label="Not included">—</span> : value}
-                    </td>
-                  ))}
-                </tr>
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
+      <SectionHead id="compare-title" title="Compare plans" lead="Every amount and limit, plan by plan." />
+      <div className="pp-compare-head" data-reveal="up" aria-hidden="true">
+        <span />
+        {plans.map((p) => (
+          <span key={p.name} className={p.featured ? "is-featured" : ""}><b>{p.name}</b><small>{Number(p.price) ? `${show(Number(p.price))} / month` : "Free"}</small></span>
+        ))}
+      </div>
+      <div className="pp-groups">
+        {groups.map((group) => (
+          <div key={group.name} className="pp-table pp-compare" data-reveal="up">
+            <div className="pp-table-title"><h3>{group.name}</h3></div>
+            <table>
+              <caption className="sr-only">{group.name}, by plan</caption>
+              <colgroup><col className="pp-col-label" />{plans.map((p) => <col key={p.name} />)}</colgroup>
+              <thead className="sr-only"><tr><th scope="col">Feature</th>{plans.map((p) => <th key={p.name} scope="col">{p.name}</th>)}</tr></thead>
+              <tbody>
+                {group.rows.map((metric) => (
+                  <tr key={metric.label}>
+                    <th scope="row">{metric.label}{metric.note ? <small>{metric.note}</small> : null}</th>
+                    {metric.values.map((value, j) => (
+                      <td key={`${metric.label}-${plans[j]?.name}`} className={plans[j]?.featured ? "is-featured" : ""}>
+                        {value === "Included" ? <span className="pp-yes" aria-label="Included"><Check /></span> : value === "—" ? <span className="pp-no" aria-label="Not included">—</span> : value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -202,16 +206,19 @@ function Compare() {
 
 const QUESTIONS: [string, string][] = [
   ["Is my database shared with other customers?", "No. Every project, on every plan, has a PostgreSQL database of its own. Your plan sets its size, and on a paid plan you can make it bigger by the hour."],
+  ["What does a bigger database cost?", "Only what is above your plan's own size, for the hours it runs that big. Resizing takes effect at once, without a restart, and you can size back down any time."],
   ["What is a dedicated server?", "A whole server for one project's database, separate from the plans. Any organization can add one; it is charged by the hour at the size it runs, from your credits."],
-  ["What happens when a project reaches its plan's amounts?", "With the spend cap on (the default), that usage stops until next month or until you move up a plan. With it off, the extra is charged from your credits at the price list's rates."],
-  ["Do credits expire?", "No. Credits you buy never expire. They pay for bigger databases, extra projects beyond your plan's, dedicated servers, and usage beyond your plan when the spend cap is off."],
+  ["Can I have more projects than my plan includes?", "Yes, on any paid plan. Each project beyond the plan's is charged by the month at the price on its card, for the days it exists."],
+  ["What happens when a project reaches its plan's amounts?", "With the spend cap on (the default), that usage stops until next month or until you move up a plan. With it off, the extra is charged from your credits."],
+  ["Do credits expire?", "No. Credits you buy never expire. They pay for bigger databases, extra projects, dedicated servers, and usage beyond your plan when the spend cap is off."],
+  ["Can I change plans later?", "Yes. Moving up takes effect when Paystack confirms the payment. Moving to Free keeps your plan until the end of the month you paid for."],
   ["Which currencies can I pay in?", "Plans and credits are charged in naira through Paystack. The currency picker shows the prices in your currency as a guide only."],
 ];
 
 function Questions() {
   return (
     <section className="ix-section pr-sec" aria-labelledby="questions-title" data-plain="">
-      <SectionHead id="questions-title" title="Questions" />
+      <SectionHead id="questions-title" title="Questions" lead={<>Anything else? Write to <a href={`mailto:${SALES}`}>{SALES}</a>.</>} />
       <div className="pr-questions" data-reveal="up">
         {QUESTIONS.map(([q, a]) => (
           <details key={q}>
@@ -224,14 +231,29 @@ function Questions() {
   );
 }
 
+function Closing() {
+  return (
+    <section className="ix-section pr-sec" aria-labelledby="start-title" data-plain="">
+      <div className="pp-closing" data-reveal="up">
+        <h2 id="start-title">Start free, with a database of your own.</h2>
+        <p>One project on the Free plan, no card. Move up when your app does.</p>
+        <div className="pp-closing-actions">
+          <a href={SIGN_UP} className="btn btn-light">Get started <Arrow /></a>
+          <a href={SALES_LINK} className="btn">Talk to us</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PricingPage() {
   return (
-    <SitePage title="Pricing" description="Pawabase Cloud pricing: every project has its own database. Start free, then plans with more projects, bigger databases and longer history. Billed monthly in naira.">
+    <SitePage title="Pricing" description="Pawabase Cloud pricing: every project has its own database. Start free, then plans with more projects, bigger databases and longer history. Dedicated servers in Lagos. Billed monthly in naira.">
       <Hero />
-      <Credits />
+      <DatabasePricing />
       <Compare />
-      <DedicatedServers />
       <Questions />
+      <Closing />
     </SitePage>
   );
 }
