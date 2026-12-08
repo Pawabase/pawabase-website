@@ -79,7 +79,10 @@ const ROWS: Row[] = [
 /** The cards and the comparison table, from a catalog: the plans that can be bought here (Enterprise is arranged with the team). */
 export type Enterprise = { name: string; description: string; perks: string[] } | null;
 
-export function fromCatalog(source: Catalog): { plans: Plan[]; metrics: PricingMetric[]; enterprise: Enterprise } {
+/** A dedicated server size: a whole Nobus server for one project, outside the plans. Prices in naira (not minor units). */
+export type Dedicated = { code: string; name: string; vcpus: number; memoryGb: number; hour: number; month: number };
+
+export function fromCatalog(source: Catalog): { plans: Plan[]; metrics: PricingMetric[]; enterprise: Enterprise; dedicated: Dedicated[] } {
   const unit = source.minor_unit || 100;
   const shown = source.plans.filter((p) => !p.contact && p.listed !== false);
   const plans = shown.map((p) => ({
@@ -101,7 +104,8 @@ export function fromCatalog(source: Catalog): { plans: Plan[]; metrics: PricingM
   const metrics = [...ROWS.map((row) => ({ group: row.group, label: row.label, note: row.note, values: shown.map((p) => row.value(p, unit)) })), ...ticks];
   const custom = source.plans.find((p) => p.contact);
   const enterprise = custom ? { name: custom.label, description: custom.description, perks: custom.perks || [] } : null;
-  return { plans, metrics, enterprise };
+  const dedicated = (source.servers || []).map((z) => ({ code: z.code, name: z.name, vcpus: z.vcpus, memoryGb: z.memory_gb, hour: z.hour / unit, month: z.month / unit }));
+  return { plans, metrics, enterprise, dedicated };
 }
 
 const CATALOG = catalog as Catalog;
@@ -109,4 +113,5 @@ const bundled = fromCatalog(CATALOG);
 export const PLANS: Plan[] = bundled.plans;
 export const PRICING_METRICS: PricingMetric[] = bundled.metrics;
 export const ENTERPRISE: Enterprise = bundled.enterprise;
+export const DEDICATED: Dedicated[] = bundled.dedicated;
 

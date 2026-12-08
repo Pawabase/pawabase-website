@@ -117,6 +117,42 @@ function Credits() {
   );
 }
 
+function DedicatedServers() {
+  const { dedicated } = usePlans();
+  const { show } = useCurrency();
+  if (!dedicated.length) return null;
+  return (
+    <section id="dedicated" className="ix-section pr-sec" aria-labelledby="dedicated-title" data-plain="">
+      <SectionHead id="dedicated-title" title="Dedicated servers"
+        lead="A whole server for one project's database, in Lagos. Separate from the plans: any organization can add one, and it does not count toward your plan's projects. Charged by the hour at the size it runs, from your credits." />
+      <div className="pr-compare" data-reveal="up">
+        <table>
+          <caption className="sr-only">Dedicated server sizes and prices</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span className="pr-mono">Size</span></th>
+              <th scope="col"><b>CPU · memory</b></th>
+              <th scope="col"><b>An hour</b></th>
+              <th scope="col"><b>A month</b></th>
+            </tr>
+          </thead>
+          <tbody>
+            {dedicated.map((z) => (
+              <tr key={z.code}>
+                <th scope="row">{z.name}</th>
+                <td>{z.vcpus} vCPU · {z.memoryGb} GB</td>
+                <td>{show(z.hour)}</td>
+                <td>{show(z.month)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="pr-note" data-reveal="up">Each server comes with its own 30 GB disk, backups and monitoring. Read replicas cost the same as a server of their size; more storage is added per GB a month.</p>
+    </section>
+  );
+}
+
 function Compare() {
   const { plans, metrics } = usePlans();
   const { show } = useCurrency();
@@ -194,6 +230,7 @@ export default function PricingPage() {
       <Hero />
       <Credits />
       <Compare />
+      <DedicatedServers />
       <Questions />
     </SitePage>
   );
