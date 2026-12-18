@@ -9,7 +9,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { SITE } from "../../src/seo/site.ts";
 import { C, ROOT, png } from "./lib.mjs";
 
-const mark = readFileSync(`${ROOT}/public/brand/mark.svg`, "utf8");
+// The mark is no longer orange: white on the dark ground for app icons and small tab icons, black or white (by the system theme) in favicon.svg.
+const mark = readFileSync(`${ROOT}/public/brand/mark-white.svg`, "utf8");
 const body = mark.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
 
 /** The mark on the brand's dark ground; `inset` leaves room round it (a maskable icon's safe zone is the middle 80%). */
@@ -24,9 +25,17 @@ writeFileSync(`${ROOT}/public/icon-512.png`, png(icon(512, 0.17, true)));
 writeFileSync(`${ROOT}/public/icon-maskable-512.png`, png(icon(512, 0.22, false)));
 // Apple rounds the corners itself, so its icon is square; browser tabs get the bare mark, with no ground.
 writeFileSync(`${ROOT}/public/apple-touch-icon.png`, png(icon(180, 0.17, false)));
-const bare = (size) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256">${body}</svg>`;
+// Tab icons: the black mark, large, on a white rounded tile, so it reads on light and dark tab bars alike.
+const dark = readFileSync(`${ROOT}/public/brand/mark-black.svg`, "utf8").replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
+const tile = (size) => {
+  const inset = -0.02, scale = (size * (1 - inset * 2)) / 256, at = size * inset;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${size * 0.24}" fill="#ffffff"/><g transform="translate(${at} ${at}) scale(${scale})">${dark}</g></svg>`;
+};
+const bare = (size) => tile(size);
 writeFileSync(`${ROOT}/public/favicon-16x16.png`, png(bare(16), 16));
 writeFileSync(`${ROOT}/public/favicon-32x32.png`, png(bare(32), 32));
+writeFileSync(`${ROOT}/public/favicon.svg`, tile(256).replace('width="256" height="256" ', "").replace("<rect", "<title>Pawabase</title><rect") + "\n");
+
 // favicon.ico: the same bare mark (no ground) at the sizes Windows and older browsers ask for, each stored as a PNG.
 const ico = (sizes) => {
   const images = sizes.map((size) => png(bare(size), size));

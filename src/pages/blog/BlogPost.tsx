@@ -3,7 +3,6 @@ import type { ComponentType } from "react";
 
 import { Icon } from "@/components/Icon";
 import { SitePage } from "@/components/site/SitePage";
-import { SiteNav } from "@/components/site/SiteNav";
 import { Picture } from "@/components/blog/Figure";
 import { COMPONENTS } from "@/components/blog/mdx";
 import { Meta, PostCell, Toc } from "@/components/blog/parts";
@@ -23,10 +22,7 @@ export function BlogPost({ post, loaded }: { post: Post; loaded: Loaded }) {
   const related = relatedTo(post);
   return (
     <SitePage title={post.title} description={post.description}>
-      <header className="bp-top" data-plain="">
-        <SiteNav />
-      </header>
-      <section className="bp-layout" data-plain="" aria-label={post.title}>
+      <section className="bp-layout relative z-[1] mx-auto w-[1320px] max-w-[calc(100%-32px)] pt-20" data-plain="" aria-label={post.title}>
         <div className="bp-post-head">
           <a href="/blog" className="bp-back"><Icon name="arrowRight" size={14} /> Blog</a>
           <h1>{post.title}</h1>
@@ -53,7 +49,7 @@ export function BlogPost({ post, loaded }: { post: Post; loaded: Loaded }) {
       </section>
 
       {related.length > 0 && (
-        <section className="bp-list bp-related" aria-labelledby="related-title" data-plain="">
+        <section className="bp-list bp-related relative z-[1] mx-auto w-[1320px] max-w-[calc(100%-32px)] border-t border-(--line)" aria-labelledby="related-title" data-plain="">
           <div className="bp-related-head">
             <h2 id="related-title">Keep reading</h2>
             <a href="/blog" className="sp-link">All posts <Icon name="arrowRight" size={15} /></a>

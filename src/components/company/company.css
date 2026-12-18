@@ -11,8 +11,8 @@
   padding: 40px;
   border: 1px solid var(--ix-line);
   border-radius: var(--ix-radius);
-  background: linear-gradient(180deg, rgba(252, 248, 245, 0.03), rgba(252, 248, 245, 0) 40%), var(--ix-card);
-  box-shadow: inset 0 1px 0 rgba(252, 248, 245, 0.06);
+  background: linear-gradient(180deg, rgb(var(--tone-rgb) / 0.03), rgb(var(--tone-rgb) / 0) 40%), var(--ix-card);
+  box-shadow: inset 0 1px 0 rgb(var(--tone-rgb) / 0.06);
 }
 
 .ab-col { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -74,10 +74,10 @@
   align-self: stretch;
   gap: 8px;
   padding: 34px 20px;
-  border: 1px solid rgba(255, 106, 0, 0.45);
+  border: 1px solid rgba(59, 91, 200, 0.45);
   border-radius: 14px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 106, 0, 0.18), transparent 70%), var(--ix-raised);
-  box-shadow: 0 0 0 6px rgba(255, 106, 0, 0.05), 0 20px 60px rgba(255, 106, 0, 0.08);
+  background: radial-gradient(circle at 50% 0%, rgba(59, 91, 200, 0.18), transparent 70%), var(--ix-raised);
+  box-shadow: 0 0 0 6px rgba(59, 91, 200, 0.05), 0 20px 60px rgba(59, 91, 200, 0.08);
   text-align: center;
 }
 .ab-core b { margin-bottom: 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ix-text); }
@@ -86,13 +86,13 @@
 /* the principles' pictures */
 .sp-cells .ab-art { display: block; width: 120px; height: 64px; margin-top: 18px; }
 .ab-frame { fill: var(--ix-raised); stroke: var(--ix-line-2); }
-.ab-bar { fill: rgba(252, 248, 245, 0.16); }
-.ab-bar.hot { fill: rgba(255, 106, 0, 0.55); }
-.ab-ok { fill: rgba(252, 248, 245, 0.45); }
+.ab-bar { fill: rgb(var(--tone-rgb) / 0.16); }
+.ab-bar.hot { fill: rgba(59, 91, 200, 0.55); }
+.ab-ok { fill: rgb(var(--tone-rgb) / 0.45); }
 .ab-hot { fill: var(--ix-orange); }
-.ab-block { fill: rgba(252, 248, 245, 0.1); stroke: var(--ix-line-2); }
+.ab-block { fill: rgb(var(--tone-rgb) / 0.1); stroke: var(--ix-line-2); }
 .ab-slot { fill: none; stroke: var(--ix-orange); stroke-dasharray: 4 4; }
-.ab-person { fill: none; stroke: rgba(252, 248, 245, 0.55); stroke-width: 2; }
+.ab-person { fill: none; stroke: rgb(var(--tone-rgb) / 0.55); stroke-width: 2; }
 .ab-person.hot { stroke: var(--ix-orange); }
 
 @media (prefers-reduced-motion: reduce) {

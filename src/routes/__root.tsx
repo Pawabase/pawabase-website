@@ -18,9 +18,9 @@ function Root() {
 function NotFound() {
   return (
     <SitePage title="Page not found" description="That page doesn't exist.">
-      <PageHero title="Page not" quiet="found." line="That page doesn't exist, or it has moved." compact>
-        <a href="/" className="btn btn-light btn-lg">Go home</a>
-        <a href="/blog" className="btn btn-lg">Read the blog</a>
+      <PageHero label="404" title="Page not found." quiet="It may have moved." line="That page doesn't exist, or it has moved." compact>
+        <a href="/" className="inline-flex h-10 items-center rounded-[10px] bg-(--key) px-4 text-[14.5px] text-(--key-ink) no-underline">Go home</a>
+        <a href="/blog" className="inline-flex h-10 items-center rounded-[10px] bg-(--tone)/[0.06] px-4 text-[14.5px] text-(--ink) no-underline">Read the blog</a>
       </PageHero>
     </SitePage>
   );

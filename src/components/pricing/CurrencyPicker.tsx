@@ -75,14 +75,14 @@ export function CurrencyPicker() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="inline-flex h-9 items-center gap-2 rounded-full bg-card px-4 text-[13px] font-semibold tracking-[0.02em] text-text ring-1 ring-white/[0.1] transition hover:ring-brand/50"
+        className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-(--tone)/[0.06] px-3.5 text-[13px] text-(--ink) transition-colors hover:bg-(--tone)/[0.1]"
       >
         {currency}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
           <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      {converted ? <span className="text-[12.5px] text-faint">Charged in naira ({base})</span> : null}
+      {converted ? <span className="text-[12.5px] text-(--faint)">Charged in naira ({base})</span> : null}
       {open
         ? createPortal(
             <div
@@ -90,14 +90,14 @@ export function CurrencyPicker() {
               role="listbox"
               aria-label="Currency"
               style={{ position: "fixed", zIndex: 1000, width: WIDTH, maxWidth: "calc(100vw - 16px)", visibility: place ? "visible" : "hidden", ...place }}
-              className="flex flex-col gap-2 overflow-hidden rounded-[10px] bg-card p-2 shadow-2xl ring-1 ring-white/[0.1]"
+              className="flex flex-col gap-2 overflow-hidden rounded-[12px] bg-(--page) p-2 ring-1 ring-(--line)"
             >
               <input
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search currency"
-                className="h-9 w-full shrink-0 rounded-lg bg-white/[0.05] px-3 text-[13px] text-text outline-none placeholder:text-faint focus:ring-1 focus:ring-brand/60"
+                className="h-9 w-full shrink-0 rounded-[8px] bg-(--panel-2) px-3 text-[13px] text-(--ink) outline-none placeholder:text-(--faint) focus:ring-1 focus:ring-(--faint)"
               />
               <div className="overflow-y-auto overscroll-contain" data-lenis-prevent style={{ maxHeight: Math.max(120, (place?.maxHeight ?? 320) - 60) }}>
                 {shown.map((code) => (
@@ -111,13 +111,13 @@ export function CurrencyPicker() {
                       setOpen(false);
                       setQuery("");
                     }}
-                    className={`flex w-full items-baseline gap-3 rounded-lg px-3 py-2 text-left text-[13px] hover:bg-white/[0.06] ${code === currency ? "bg-brand/[0.1]" : ""}`}
+                    className={`flex w-full items-baseline gap-3 rounded-lg px-3 py-2 text-left text-[13px] hover:bg-(--panel-2) ${code === currency ? "bg-(--tone)/[0.06]" : ""}`}
                   >
-                    <b className="w-10 shrink-0 font-semibold text-text">{code}</b>
-                    <span className="truncate text-muted">{currencyName(code)}</span>
+                    <b className="w-10 shrink-0 font-medium text-(--ink)">{code}</b>
+                    <span className="truncate text-(--soft)">{currencyName(code)}</span>
                   </button>
                 ))}
-                {shown.length === 0 ? <div className="p-3 text-center text-[13px] text-muted">No match</div> : null}
+                {shown.length === 0 ? <div className="p-3 text-center text-[13px] text-(--soft)">No match</div> : null}
               </div>
             </div>,
             document.body,

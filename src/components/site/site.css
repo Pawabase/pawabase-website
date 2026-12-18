@@ -1,24 +1,19 @@
 /*
- * The site navigation (SiteNav), after Clerk's: a floating bar with rounded corners, a step lighter than what's behind it,
- * a hairline round it and a light along its top edge. A menu opens as a compact card under its own trigger, in the same
- * materials as the home page's bento: matte icon tiles, small uppercase labels, a footer row under a hairline. Buttons are
- * the shared .btn (button.css).
+ * The site navigation (SiteNav): a full-width bar fixed to the top edge, not a floating card. The page's black, a hairline
+ * under it, its contents held to the page's 1280px column. Once the page scrolls under it, it turns to glass so what passes
+ * beneath stays faintly visible. A menu opens as a compact card under its own trigger: matte icon tiles, small uppercase
+ * labels, a footer row under a hairline. Buttons are the shared .btn (button.css).
  */
 
-.sn-slot { box-sizing: border-box; height: 70px; padding-top: 14px; } /* the bar's 14px of air above it and its 56px: the space is the slot's, so it stays when the bar goes fixed */
-.sn { position: relative; z-index: 40; display: flex; align-items: center; width: min(100% - 32px, 1280px); height: 56px; margin: 0 auto; padding: 0 8px 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.075); border-radius: 14px;
-  background: linear-gradient(180deg, rgba(34, 34, 39, 0.78), rgba(24, 24, 28, 0.78)); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -14px rgba(0, 0, 0, 0.7); }
-.sn { transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-/* from the first scroll: a little smaller, darker, more glass */
-.sn.scrolled { width: min(100% - 32px, 1140px); height: 48px; border-color: rgba(255, 255, 255, 0.11);
-  background: linear-gradient(180deg, rgba(26, 26, 30, 0.86), rgba(18, 18, 21, 0.86)); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -16px rgba(0, 0, 0, 0.85); }
-.sn.scrolled .sn-logo img { width: 132px; }
-.sn-logo img { transition: width 0.3s ease; }
-/* and it stays where it is when the page would take it away */
-.sn.stuck { position: fixed; top: 8px; left: 50%; margin: 0; transform: translateX(-50%); }
+.sn-slot { box-sizing: border-box; height: 64px; } /* the bar's space is the slot's, so nothing moves when the bar goes fixed */
+.sn { position: relative; z-index: 40; box-sizing: border-box; display: flex; align-items: center; width: 100%; height: 64px; margin: 0;
+  padding: 0 max(16px, calc(50% - 640px)); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #050506;
+  transition: background 0.3s ease, border-color 0.3s ease; }
+/* from the first scroll: glass over the page */
+.sn.scrolled { border-bottom-color: rgba(255, 255, 255, 0.1); background: rgba(5, 5, 6, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+/* and it stays at the top edge when the page would take it away */
+.sn.stuck { position: fixed; top: 0; left: 0; right: 0; }
 .sn-logo { display: flex; flex: none; }
 .sn-logo img { display: block; width: 140px; height: auto; }
 .sn-divider { flex: none; width: 1px; height: 20px; margin: 0 12px; background: rgba(255, 255, 255, 0.1); }
@@ -66,6 +61,23 @@
 .sn-foot span { display: grid; gap: 3px; min-width: 0; }
 .sn-foot b { color: #f4f4f5; font-size: 13.5px; font-weight: 550; }
 .sn-foot small { color: rgba(252, 248, 245, 0.48); font-size: 12.5px; }
+
+/* ── the light bar (light pages): ivory, ink text, a light card for the menus ── */
+.sn.sn-light { background: #fcf8f5; border-bottom-color: rgba(9, 9, 9, 0.08); }
+.sn.sn-light.scrolled { background: rgba(252, 248, 245, 0.86); border-bottom-color: rgba(9, 9, 9, 0.1); }
+.sn-light .sn-divider { background: rgba(9, 9, 9, 0.1); }
+.sn-light .sn-trigger, .sn-light .sn-signin { color: rgba(9, 9, 9, 0.66); }
+.sn-light .sn-trigger:hover, .sn-light .sn-trigger.on { color: #090909; background: rgba(9, 9, 9, 0.05); }
+.sn-light .sn-burger { color: #090909; }
+.sn-light .sn-panel, .sn-light .sn-mobile { border-color: rgba(9, 9, 9, 0.08); background: #ffffff; box-shadow: 0 24px 48px -20px rgba(9, 9, 9, 0.22); }
+.sn-light .sn-label { color: rgba(9, 9, 9, 0.42); }
+.sn-light .sn-item:hover { background: rgba(9, 9, 9, 0.035); }
+.sn-light .sn-tile { border-color: rgba(9, 9, 9, 0.08); background: #f6f3f0; color: rgba(9, 9, 9, 0.6); box-shadow: none; }
+.sn-light .sn-item:hover .sn-tile { border-color: rgba(255, 106, 0, 0.35); color: #ff6a00; }
+.sn-light .sn-item-text b, .sn-light .sn-foot b { color: #090909; }
+.sn-light .sn-item-text small, .sn-light .sn-foot small { color: rgba(9, 9, 9, 0.52); }
+.sn-light .sn-foot { border-top-color: rgba(9, 9, 9, 0.07); background: #faf8f6; }
+.sn-light .sn-mobile-group + .sn-mobile-group, .sn-light .sn-mobile-actions { border-top-color: rgba(9, 9, 9, 0.07); }
 
 /* ── small screens: one list ── */
 .sn-mobile { position: absolute; top: calc(100% + 8px); left: 0; right: 0; max-height: calc(100svh - 110px); overflow-y: auto; padding: 6px 10px 14px;

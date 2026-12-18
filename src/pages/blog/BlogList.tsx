@@ -1,8 +1,7 @@
 import { useState } from "react";
 
 import { Icon } from "@/components/Icon";
-import { SitePage } from "@/components/site/SitePage";
-import { SiteNav } from "@/components/site/SiteNav";
+import { PageHero, SitePage } from "@/components/site/SitePage";
 import { FeaturedPost, Pagination, PostCell } from "@/components/blog/parts";
 import { PER_PAGE, POSTS, pageCount, postsTagged, tagNamed, tagSlug, type Post } from "@/lib/blog";
 
@@ -19,17 +18,7 @@ import "@/components/blog/blog.css";
  */
 
 function Header({ title, line, count }: { title: string; line: string; count?: string }) {
-  return (
-    <header className="bp-top" data-plain="">
-      <SiteNav />
-      <div className="bp-intro">
-        <div>
-          <h1>{title}{count && <span className="bp-count">{count}</span>}</h1>
-          <p>{line}</p>
-        </div>
-      </div>
-    </header>
-  );
+  return <PageHero label={count ? `Blog · ${count}` : "Blog"} title={title} line={line} compact />;
 }
 
 function Topics({ active }: { active?: string }) {
@@ -77,7 +66,7 @@ export function BlogList({ page = 1 }: { page?: number }) {
   return (
     <SitePage title={page > 1 ? `Blog, page ${page}` : "Blog"} description="Product updates and engineering notes from the people building Pawabase.">
       <Header title="Blog" line={page > 1 ? `Page ${page} of ${pages}.` : "Product updates and engineering notes."} />
-      <section className="bp-list" aria-label="Posts" data-plain="">
+      <section className="bp-list relative z-[1] mx-auto w-[1320px] max-w-[calc(100%-32px)]" aria-label="Posts" data-plain="">
         <Topics />
         {featured && <FeaturedPost post={featured} />}
         <Grid shown={featured ? shown.slice(1) : shown} rest={POSTS.slice(end)} key={page} />
@@ -94,7 +83,7 @@ export function BlogTag({ slug }: { slug: string }) {
   return (
     <SitePage title={`${name} posts`} description={`Pawabase posts about ${name}.`}>
       <Header title={name} count={`${posts.length} post${posts.length === 1 ? "" : "s"}`} line={`Everything we've written about ${name}, newest first.`} />
-      <section className="bp-list" aria-label="Posts" data-plain="">
+      <section className="bp-list relative z-[1] mx-auto w-[1320px] max-w-[calc(100%-32px)]" aria-label="Posts" data-plain="">
         <Topics active={slug} />
         <Grid shown={posts.slice(0, PER_PAGE)} rest={posts.slice(PER_PAGE)} key={slug} />
       </section>

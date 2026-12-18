@@ -10,7 +10,7 @@
 .sp-hero-copy h1 { margin: 0; max-width: 18ch; font-size: clamp(40px, 5.6vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; color: var(--ix-text); text-wrap: balance; }
 .sp-hero-copy h1 span { display: block; }
 /* the second line is quiet, as on the home page */
-.sp-hero-copy h1 .hot { color: rgba(252, 248, 245, 0.42); }
+.sp-hero-copy h1 .hot { color: rgb(var(--tone-rgb) / 0.42); }
 /* a picture under the words, cut by the hero's foot like the product pages' */
 .sp-hero-picture { display: flex; justify-content: center; width: min(100% - 48px, 1040px); margin: 0 auto -8px; }
 .sp-hero-copy p { margin: 22px 0 0; max-width: 58ch; font-size: 17px; line-height: 1.6; color: var(--ix-muted); text-wrap: balance; }
@@ -43,8 +43,8 @@
 
 /* tiles: links in the bento's tile style, side by side */
 .sp-cards { display: grid; grid-template-columns: repeat(var(--cards, 3), minmax(0, 1fr)); gap: 10px; margin-top: 48px; }
-.sp-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 230px; padding: 28px 30px; border: 1px solid rgba(252, 248, 245, 0.08); border-radius: 12px; background: #18191c; color: inherit; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease; }
-.sp-card:hover { border-color: rgba(255, 106, 0, 0.4); background: #1b1a1a; }
+.sp-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 230px; padding: 28px 30px; border: 1px solid rgb(var(--tone-rgb) / 0.08); border-radius: 12px; background: var(--panel-2); color: inherit; text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.sp-card:hover { border-color: rgba(59, 91, 200, 0.4); background: #1b1a1a; }
 .sp-card-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--ix-orange); color: #ffffff; }
 .sp-card h3 { margin: 0; }
 .sp-card p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; }
@@ -52,17 +52,17 @@
 .sp-card:hover .sp-go { color: var(--ix-orange); }
 
 /* ── pricing comparison: a tile with dashed row rules, the featured plan tinted ── */
-.sp-compare { overflow-x: auto; border: 1px solid rgba(252, 248, 245, 0.09); border-radius: 12px; background: #18191c; }
+.sp-compare { overflow-x: auto; border: 1px solid rgb(var(--tone-rgb) / 0.09); border-radius: 12px; background: var(--panel-2); }
 .sp-compare table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; }
 .sp-compare th, .sp-compare td { padding: 14px 20px; font-size: 14px; vertical-align: top; }
-.sp-compare thead th { border-bottom: 1px solid rgba(252, 248, 245, 0.09); background: rgba(252, 248, 245, 0.025); font-weight: 500; color: var(--ix-text); }
+.sp-compare thead th { border-bottom: 1px solid rgb(var(--tone-rgb) / 0.09); background: rgb(var(--tone-rgb) / 0.025); font-weight: 500; color: var(--ix-text); }
 .sp-compare thead th small { display: block; margin-top: 3px; font: 12px var(--ix-mono); color: var(--ix-faint); }
 .sp-compare thead th:first-child { color: var(--ix-faint); font-size: 13px; }
 .sp-compare tbody th { font-weight: 500; color: var(--ix-text); }
 .sp-compare tbody th small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--ix-faint); }
 .sp-compare td { color: var(--ix-muted); }
-.sp-compare tr + tr > * { border-top: 1px dashed rgba(252, 248, 245, 0.1); }
-.sp-compare .featured { background: rgba(255, 106, 0, 0.05); color: var(--ix-text); }
+.sp-compare tr + tr > * { border-top: 1px dashed rgb(var(--tone-rgb) / 0.1); }
+.sp-compare .featured { background: rgba(59, 91, 200, 0.05); color: var(--ix-text); }
 .sp-compare thead .featured { color: var(--ix-orange); }
 .sp-footnote { margin: 16px 0 0; font-size: 13px; color: var(--ix-faint); }
 
@@ -76,10 +76,10 @@
 .sp-legal { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: 0 var(--ix-gutter); }
 .sp-legal-side { min-width: 0; }
 .sp-legal-nav { position: sticky; top: 96px; display: grid; gap: 2px; padding: 40px 0; }
-.sp-legal-nav a { display: block; padding: 9px 12px; border-radius: 8px; color: rgba(252, 248, 245, 0.55); font-size: 14.5px; text-decoration: none; transition: color 0.2s ease, background-color 0.2s ease; }
-.sp-legal-nav a:hover { color: var(--ix-text); background: rgba(252, 248, 245, 0.04); }
-.sp-legal-nav a.on { color: var(--ix-text); background: rgba(252, 248, 245, 0.06); box-shadow: inset 2px 0 0 var(--ix-orange); }
-.sp-reader { min-width: 0; max-width: 760px; padding: 40px 0 96px; font-size: 16.5px; line-height: 1.8; color: rgba(252, 248, 245, 0.68); }
+.sp-legal-nav a { display: block; padding: 9px 12px; border-radius: 8px; color: rgb(var(--tone-rgb) / 0.55); font-size: 14.5px; text-decoration: none; transition: color 0.2s ease, background-color 0.2s ease; }
+.sp-legal-nav a:hover { color: var(--ix-text); background: rgb(var(--tone-rgb) / 0.04); }
+.sp-legal-nav a.on { color: var(--ix-text); background: rgb(var(--tone-rgb) / 0.06); box-shadow: inset 2px 0 0 var(--ix-orange); }
+.sp-reader { min-width: 0; max-width: 760px; padding: 40px 0 96px; font-size: 16.5px; line-height: 1.8; color: rgb(var(--tone-rgb) / 0.68); }
 .sp-reader > section + section { margin-top: 12px; padding-top: 36px; border-top: 1px dashed var(--ix-dash); }
 .sp-reader h2 { margin: 0 0 18px; font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.025em; color: var(--ix-text); }
 .sp-reader h3 { margin: 26px 0 12px; font-size: 19px; font-weight: 500; color: var(--ix-text); }
@@ -108,7 +108,7 @@
   .sp-legal { grid-template-columns: minmax(0, 1fr); }
   .sp-legal-nav { position: static; display: flex; gap: 6px; overflow-x: auto; padding: 20px 0 4px; }
   .sp-legal-nav a { flex: none; white-space: nowrap; border: 1px solid var(--ix-line); }
-  .sp-legal-nav a.on { box-shadow: none; border-color: rgba(255, 106, 0, 0.5); }
+  .sp-legal-nav a.on { box-shadow: none; border-color: rgba(59, 91, 200, 0.5); }
   .sp-cta { flex-direction: column; align-items: flex-start; }
   .sp-band { padding: 56px 28px; }
   .sp-panel { padding-left: 24px; padding-right: 24px; }

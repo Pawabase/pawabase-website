@@ -162,7 +162,8 @@ function Panel({ menu }: { menu: Menu }) {
   );
 }
 
-export function SiteNav() {
+export function SiteNav({ tone = "dark" }: { tone?: "dark" | "light" } = {}) {
+  const light = tone === "light";
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -179,7 +180,7 @@ export function SiteNav() {
       frame = 0;
       setScrolled(window.scrollY > 8);
       const top = slot.current?.getBoundingClientRect().top ?? 0;
-      setStuck(top + 14 < 8);
+      setStuck(top < 0);
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(read); };
     read();
@@ -220,9 +221,9 @@ export function SiteNav() {
 
   return (
     <div ref={slot} className="sn-slot">
-    <nav ref={nav} className={`sn${scrolled ? " scrolled" : ""}${stuck ? " stuck" : ""}`} aria-label="Main" onMouseLeave={() => later(() => setOpen(null), 180)} onMouseEnter={() => window.clearTimeout(hover.current)}>
+    <nav ref={nav} className={`sn${light ? " sn-light" : ""}${scrolled ? " scrolled" : ""}${stuck ? " stuck" : ""}`} aria-label="Main" onMouseLeave={() => later(() => setOpen(null), 180)} onMouseEnter={() => window.clearTimeout(hover.current)}>
       <a href="/" className="sn-logo" aria-label="Pawabase home">
-        <img src="/brand/horizontal-dark.svg" width={140} height={21} alt="Pawabase" />
+        <img src={light ? "/brand/horizontal-light.svg" : "/brand/horizontal-dark.svg"} width={140} height={21} alt="Pawabase" />
       </a>
       <span className="sn-divider" aria-hidden="true" />
 
@@ -243,7 +244,7 @@ export function SiteNav() {
       <div className="sn-actions">
         <a href={SIGN_IN} className="btn btn-ghost btn-sm sn-signin">Sign in</a>
         <span className="sn-divider sn-signin" aria-hidden="true" />
-        <a href={SIGN_UP} className="btn btn-light btn-sm">Get started</a>
+        <a href={SIGN_UP} className={light ? "btn btn-sm" : "btn btn-light btn-sm"}>Get started</a>
         <button type="button" className="btn btn-ghost btn-sm sn-burger" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
           <Icon name={mobile ? "close" : "menu"} size={20} variant="Linear" />
         </button>

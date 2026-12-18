@@ -23,6 +23,49 @@
   --animate-marquee: marquee 52s linear infinite;
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-flow: flow 1.4s linear infinite;
+  --animate-hero-in: hero-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-hero-window: hero-window 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-packet-x: packet-x 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-packet-y: packet-y 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-ripple: ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-tag-ping: tag-ping 3.2s ease-out infinite;
+  --animate-guard: guard 2.6s ease-out infinite;
+  --animate-stop: stop 2.6s ease-in-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+  /* the Pawa section: words settle in, a sent message rises, status text has light running through it */
+  @keyframes word-in { from { opacity: 0; filter: blur(5px); transform: translateY(3px); } to { opacity: 1; filter: blur(0); transform: none; } }
+  @keyframes bubble-in { from { opacity: 0; transform: translateY(36px) scale(0.96); } to { opacity: 1; transform: none; } }
+  @keyframes text-shimmer { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+  @keyframes press { 0% { transform: scale(1); } 40% { transform: scale(0.86); } 100% { transform: scale(1); } }
+  @keyframes pawa-sheen { 0% { background-position: 100% 0; } 50% { background-position: 0% 0; } 100% { background-position: 100% 0; } }
+  --animate-flap-in: flap-in 0.62s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  --animate-flap-out: flap-out 0.38s cubic-bezier(0.55, 0, 1, 0.45) both;
+  --animate-sheen: sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+
+
+  /* the first section's feature chip: a split-flap card turning over, then light running across it */
+  @keyframes flap-in { from { transform: rotateX(-92deg); opacity: 0.2; } to { transform: rotateX(0); opacity: 1; } }
+  @keyframes flap-out { from { transform: rotateX(0); opacity: 1; } to { transform: rotateX(92deg); opacity: 0; } }
+  @keyframes sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+
+  /* the home page's card pictures: data moving along their lines */
+  @keyframes packet-x { 0% { transform: translateX(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateX(var(--run, 34px)); opacity: 0; } }
+  @keyframes packet-y { 0% { transform: translateY(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateY(var(--run, 26px)); opacity: 0; } }
+  @keyframes ripple { 0% { transform: scale(0.26); opacity: 0.5; } 100% { transform: scale(1); opacity: 0; } }
+  @keyframes tag-ping { 0%, 35% { box-shadow: 0 0 0 3px rgb(28 29 31 / 0.03); } 50% { box-shadow: 0 0 0 6px rgb(28 29 31 / 0.08); } 100% { box-shadow: 0 0 0 3px rgb(28 29 31 / 0.03); } }
+  @keyframes guard { 0%, 70% { box-shadow: 0 0 0 0 rgb(28 29 31 / 0); } 80% { box-shadow: 0 0 0 7px rgb(28 29 31 / 0.08); } 100% { box-shadow: 0 0 0 12px rgb(28 29 31 / 0); } }
+  @keyframes stop { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  /* the home hero's entrance: words rise out of a soft blur; the window settles last */
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes hero-window {
+    from { opacity: 0; transform: translateY(56px); }
+    to { opacity: 1; transform: none; }
+  }
 
   @keyframes flow {
     to {
@@ -449,3 +492,7 @@ main > section#platform::before, main > section#platform::after { display: none;
 @keyframes mission-hub { 0% { opacity: 0.9; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .mission-flow, .mission-hub::before, .mission-hub::after { animation: none !important; } }
 @media (max-width: 760px) { .mission-client span { display: none; } .mission-client { padding: 0 10px; } }
+
+/* used from inline styles, so kept outside @theme where they are always emitted */
+@keyframes grow-x { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes lane { 0% { left: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }

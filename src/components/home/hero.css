@@ -1,9 +1,8 @@
 /*
- * The home page's opening (Hero.tsx), after Neon's: black; a field of thin bars, each finely striped like halftone, shimmering
- * across the top and fading away from the words; the headline low on the left; a white pill and an outline pill; a rule; a quiet
- * row of the stack. Almost no colour: grey, and a few warm bars.
+ * The home page's opening (Hero.tsx): a quiet, dimmed film on the right, the headline low on the left, a white pill and an outline
+ * pill low on the right.
  */
-.hx { --hx-surface: #141417; --hx-step: 44px; --hx-inset: max(12px, calc(50vw - 640px));
+.hx { --hx-surface: #050506; --hx-step: 44px; --hx-inset: max(12px, calc(50vw - 640px));
   position: relative; z-index: 8; isolation: isolate; margin-bottom: calc(var(--hx-step) + clamp(24px, 4vw, 56px)); background: var(--hx-surface); color: #fcf8f5; }
 /* the hand-over (Clerk's): below the hero, its middle steps down by a tab with 45° shoulders */
 .hx::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--hx-step); background: var(--hx-surface); pointer-events: none;
@@ -19,22 +18,18 @@
 .hx-news:hover { color: #fcf8f5; }
 .hx-news:hover span { transform: translateX(2px); }
 
-/* the stage: the field across the top, the words low on the left */
-.hx-stage { position: relative; display: flex; align-items: flex-end; width: min(100% - 32px, 1320px); min-height: min(620px, calc(100svh - 150px)); margin: 0 auto; padding: 0 var(--ix-gutter, 32px) clamp(48px, 6vw, 80px); }
-.hx-field { position: absolute; inset: 0 0 18% 0; z-index: -1; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: radial-gradient(85% 90% at 70% 30%, #000 30%, transparent 78%); mask-image: radial-gradient(85% 90% at 70% 30%, #000 30%, transparent 78%); }
-.hx-field i { position: absolute; display: block; background: repeating-linear-gradient(180deg, rgba(220, 220, 225, 0.9) 0 2px, transparent 2px 4px); }
-.hx-field i.warm { background: repeating-linear-gradient(180deg, rgba(255, 128, 60, 0.95) 0 2px, transparent 2px 4px); }
-/* each column grows in from its middle, left to right (delays are set on the bars); after that the frame loop drives them */
-.motion-enabled .hx-field i { animation: hx-rise 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; will-change: transform, opacity; }
-/* the warm light the focus and the ring leave on a column */
-.hx-field i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(255, 128, 60, 0.95) 0 2px, transparent 2px 4px); opacity: var(--w, 0); }
-.hx-field { opacity: var(--fade, 1); }
-@keyframes hx-rise { from { transform: scaleY(0); opacity: 0; } 60% { opacity: 1; } }
+/* the film plays behind, dimmed, and fades out towards the words on the left and at the foot */
+.hx-film { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 28%, #000 58%), linear-gradient(180deg, #000 60%, transparent 88%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 28%, #000 58%), linear-gradient(180deg, #000 60%, transparent 88%); mask-composite: intersect; }
+.hx-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0.45; }
 
-.hx-copy { position: relative; }
+/* the stage: the headline low on the left, the buttons low on the right */
+.hx-stage { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; width: min(100% - 32px, 1320px); min-height: min(780px, calc(100svh - 150px)); margin: 0 auto; padding: 0 var(--ix-gutter, 32px) clamp(48px, 6vw, 80px); }
+
 .hx h1 { margin: 0; color: #fcf8f5; font-size: clamp(40px, 5.2vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -0.04em; }
 .hx h1 span { display: block; }
+.hx h1 .hx-l2 { padding-bottom: 0.14em; }
 .hx h1 .hx-l2 { color: rgba(252, 248, 245, 0.42); }
 /* the headline arrives line by line, then a soft light passes along the second line now and then */
 .motion-enabled .hx h1 .hx-l1, .motion-enabled .hx h1 .hx-l2 { animation: hx-line 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
@@ -44,10 +39,10 @@
   animation: hx-line 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards, hx-sheen 8s ease-in-out 2.2s infinite; }
 @keyframes hx-line { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } }
 @keyframes hx-sheen { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0% 0; } }
-.hx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hx-actions { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 12px; }
 
 @media (max-width: 900px) {
-  .hx-stage { min-height: 500px; padding-bottom: 40px; }
+  .hx-stage { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 28px; min-height: 520px; padding-bottom: 40px; }
   .hx { --hx-step: 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .hx-field i, .hx h1 span, .hx-news::before { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hx-film video { display: none; } .hx h1 span, .hx-news::before { animation: none !important; } }
