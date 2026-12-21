@@ -15,7 +15,7 @@ const GROUPS: { icon: IconName; title: string; items: string[] }[] = [
   {
     icon: "database",
     title: "Data & APIs",
-    items: ["Tables with instant REST APIs", "Filters, sorting, relations and pages", "Full-text and vector search", "SQL editor with saved queries", "Migrations you preview first", "Bring your own Postgres"],
+    items: ["Tables with instant REST APIs", "Filters, sorting, relations and pages", "Full-text and vector search", "SQL editor with saved queries", "Migrations you preview first"],
   },
   {
     icon: "users",

@@ -200,7 +200,6 @@ Generated from the docs checkout at commit `e63b86e`. Use this only to find a pa
 - `database/troubleshooting.mdx` — Troubleshooting
 - `database/typescript-types.mdx` — TypeScript types
 - `database/write.mdx` — Write records
-- `database/your-own-database.mdx` — Your own database
 
 ## environments
 
