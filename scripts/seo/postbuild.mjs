@@ -303,7 +303,7 @@ write(
 );
 
 // Pages that are gone, and where what they were about is now.
-write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n");
+write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n/changelog https://cloud.pawabase.com/changelog 302\n");
 
 // ── SKILL.md: the Pawabase skill for coding agents, built from skill/ on every build ──
 try {
