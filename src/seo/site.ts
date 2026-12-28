@@ -19,7 +19,7 @@ export const SITE = {
   themeColor: "#111214",
   /** Profiles that exist. */
   sameAs: ["https://github.com/Pawabase", "https://x.com/getpawabase", "https://www.linkedin.com/company/pawabase/"],
-  dashboard: "https://dashboard.pawabase.com",
+  dashboard: "https://cloud.pawabase.com",
   docs: "https://docs.pawabase.com",
   logo: "/icon-512.png",
 } as const;
