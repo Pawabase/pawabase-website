@@ -16,7 +16,7 @@ export const SITE = {
     "Pawabase is an open source backend as a service: sign-in, a Postgres database with a REST API for every table, access policies, functions, live updates, files and email, in one program you can run yourself.",
   locale: "en_US",
   language: "en",
-  themeColor: "#111214",
+  themeColor: "#08090a",
   /** Profiles that exist. */
   sameAs: ["https://github.com/Pawabase", "https://x.com/getpawabase", "https://www.linkedin.com/company/pawabase/"],
   dashboard: "https://cloud.pawabase.com",

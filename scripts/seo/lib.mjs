@@ -9,17 +9,17 @@ export const FAMILY = "Plus Jakarta Sans";
 
 /** The brand palette (src/styles.css). Anything translucent is made from these with an opacity. */
 export const C = {
-  bg: "#111214",
-  surface: "#17181b",
-  raised: "#1d1e22",
-  line: "#232428",
+  bg: "#08090a",
+  surface: "#0f1117",
+  raised: "#141720",
+  line: "#202225",
   line2: "#2e3035",
   line3: "#3a3c42",
-  text: "#f3f0eb",
-  muted: "#a8a49d",
-  faint: "#6d6a64",
-  brand: "#FF6A00",
-  amber: "#FFA627",
+  text: "#ededef",
+  muted: "#8e939b",
+  faint: "#6a6f77",
+  brand: "#8fb2ff",
+  amber: "#c4b0ff",
 };
 
 export const font = {

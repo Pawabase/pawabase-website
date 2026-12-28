@@ -162,7 +162,7 @@ const CHAPTERS: Chapter[] = [
 export default function ObservabilityPage() {
   return (
     <Shell title="Observability: Requests, Logs, Errors and Status | Pawabase" description="Every request on record, logs and metrics, errors counted together, a status page for your users and an audit log for your team.">
-      <Tour name="Observability" title="Every request, in one calm place." rest="It comes with every Pawabase, at no extra cost." docs="/activity/overview" chapters={CHAPTERS} />
+      <Tour name="Observability" title="Every request, in one calm place." rest="It comes with every Pawabase, at no extra cost." docs="/monitor/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

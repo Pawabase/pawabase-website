@@ -206,7 +206,7 @@ const CHAPTERS: Chapter[] = [
 export default function DataApiPage() {
   return (
     <Shell title="REST Data API for Every Table | Pawabase" description="A REST API for every table: filters, sorting, relations, search, pages, changes that all happen or none do, and types made from your tables.">
-      <Tour name="Data API" title="The API for your tables is already written." rest="Make a table and call it. There is nothing to write in between." docs="/database/rest-api" chapters={CHAPTERS} />
+      <Tour name="Data API" title="The API for your tables is already written." rest="Make a table and call it. There is nothing to write in between." docs="/database/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

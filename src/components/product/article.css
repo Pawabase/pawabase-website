@@ -20,7 +20,7 @@
 .pa-sec b, .pa-sec strong { color: #fcf8f5; font-weight: 550; }
 .pa-sec code { padding: 1px 6px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 5px; background: rgba(255, 255, 255, 0.04); color: #ece8e2; font: 0.84em var(--ix-mono, ui-monospace, monospace); }
 .pa-sec a { color: #fcf8f5; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 4px; }
-.pa-sec a:hover { text-decoration-color: #ff6a00; }
+.pa-sec a:hover { text-decoration-color: #8fb2ff; }
 
 .pa-points { margin: 0; padding: 0; list-style: none; }
 .pa-points li { position: relative; padding-left: 22px; }

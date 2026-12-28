@@ -2,9 +2,9 @@
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" fill-opacity=".05"/></pattern>
     <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#ffffff"/><stop offset=".6" stop-color="#d8d6d3"/><stop offset="1" stop-color="#8e8b87"/></linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf9a"/><stop offset=".45" stop-color="#ff8a4a"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8ff"/><stop offset=".45" stop-color="#a5c0ff"/><stop offset="1" stop-color="#8fb2ff"/></linearGradient>
   </defs>
-  <rect width="1600" height="820" fill="#0b0b0d"/>
+  <rect width="1600" height="820" fill="#08090a"/>
   <rect width="1600" height="820" fill="url(#dots)"/>
   <text x="80" y="80" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="rgba(252,248,245,0.38)" text-anchor="start" letter-spacing="3">STITCHED</text>
   <text x="80" y="118" font-family="Plus Jakarta Sans" font-weight="500" font-size="22" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">Eight services, eight bills, eight sets of users and keys.</text>
@@ -42,8 +42,8 @@
   <text x="432" y="656" font-family="Plus Jakarta Sans" font-weight="500" font-size="15" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">a log vendor</text>
 </g>
   <line x1="800" y1="60" x2="800" y2="760" stroke="rgba(252,248,245,0.1)" stroke-dasharray="3 8"/>
-  <text x="870" y="80" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="#ff6a00" text-anchor="start" letter-spacing="3">ONE SYSTEM</text>
+  <text x="870" y="80" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="#8fb2ff" text-anchor="start" letter-spacing="3">ONE SYSTEM</text>
   <text x="870" y="118" font-family="Plus Jakarta Sans" font-weight="500" font-size="22" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">One project, one bill, one set of users and rules.</text>
-  <rect x="1035" y="436" width="300" height="70" rx="35" fill="#121214" stroke="rgba(255,106,0,.6)"/>
+  <rect x="1035" y="436" width="300" height="70" rx="35" fill="#121214" stroke="rgba(143,178,255,.6)"/>
   <text x="1185" y="480" font-family="Plus Jakarta Sans" font-weight="700" font-size="30" fill="#fcf8f5" text-anchor="middle" letter-spacing="0">Pawabase</text>
 </svg>

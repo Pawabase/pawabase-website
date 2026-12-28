@@ -15,7 +15,7 @@ const ROBOTS_OFF = "noindex,follow";
 export function headTags(page: Page): Tag[] {
   const url = canonical(page);
   const image = ogImage(page);
-  const alt = page.article ? page.name : "Pawabase";
+  const alt = page.article ? page.name : page.title;
   const article = page.article;
   const meta = (key: "name" | "property", id: string, content: string): Tag => ({ tag: "meta", attrs: { [key]: id, content } });
   return [

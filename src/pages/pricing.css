@@ -2,7 +2,7 @@
    integrations.css). One surface per part; rows are divided by hairlines, never boxed. Orange only marks Pro and the ticks. */
 
 /* ── hero: the headline and the currency, nothing boxed ── */
-.pp-hero { position: relative; background: radial-gradient(52% 38% at 50% 0%, rgba(255, 106, 0, 0.09), transparent 72%); }
+.pp-hero { position: relative; background: radial-gradient(52% 38% at 50% 0%, rgba(143, 178, 255, 0.09), transparent 72%); }
 .pp-hero-copy { display: flex; flex-direction: column; align-items: center; padding: clamp(72px, 9vw, 120px) 24px 0; text-align: center; }
 .pp-hero-copy h1 { margin: 0; max-width: 18ch; font-size: clamp(31px, 3.84vw, 52px); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em;
   background: var(--ix-silver); -webkit-background-clip: text; background-clip: text; color: transparent; text-wrap: balance; }
@@ -14,7 +14,7 @@
 .pp-band > .pp-plans { margin-top: clamp(24px, 3vw, 40px); }
 .pp-plans { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; margin: 0 var(--ix-gutter); }
 .pp-plan { justify-content: flex-start; min-height: 0; padding: 28px 26px 30px; }
-.pp-plan.is-featured { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 106, 0, 0.22); }
+.pp-plan.is-featured { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(143, 178, 255, 0.22); }
 .pp-plan-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 22px; }
 .pp-plan-top h3 { margin: 0; font-size: 13.5px; font-weight: 600; color: #f4f4f5; }
 .pp-popular { color: var(--ix-orange); }

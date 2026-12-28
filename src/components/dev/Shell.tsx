@@ -60,7 +60,7 @@ export const PRODUCT_GROUPS: { title: string; items: Product[] }[] = [
 const ALL = PRODUCT_GROUPS.flatMap((g) => g.items);
 
 const MORE: [string, string, Icon][] = [
-  ["Docs", DOCS, Book1], ["Quickstarts", `${DOCS}/quickstarts/javascript`, DocumentCode], ["MCP for agents", `${DOCS}/mcp/overview`, Magicpen],
+  ["Docs", DOCS, Book1], ["Quickstarts", `${DOCS}/connect/javascript`, DocumentCode], ["MCP for agents", `${DOCS}/agents/overview`, Magicpen],
   ["Pricing", "/pricing", Wallet3], ["Blog", "/blog", MessageText1], ["Company", "/company", People],
 ];
 

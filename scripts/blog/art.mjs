@@ -1,5 +1,5 @@
 /**
- * The blog's diagrams, drawn as SVG in the site's language (orange on near-black, dashed rails, Plus Jakarta Sans) and rendered to PNG with the real font so the image pipeline can optimise them. Each picture is written
+ * The blog's diagrams, drawn as SVG in the site's language (blue on near-black, dashed rails, Plus Jakarta Sans) and rendered to PNG with the real font so the image pipeline can optimise them. Each picture is written
  * as <name>.svg (to edit) and <name>.png (what the post uses) into the post's own assets folder.
  *
  *   node scripts/blog/art.mjs
@@ -10,9 +10,9 @@ import { join } from "node:path";
 import { C, FAMILY, esc, measure, png } from "../seo/lib.mjs";
 import { CONTENT } from "./collect.mjs";
 
-const ORANGE = "#ff6a00";
-const SUN = "#ffbf9a";
-const INK = "#0b0b0d";
+const ORANGE = "#8fb2ff";
+const SUN = "#c9d8ff";
+const INK = "#08090a";
 const IVORY = "#fcf8f5";
 const MUTED = "rgba(252,248,245,0.6)";
 const FAINT = "rgba(252,248,245,0.38)";
@@ -34,7 +34,7 @@ const frame = (w, h, inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="$
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" fill-opacity=".05"/></pattern>
     <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#ffffff"/><stop offset=".6" stop-color="#d8d6d3"/><stop offset="1" stop-color="#8e8b87"/></linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SUN}"/><stop offset=".45" stop-color="#ff8a4a"/><stop offset="1" stop-color="${ORANGE}"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SUN}"/><stop offset=".45" stop-color="#a5c0ff"/><stop offset="1" stop-color="${ORANGE}"/></linearGradient>
   </defs>
   <rect width="${w}" height="${h}" fill="${INK}"/>
   <rect width="${w}" height="${h}" fill="url(#dots)"/>
@@ -70,7 +70,7 @@ function pawabaseMark(x, y, size) {
 
 /** A platform's logo inside a rounded tile; a name tile when there's no mark to draw. */
 function logoTile(x, y, w, h, [name, icon], { hot = false, label = true } = {}) {
-  const box = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(w * 0.16)}" fill="${hot ? "rgba(255,106,0,.1)" : "#121214"}" stroke="${hot ? "rgba(255,106,0,.6)" : "rgba(252,248,245,.12)"}"/>`;
+  const box = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(w * 0.16)}" fill="${hot ? "rgba(143,178,255,.1)" : "#121214"}" stroke="${hot ? "rgba(143,178,255,.6)" : "rgba(252,248,245,.12)"}"/>`;
   const size = Math.round(Math.min(w, h) * (label ? 0.42 : 0.5));
   const cx = x + w / 2;
   const top = y + (label ? h * 0.2 : (h - size) / 2);
@@ -109,7 +109,7 @@ function frameworks() {
 
 /** A labelled node: a rounded tile with a mono label and a line. */
 const tile = (x, y, w, h, label, sub, { hot = false } = {}) => `<g>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${hot ? "rgba(255,106,0,.1)" : "#121214"}" stroke="${hot ? "rgba(255,106,0,.55)" : "rgba(252,248,245,.12)"}"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${hot ? "rgba(143,178,255,.1)" : "#121214"}" stroke="${hot ? "rgba(143,178,255,.55)" : "rgba(252,248,245,.12)"}"/>
   ${t(x + 22, y + 38, label, { size: 21, weight: 600, fill: IVORY })}
   ${sub ? t(x + 22, y + 66, sub, { size: 15, fill: MUTED }) : ""}
 </g>`;
@@ -134,12 +134,12 @@ function oneSystem() {
     const y = cy + Math.sin(a) * R - th / 2;
     const lx = cx + Math.cos(a) * 170;
     const ly = cy + Math.sin(a) * 170;
-    return `<line x1="${lx.toFixed(0)}" y1="${ly.toFixed(0)}" x2="${(x + tw / 2).toFixed(0)}" y2="${(y + th / 2).toFixed(0)}" stroke="rgba(255,106,0,.35)" stroke-dasharray="4 6"/>${tile(x, y, tw, th, label, sub)}`;
+    return `<line x1="${lx.toFixed(0)}" y1="${ly.toFixed(0)}" x2="${(x + tw / 2).toFixed(0)}" y2="${(y + th / 2).toFixed(0)}" stroke="rgba(143,178,255,.35)" stroke-dasharray="4 6"/>${tile(x, y, tw, th, label, sub)}`;
   });
   return frame(W, H, `${t(80, 70, "ONE SYSTEM", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
   ${t(80, 108, "Every part shares one database, one set of users and one set of rules.", { size: 24, fill: MUTED })}
   ${nodes.join("\n  ")}
-  <rect x="${cx - 128}" y="${cy - 34}" width="256" height="68" rx="34" fill="#121214" stroke="rgba(255,106,0,.6)"/>
+  <rect x="${cx - 128}" y="${cy - 34}" width="256" height="68" rx="34" fill="#121214" stroke="rgba(143,178,255,.6)"/>
   ${t(cx, cy + 9, "Postgres + your data", { size: 22, weight: 700, anchor: "middle" })}`);
 }
 
@@ -162,7 +162,7 @@ function stitchedVsOne() {
   <line x1="800" y1="60" x2="800" y2="${H - 60}" stroke="${LINE}" stroke-dasharray="3 8"/>
   ${t(870, 80, "ONE SYSTEM", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
   ${t(870, 118, "One project, one bill, one set of users and rules.", { size: 22, fill: MUTED })}
-  <rect x="1035" y="436" width="300" height="70" rx="35" fill="#121214" stroke="rgba(255,106,0,.6)"/>
+  <rect x="1035" y="436" width="300" height="70" rx="35" fill="#121214" stroke="rgba(143,178,255,.6)"/>
   ${t(1185, 480, "Pawabase", { size: 30, weight: 700, anchor: "middle" })}`);
 }
 
@@ -183,7 +183,7 @@ function whereTheWorkLives() {
   const label = { built: "Built in", sql: "SQL per table", code: "Your code" };
   const col = (x, kind) => {
     const hot = kind === "built";
-    return `<rect x="${x}" y="-26" width="330" height="44" rx="22" fill="${hot ? "rgba(255,106,0,.12)" : "rgba(252,248,245,.04)"}" stroke="${hot ? "rgba(255,106,0,.5)" : "rgba(252,248,245,.12)"}"/>
+    return `<rect x="${x}" y="-26" width="330" height="44" rx="22" fill="${hot ? "rgba(143,178,255,.12)" : "rgba(252,248,245,.04)"}" stroke="${hot ? "rgba(143,178,255,.5)" : "rgba(252,248,245,.12)"}"/>
       ${t(x + 165, 4, label[kind], { size: 19, weight: 600, fill: hot ? "#ffb27a" : MUTED, anchor: "middle" })}`;
   };
   const body = rows.map(([name, a, b], i) => `<g transform="translate(0 ${250 + i * 92})">
@@ -214,7 +214,7 @@ function afternoon() {
   }).join("\n  ");
   return frame(W, H, `${t(160, 110, "ONE AFTERNOON", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
   ${t(160, 150, "From an empty project to a backend in production.", { size: 24, fill: MUTED })}
-  <line x1="${x0}" y1="330" x2="${W - 160}" y2="330" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 8" stroke-width="2"/>
+  <line x1="${x0}" y1="330" x2="${W - 160}" y2="330" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 8" stroke-width="2"/>
   ${body}`);
 }
 
@@ -225,12 +225,12 @@ function oneRule() {
   const uses = ["Tables", "Files", "Channels", "Flows", "Routes"];
   const body = uses.map((u, i) => {
     const y = 140 + i * 110;
-    return `<path d="M 700 380 C 860 380, 900 ${y + 40}, 1060 ${y + 40}" fill="none" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/>
+    return `<path d="M 700 380 C 860 380, 900 ${y + 40}, 1060 ${y + 40}" fill="none" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/>
     ${tile(1060, y, 380, 80, u, i === 0 ? "read, write, delete" : i === 1 ? "download, upload" : i === 2 ? "subscribe, publish" : i === 3 ? "who may run it" : "who may call it")}`;
   }).join("\n  ");
   return frame(W, H, `${t(120, 100, "ONE RULE", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
   ${t(120, 140, "Write a policy once. Every part that accepts one enforces it.", { size: 24, fill: MUTED })}
-  <rect x="120" y="270" width="580" height="220" rx="20" fill="#121214" stroke="rgba(255,106,0,.55)"/>
+  <rect x="120" y="270" width="580" height="220" rx="20" fill="#121214" stroke="rgba(143,178,255,.55)"/>
   ${t(150, 318, "team_member", { size: 24, weight: 700, fill: "#ffb27a", mono: true })}
   ${t(150, 368, "Signed in, and a member of the", { size: 24, fill: IVORY })}
   ${t(150, 404, "organization the row belongs to,", { size: 24, fill: IVORY })}
@@ -245,7 +245,7 @@ const PROVIDERS = [["OpenAI", null], ["Anthropic", "Anthropic"], ["Gemini", "Goo
 function keysDiagram() {
   const W = 1600;
   const H = 860;
-  const box = (x, y, w, h, title, sub, hot = false) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${hot ? "rgba(255,106,0,.1)" : "#121214"}" stroke="${hot ? "rgba(255,106,0,.6)" : "rgba(252,248,245,.14)"}"/>
+  const box = (x, y, w, h, title, sub, hot = false) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${hot ? "rgba(143,178,255,.1)" : "#121214"}" stroke="${hot ? "rgba(143,178,255,.6)" : "rgba(252,248,245,.14)"}"/>
     ${t(x + 24, y + 42, title, { size: 23, weight: 700 })}${sub ? t(x + 24, y + 74, sub, { size: 17, fill: MUTED }) : ""}`;
   const arrow = (x1, x2, y, label) => `<line x1="${x1}" y1="${y}" x2="${x2 - 10}" y2="${y}" stroke="rgba(252,248,245,.35)" stroke-width="2" stroke-dasharray="5 7"/><path d="M ${x2 - 12} ${y - 7} L ${x2} ${y} L ${x2 - 12} ${y + 7}" fill="none" stroke="rgba(252,248,245,.5)" stroke-width="2"/>${label ? t((x1 + x2) / 2, y - 16, label, { size: 16, fill: FAINT, anchor: "middle", mono: true }) : ""}`;
   return frame(W, H, `${t(100, 92, "WITHOUT A GATEWAY", { size: 16, weight: 700, fill: FAINT, spacing: 3 })}
@@ -258,7 +258,7 @@ function keysDiagram() {
   ${t(100, 478, "Your app holds a publishable key. The provider's key never leaves the server.", { size: 23, fill: MUTED })}
   ${box(100, 540, 300, 110, "Your app", "publishable key only")}
   ${arrow(400, 560, 595, "")}
-  <rect x="560" y="520" width="480" height="270" rx="22" fill="rgba(255,106,0,.08)" stroke="rgba(255,106,0,.6)"/>
+  <rect x="560" y="520" width="480" height="270" rx="22" fill="rgba(143,178,255,.08)" stroke="rgba(143,178,255,.6)"/>
   ${pawabaseMark(588, 548, 44)}${t(646, 580, "AI gateway", { size: 26, weight: 700 })}
   ${t(590, 640, "●  Provider keys stay here", { size: 19, fill: IVORY })}
   ${t(590, 682, "●  Your policy decides who may call", { size: 19, fill: IVORY })}
@@ -281,10 +281,10 @@ function baasStack() {
   ];
   const appTiles = apps.map(([a, b], i) => tile(120 + i * 345, 150, 325, 96, a, b)).join("");
   const blockTiles = blocks.map(([a, b], i) => tile(150 + (i % 4) * 335, 395 + Math.floor(i / 4) * 120, 315, 100, a, b, { hot: i === 2 })).join("");
-  const arrows = apps.map((_, i) => `<line x1="${282 + i * 345}" y1="252" x2="${282 + i * 345}" y2="322" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/>`).join("");
+  const arrows = apps.map((_, i) => `<line x1="${282 + i * 345}" y1="252" x2="${282 + i * 345}" y2="322" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/>`).join("");
   return frame(W, H, `${t(120, 92, "YOUR APPS", { size: 16, weight: 700, fill: FAINT, spacing: 3 })}
   ${appTiles}${arrows}
-  <rect x="100" y="330" width="1400" height="320" rx="24" fill="none" stroke="rgba(255,106,0,.5)"/>
+  <rect x="100" y="330" width="1400" height="320" rx="24" fill="none" stroke="rgba(143,178,255,.5)"/>
   ${t(130, 372, "THE BACKEND AS A SERVICE: YOU CALL IT", { size: 16, weight: 700, fill: ORANGE, spacing: 3 })}
   ${blockTiles}
   <rect x="100" y="690" width="1400" height="120" rx="24" fill="#121214" stroke="rgba(252,248,245,.12)"/>

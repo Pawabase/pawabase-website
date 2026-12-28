@@ -1,37 +1,32 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
+import { at, Box } from "@/components/dev/Art";
+import { CELL, Floor, PALE, Pic } from "@/components/dev/BentoArt";
+import { DARK, LIGHT } from "@/components/dev/theme";
 import { getConsent, OPEN_EVENT, saveConsent } from "@/lib/consent";
 import "./consent.css";
 
 type Mode = "hidden" | "banner" | "details";
 
-/** Twelve crumbs fly out of the cookie when a choice is made: where each goes and how long it waits. */
-const CRUMBS = Array.from({ length: 14 }, (_, i) => {
-  const angle = (i / 14) * Math.PI * 2 + (i % 2) * 0.3;
-  const reach = 46 + ((i * 37) % 34);
-  return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach + 8, delay: (i % 5) * 0.03, size: 3.5 + (i % 3) * 1.5 };
-});
-
-/** The cookie, drawn in lit dots like the rest of the site: a round of dots with two bites out of it and a few chips. */
-function Cookie({ className }: { className?: string }) {
-  const id = useId().replace(/:/g, "");
+/** One block for each kind of cookie: a kind that is on stands up, lit; one that is off lies flat. */
+function Blocks({ on }: { on: boolean[] }) {
   return (
-    <svg className={className} viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-      <defs>
-        <pattern id={`${id}p`} width="4" height="4" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.35" fill="#ff6a00" />
-        </pattern>
-        <mask id={`${id}m`}>
-          <circle cx="32" cy="32" r="28" fill="#fff" />
-          <circle cx="52" cy="14" r="9" fill="#000" />
-          <circle cx="57" cy="38" r="6" fill="#000" />
-        </mask>
-      </defs>
-      <rect width="64" height="64" fill={`url(#${id}p)`} mask={`url(#${id}m)`} />
-      {[[21, 24], [37, 35], [24, 43], [40, 20], [31, 29]].map(([x, y]) => (
-        <circle key={`${x}${y}`} cx={x} cy={y} r="2.6" fill="#ffd27a" />
-      ))}
-    </svg>
+    <Pic whole box="-150 -78 300 140" label="Three blocks, one for each kind of cookie">
+      {() => (
+        <>
+          <Floor step={30} n={8} />
+          {on.map((lit, i) => {
+            const x = (i - 1) * 62 - 22, y = -(i - 1) * 62 - 22;
+            return (
+              <g key={i}>
+                <Box x={x} y={y} w={44} d={44} h={lit ? 38 : 8} c={lit ? PALE : CELL} />
+                {lit && <circle cx={at(x + 22, y + 22, 38)[0]} cy={at(x + 22, y + 22, 38)[1]} r="5" fill="#3558c8" />}
+              </g>
+            );
+          })}
+        </>
+      )}
+    </Pic>
   );
 }
 
@@ -49,27 +44,32 @@ function Toggle({ label, hint, checked, locked, onChange }: { label: string; hin
   );
 }
 
+/** The look chosen with the footer's switch: the banner sits outside the page frame, so it reads it for itself. */
+function look() {
+  try {
+    return localStorage.getItem("pawabase.look") === "light" ? LIGHT : DARK;
+  } catch {
+    return DARK;
+  }
+}
+
 /**
  * The cookie banner. It asks once, a moment after the page settles; "Accept all" and "Necessary only" answer in one click, and
  * "Customize" opens the choices. The footer's "Cookie settings" link (any `a[href="#cookie-settings"]`) opens it again.
  */
 export function CookieConsent() {
   const [mode, setMode] = useState<Mode>("hidden");
-  const [leaving, setLeaving] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [preferences, setPreferences] = useState(false);
-  const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    const wait = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
     const reopen = () => {
       const saved = getConsent();
       setAnalytics(saved?.analytics ?? false);
       setPreferences(saved?.preferences ?? false);
-      setLeaving(false);
       setMode("details");
     };
-    if (!getConsent()) wait(() => setMode("banner"), 1400);
+    const first = getConsent() ? 0 : window.setTimeout(() => setMode("banner"), 1400);
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a[href="#cookie-settings"]');
       if (!link) return;
@@ -79,7 +79,7 @@ export function CookieConsent() {
     window.addEventListener(OPEN_EVENT, reopen);
     document.addEventListener("click", onClick);
     return () => {
-      timers.current.forEach(window.clearTimeout);
+      window.clearTimeout(first);
       window.removeEventListener(OPEN_EVENT, reopen);
       document.removeEventListener("click", onClick);
     };
@@ -96,57 +96,45 @@ export function CookieConsent() {
 
   const decide = (choice: { analytics: boolean; preferences: boolean }) => {
     saveConsent(choice);
-    setLeaving(true);
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    timers.current.push(window.setTimeout(() => { setMode("hidden"); setLeaving(false); }, reduced ? 0 : 1000));
+    setMode("hidden");
   };
 
   if (mode === "hidden") return null;
   const open = mode === "details";
 
   return (
-    <div className={`ck${leaving ? " is-leaving" : ""}`} role="dialog" aria-label="Cookie preferences" aria-live="polite">
-      <span className="ck-field" aria-hidden="true" />
-      <div className="ck-head">
-        <span className="ck-cookie">
-          <Cookie />
-          <span className="ck-crumbs" aria-hidden="true">
-            {CRUMBS.map((crumb, i) => (
-              <i key={i} style={{ ["--x" as string]: `${crumb.x}px`, ["--y" as string]: `${crumb.y}px`, ["--d" as string]: `${crumb.delay}s`, width: crumb.size, height: crumb.size }} />
-            ))}
-          </span>
-        </span>
-        <div>
-          <p className="ck-caps">Cookies</p>
-          <h2>Cookies, kept simple</h2>
-        </div>
+    <div className="ck" style={look()} role="dialog" aria-label="Cookie preferences" aria-live="polite">
+      <div className="ck-stage">
+        <Blocks on={[true, analytics, preferences]} />
       </div>
-      <p className="ck-copy">
-        We use a few cookies to keep the site working and, if you allow it, to see which pages help and which do not. Nothing is sold, and
-        you can change your mind any time. <a href="/legal/cookies">Read the Cookie Policy</a>.
-      </p>
+      <div className="ck-body">
+        <h2>Cookies, kept simple</h2>
+        <p className="ck-copy">
+          A few keep the site working. With your yes, we also see which pages help. Nothing is sold. <a href="/legal/cookies">Cookie Policy</a>
+        </p>
 
-      <div className="ck-panel" data-open={open}>
-        <div>
-          <Toggle label="Necessary" hint="Keeps the site secure and remembers this choice. Always on." checked locked />
-          <Toggle label="Analytics" hint="Anonymous page views and speed, so we can improve the site." checked={analytics} onChange={setAnalytics} />
-          <Toggle label="Preferences" hint="Remembers things like your currency on the pricing page." checked={preferences} onChange={setPreferences} />
+        <div className="ck-panel" data-open={open}>
+          <div>
+            <Toggle label="Necessary" hint="Keeps the site secure and remembers this choice. Always on." checked locked />
+            <Toggle label="Analytics" hint="Anonymous page views and speed, so we can improve the site." checked={analytics} onChange={setAnalytics} />
+            <Toggle label="Preferences" hint="Remembers things like your currency on the pricing page." checked={preferences} onChange={setPreferences} />
+          </div>
         </div>
-      </div>
 
-      <div className="ck-actions">
-        {open ? (
-          <>
-            <button type="button" className="btn btn-light btn-sm" onClick={() => decide({ analytics, preferences })}>Save choices</button>
-            <button type="button" className="btn btn-sm" onClick={() => decide({ analytics: true, preferences: true })}>Accept all</button>
-          </>
-        ) : (
-          <>
-            <button type="button" className="btn btn-light btn-sm" onClick={() => decide({ analytics: true, preferences: true })}>Accept all</button>
-            <button type="button" className="btn btn-sm" onClick={() => decide({ analytics: false, preferences: false })}>Necessary only</button>
-            <button type="button" className="ck-link" onClick={() => setMode("details")}>Customize</button>
-          </>
-        )}
+        <div className="ck-actions">
+          {open ? (
+            <>
+              <button type="button" className="ck-btn is-main" onClick={() => decide({ analytics, preferences })}>Save choices</button>
+              <button type="button" className="ck-btn" onClick={() => decide({ analytics: true, preferences: true })}>Accept all</button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="ck-btn is-main" onClick={() => decide({ analytics: true, preferences: true })}>Accept all</button>
+              <button type="button" className="ck-btn" onClick={() => decide({ analytics: false, preferences: false })}>Necessary only</button>
+              <button type="button" className="ck-link" onClick={() => setMode("details")}>Customize</button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

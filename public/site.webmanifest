@@ -1,13 +1,13 @@
 {
   "name": "Pawabase",
   "short_name": "Pawabase",
-  "description": "Pawabase is a developer platform for building apps and APIs as one system: Postgres data with a REST API for every table, auth, access policies, storage, flows and agents, shared by your apps, your team and your AI.",
+  "description": "An open source backend as a service: sign-in, a Postgres database with its API, access policies, files, live updates, functions and email.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#111214",
-  "theme_color": "#111214",
+  "background_color": "#08090a",
+  "theme_color": "#08090a",
   "lang": "en",
   "categories": [
     "developer tools",

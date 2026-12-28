@@ -1,5 +1,5 @@
 import { NAIRA_FOR_A_DOLLAR, PLANS } from "../components/pricing/plans.ts";
-import { QUESTIONS } from "./faq.ts";
+import { QUESTIONS } from "./pricingFaq.ts";
 import { canonical, ogImage, PAGES, type Page } from "./pages.ts";
 import { absolute, SITE } from "./site.ts";
 
@@ -76,11 +76,11 @@ export const software = (): Node => ({
 
 export const faq = (): Node => ({
   "@type": "FAQPage",
-  "@id": `${SITE.url}/#faq`,
-  mainEntity: QUESTIONS.map((item) => ({
+  "@id": `${SITE.url}/pricing#faq`,
+  mainEntity: QUESTIONS.map(([q, a]) => ({
     "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
   })),
 });
 
@@ -148,8 +148,8 @@ export const webPage = (page: Page): Node => ({
 /** The nodes for one page, as a single @graph. */
 export function graphFor(page: Page): Node {
   const nodes: Node[] = [];
-  if (page.kind === "home") nodes.push(organization(), website(), software(), faq());
-  else if (page.kind === "pricing") nodes.push(organization(), software());
+  if (page.kind === "home") nodes.push(organization(), website(), software());
+  else if (page.kind === "pricing") nodes.push(organization(), software(), faq());
   else nodes.push({ "@id": ORG_ID, "@type": "Organization", name: SITE.name, url: SITE.url });
   if (page.kind === "post") nodes.push(blogPosting(page));
   if (page.kind === "blog") nodes.push(blogNode());

@@ -153,7 +153,7 @@ const CHAPTERS: Chapter[] = [
 export default function WebhooksPage() {
   return (
     <Shell title="Webhooks: Signed Events In and Out | Pawabase" description="Send signed events to other services with retries, receive verified webhooks that run your functions, and see every delivery in both directions.">
-      <Tour name="Webhooks" title="On speaking terms with everything else." rest="Hear from them, and let them hear from you." docs="/automation/webhooks" chapters={CHAPTERS} />
+      <Tour name="Webhooks" title="On speaking terms with everything else." rest="Hear from them, and let them hear from you." docs="/webhooks/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

@@ -198,7 +198,7 @@ const CHAPTERS: Chapter[] = [
 export default function PoliciesPage() {
   return (
     <Shell title="Access Policies for Tables, Files and Live Updates | Pawabase" description="Say who may do what once, and every table, file, channel and function follows it, enforced on the server so it can't be skipped.">
-      <Tour name="Access policies" title="Rules you say once." rest="The API, files and live updates all follow them." docs="/policies/overview" chapters={CHAPTERS} />
+      <Tour name="Access policies" title="Rules you say once." rest="The API, files and live updates all follow them." docs="/rules/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

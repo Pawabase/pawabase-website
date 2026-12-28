@@ -10,7 +10,7 @@ const THEME: PrismTheme = {
   plain: { color: "#e4e0d9", backgroundColor: "transparent" },
   styles: [
     { types: ["comment", "prolog", "doctype"], style: { color: "#77736c", fontStyle: "italic" } },
-    { types: ["keyword", "operator", "boolean", "important", "atrule"], style: { color: "#FF6A00" } },
+    { types: ["keyword", "operator", "boolean", "important", "atrule"], style: { color: "#8fb2ff" } },
     { types: ["string", "attr-value", "template-string", "char"], style: { color: "#ffd27a" } },
     { types: ["function", "method"], style: { color: "#ffd27a" } },
     { types: ["class-name", "builtin", "tag"], style: { color: "#ffb36b" } },

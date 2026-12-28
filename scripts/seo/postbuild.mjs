@@ -7,7 +7,7 @@
  *   - checks that fail the build when a title or description is too long or repeated, a page has no single <h1>, or an image is missing.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -105,7 +105,12 @@ const modified = (file) => {
 // ── the blog's share cards, one per post ──────────────────────────────────
 
 for (const post of blog.posts) {
-  write(`${DIST}/blog/${post.slug}/og.png`, cardPng(post, post.authors.map((a) => blog.authors[a]?.name ?? a)));
+  const drawn = `${ROOT}/public/og/post-${post.slug}.png`;
+  const out = `${DIST}/blog/${post.slug}/og.png`;
+  if (existsSync(drawn)) {
+    mkdirSync(dirname(out), { recursive: true });
+    copyFileSync(drawn, out);
+  } else write(out, cardPng(post, post.authors.map((a) => blog.authors[a]?.name ?? a)));
 }
 /** Each post's article as rendered, for the feeds. */
 const articles = {};

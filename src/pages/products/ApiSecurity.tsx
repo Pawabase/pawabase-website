@@ -146,7 +146,7 @@ const CHAPTERS: Chapter[] = [
 export default function ApiSecurityPage() {
   return (
     <Shell title="API Security: Scoped Keys, Rate Limits and Audit Log | Pawabase" description="Publishable and secret keys, keys scoped to routes and addresses, expiring keys, rate limits and an audit log of who did what.">
-      <Tour name="API security" title="Keys that only do their job." rest="And a record of who changed what." docs="/environments/api-keys" chapters={CHAPTERS} />
+      <Tour name="API security" title="Keys that only do their job." rest="And a record of who changed what." docs="/reference/keys" chapters={CHAPTERS} />
     </Shell>
   );
 }

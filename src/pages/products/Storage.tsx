@@ -167,7 +167,7 @@ const CHAPTERS: Chapter[] = [
 export default function StoragePage() {
   return (
     <Shell title="File Storage with Access Rules and Share Links | Pawabase" description="Buckets with a rule for every action, uploads checked by their real contents, image versions from the address, signed links and share links you can revoke.">
-      <Tour name="Storage" title="Files, from upload to thumbnail." rest="Keep them on your own disk or in any S3 bucket. Your app will not know the difference." docs="/storage/overview" chapters={CHAPTERS} />
+      <Tour name="Storage" title="Files, from upload to thumbnail." rest="Keep them on your own disk or in any S3 bucket. Your app will not know the difference." docs="/files/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

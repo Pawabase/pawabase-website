@@ -155,7 +155,7 @@
 /* ── the closing card ── */
 .pd-start-sec { padding: clamp(72px, 8vw, 120px) var(--ix-gutter) 0; }
 .pd-start { display: flex; flex-direction: column; align-items: center; padding: clamp(48px, 6vw, 80px) 24px; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 20px; text-align: center;
-  background: radial-gradient(60% 90% at 50% 0%, rgba(255, 106, 0, 0.08), rgba(255, 106, 0, 0) 70%), linear-gradient(180deg, #19191c 0%, #131316 100%); }
+  background: radial-gradient(60% 90% at 50% 0%, rgba(143, 178, 255, 0.08), rgba(143, 178, 255, 0) 70%), linear-gradient(180deg, #19191c 0%, #131316 100%); }
 .pd-start h2 { margin: 0; color: #fcf8f5; font-size: clamp(28px, 3.4vw, 46px); font-weight: 500; letter-spacing: -0.035em; }
 .pd-start p { margin: 14px 0 0; color: rgba(252, 248, 245, 0.6); font-size: 16.5px; }
 

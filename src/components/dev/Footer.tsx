@@ -40,7 +40,7 @@ export function Cta() {
 
 const COLS: [string, [string, string][]][] = [
   ["Product", [["Database", "/products/database"], ["Sign-in", "/products/authentication"], ["Storage", "/products/storage"], ["Functions", "/products/functions"], ["Policies", "/products/policies"], ["Observability", "/products/observability"], ["Open source", "/products/open-source"], ["Pricing", "/pricing"]]],
-  ["Developers", [["Docs", DOCS], ["Quickstarts", `${DOCS}/quickstarts/javascript`], ["REST API", `${DOCS}/database/rest-api`], ["MCP", `${DOCS}/mcp/overview`], ["GitHub", SOURCE], ["SKILL.md", "/SKILL.md"]]],
+  ["Developers", [["Docs", DOCS], ["Quickstarts", `${DOCS}/connect/javascript`], ["REST API", `${DOCS}/database/overview`], ["MCP", `${DOCS}/agents/overview`], ["GitHub", SOURCE], ["SKILL.md", "/SKILL.md"]]],
   ["Company", [["About", "/company"], ["Blog", "/blog"], ["Careers", "/company/careers"], ["Contact", "/company/contact"]]],
   ["Legal", [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Cookies", "/legal/cookies"], ["DPA", "/legal/dpa"]]],
 ];

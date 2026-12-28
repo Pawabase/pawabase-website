@@ -17,7 +17,7 @@ const CURL_LOGO = <img src="/brand/langs/curl.svg" alt="" className="h-3.5 w-aut
 
 const LANGS: Lang[] = [
   {
-    name: "Python", logo: PY_LOGO, kind: "Python", href: `${DOCS}/quickstarts/python`,
+    name: "Python", logo: PY_LOGO, kind: "Python", href: `${DOCS}/connect/any-language`,
     tree: ["app.py", "jobs.py", "requirements.txt", ".env"], file: "app.py",
     code: `from pawabase import Pawabase
 
@@ -31,7 +31,7 @@ task = pb.from_("tasks").create(title="Write the docs", done=False)
 pb.from_("tasks").update(task["id"], done=True)`,
   },
   {
-    name: "JavaScript", logo: JS_LOGO, kind: "TypeScript", href: `${DOCS}/quickstarts/javascript`,
+    name: "JavaScript", logo: JS_LOGO, kind: "TypeScript", href: `${DOCS}/connect/javascript`,
     tree: ["src/pawabase.ts", "src/orders.ts", "src/main.ts", "package.json"], file: "src/pawabase.ts",
     code: `import { createClient } from "@pawabase/client";
 
@@ -44,7 +44,7 @@ export const pawabase = createClient({
 const { data } = await pawabase.from("orders").order("created_at", "desc");`,
   },
   {
-    name: "cURL", logo: CURL_LOGO, kind: "Shell", href: `${DOCS}/database/rest-api`,
+    name: "cURL", logo: CURL_LOGO, kind: "Shell", href: `${DOCS}/database/overview`,
     tree: ["orders.sh", "create-order.sh", ".env"], file: "orders.sh",
     code: `# Paid orders, newest first
 curl "$URL/rest/v1/orders?filter[status]=eq.paid&sort=-created_at&per_page=50" \\

@@ -138,7 +138,7 @@ const legal = (slug: string, name: string, description: string, file: string): P
 export const PAGES: Page[] = [
   {
     path: "/",
-    title: "Pawabase | Your entire application stack, ready to ship",
+    title: "Pawabase | Open source backend: database, auth, files and code",
     description: "The open source backend you don't have to build: sign-in, a Postgres database with its API, files, live updates and your own code, on day one.",
     kind: "home",
     name: "Pawabase",
@@ -221,7 +221,15 @@ export const pageAt = (path: string): Page | undefined => {
   return PAGES.find((p) => p.path === clean);
 };
 
-/** Every page shares one image, made by scripts/seo/og.mjs, except a blog post, which gets its own card (scripts/blog/og.mjs). */
-export const ogImagePath = (page?: Page) => page?.image ?? "/og.png";
+/**
+ * Each page's share image, made by scripts/seo/og.mjs: its own headline and picture. A blog post has its own card; the home and
+ * legal pages use /og.png.
+ */
+const sharedImage = (page: Page) => {
+  if (page.kind === "product") return `/og/${page.path.split("/").pop()}.png`;
+  if (page.kind === "pricing" || page.kind === "company" || page.kind === "blog") return `/og/${page.kind}.png`;
+  return "/og.png";
+};
+export const ogImagePath = (page?: Page) => (page ? (page.image ?? sharedImage(page)) : "/og.png");
 export const ogImage = (page: Page) => absolute(ogImagePath(page));
 export const canonical = (page: Page) => absolute(page.path === "/" ? "/" : page.path);

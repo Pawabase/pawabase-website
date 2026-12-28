@@ -1,50 +1,40 @@
 /**
- * The share image: 1200 x 630, the size Facebook, LinkedIn, X, Slack, Discord, WhatsApp, Telegram and iMessage all use.
- * Just the logo, on the site's own rails and dot grid. One image for every page.
+ * The share images, 1200 x 630 (what Facebook, LinkedIn, X, Slack, Discord, WhatsApp and iMessage use): one per page, with the
+ * page's headline and its own picture (cards.tsx), and the blog posts' covers.
  *
  *   node scripts/seo/og.mjs
  *
- * Writes public/og.png (what the networks read; none accept SVG) and public/og.svg (to edit). Both are committed, so a normal build
- * never needs to run this.
+ * Needs Google Chrome (set CHROME to use another). The images are committed, so a normal build never runs this.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { createServer } from "vite";
 
-import { C, ROOT, line, png, rect } from "./lib.mjs";
+import { ROOT } from "./lib.mjs";
 
-const W = 1200;
-const H = 630;
-const file = readFileSync(`${ROOT}/public/brand/horizontal-white.svg`, "utf8");
-const logo = file.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
-const view = file.match(/viewBox="([^"]+)"/)[1];
-const [, , vw, vh] = view.split(/\s+/).map(Number);
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const vite = await createServer({ root: ROOT, server: { middlewareMode: true, hmr: false }, appType: "custom", logLevel: "error" });
+const work = mkdtempSync(join(tmpdir(), "pb-og-"));
 
-// The logo, centred, about half the image wide, drawn from its own viewBox.
-const logoW = 600;
-const logoH = (vh / vw) * logoW;
-
-/** A small plus where a rail meets a rule: the site's own marker. */
-const plus = (x, y) => `<path d="M${x - 7} ${y} h14 M${x} ${y - 7} v14" stroke="${C.line3}" stroke-width="1.5" stroke-linecap="round"/>`;
-
-const RAIL_L = 140;
-const RAIL_R = W - 140;
-const RULE_T = 110;
-const RULE_B = H - 110;
-
-export const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pawabase"><title>Pawabase</title>
-  <defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#fff" fill-opacity=".055"/></pattern></defs>
-  ${rect(0, 0, W, H, { fill: C.bg })}
-  ${rect(0, 0, W, H, { fill: "url(#dots)" })}
-  ${line(RAIL_L, 0, RAIL_L, H, { stroke: C.line2, dash: "3 8", cap: "butt" })}
-  ${line(RAIL_R, 0, RAIL_R, H, { stroke: C.line2, dash: "3 8", cap: "butt" })}
-  ${line(0, RULE_T, W, RULE_T, { stroke: C.line })}
-  ${line(0, RULE_B, W, RULE_B, { stroke: C.line })}
-  ${plus(RAIL_L, RULE_T)}${plus(RAIL_R, RULE_T)}${plus(RAIL_L, RULE_B)}${plus(RAIL_R, RULE_B)}
-  <svg x="${(W - logoW) / 2}" y="${(H - logoH) / 2}" width="${logoW}" height="${logoH}" viewBox="${view}">${logo}</svg>
-</svg>
-`;
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  writeFileSync(`${ROOT}/public/og.svg`, svg);
-  writeFileSync(`${ROOT}/public/og.png`, png(svg, W));
-  console.log("public/og.png and public/og.svg written.");
+try {
+  const { CARDS, COVERS, html } = await vite.ssrLoadModule("/scripts/seo/cards.tsx");
+  const shot = (card, out) => {
+    const page = join(work, "card.html");
+    writeFileSync(page, html(card, ROOT));
+    execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--window-size=1200,630", "--virtual-time-budget=3000", `--screenshot=${out}`, `file://${page}`], { stdio: "ignore", timeout: 60_000 });
+    console.log(out.slice(ROOT.length + 1));
+  };
+  mkdirSync(`${ROOT}/public/og`, { recursive: true });
+  for (const [name, card] of Object.entries(CARDS)) shot(card, `${ROOT}/public/og/${name}.png`);
+  copyFileSync(`${ROOT}/public/og/home.png`, `${ROOT}/public/og.png`);
+  // a post's cover is also its share image; postbuild.mjs picks it up by the post's address
+  for (const [folder, card] of Object.entries(COVERS)) {
+    shot(card, `${ROOT}/content/blog/2026/${folder}/assets/cover.webp`);
+    shot(card, `${ROOT}/public/og/post-${folder.replace(/^\d\d-\d\d-/, "")}.png`);
+  }
+} finally {
+  await vite.close();
+  rmSync(work, { recursive: true, force: true });
 }

@@ -2,9 +2,9 @@
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" fill-opacity=".05"/></pattern>
     <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#ffffff"/><stop offset=".6" stop-color="#d8d6d3"/><stop offset="1" stop-color="#8e8b87"/></linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbf9a"/><stop offset=".45" stop-color="#ff8a4a"/><stop offset="1" stop-color="#ff6a00"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d8ff"/><stop offset=".45" stop-color="#a5c0ff"/><stop offset="1" stop-color="#8fb2ff"/></linearGradient>
   </defs>
-  <rect width="1600" height="860" fill="#0b0b0d"/>
+  <rect width="1600" height="860" fill="#08090a"/>
   <rect width="1600" height="860" fill="url(#dots)"/>
   <text x="120" y="92" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="rgba(252,248,245,0.38)" text-anchor="start" letter-spacing="3">YOUR APPS</text>
   <g>
@@ -23,9 +23,9 @@
   <rect x="1155" y="150" width="325" height="96" rx="16" fill="#121214" stroke="rgba(252,248,245,.12)"/>
   <text x="1177" y="188" font-family="Plus Jakarta Sans" font-weight="600" font-size="21" fill="#fcf8f5" text-anchor="start" letter-spacing="0">Your server</text>
   <text x="1177" y="216" font-family="Plus Jakarta Sans" font-weight="500" font-size="15" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">any language</text>
-</g><line x1="282" y1="252" x2="282" y2="322" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="627" y1="252" x2="627" y2="322" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="972" y1="252" x2="972" y2="322" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="1317" y1="252" x2="1317" y2="322" stroke="rgba(255,106,0,.45)" stroke-dasharray="4 6" stroke-width="2"/>
-  <rect x="100" y="330" width="1400" height="320" rx="24" fill="none" stroke="rgba(255,106,0,.5)"/>
-  <text x="130" y="372" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="#ff6a00" text-anchor="start" letter-spacing="3">THE BACKEND AS A SERVICE: YOU CALL IT</text>
+</g><line x1="282" y1="252" x2="282" y2="322" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="627" y1="252" x2="627" y2="322" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="972" y1="252" x2="972" y2="322" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/><line x1="1317" y1="252" x2="1317" y2="322" stroke="rgba(143,178,255,.45)" stroke-dasharray="4 6" stroke-width="2"/>
+  <rect x="100" y="330" width="1400" height="320" rx="24" fill="none" stroke="rgba(143,178,255,.5)"/>
+  <text x="130" y="372" font-family="Plus Jakarta Sans" font-weight="700" font-size="16" fill="#8fb2ff" text-anchor="start" letter-spacing="3">THE BACKEND AS A SERVICE: YOU CALL IT</text>
   <g>
   <rect x="150" y="395" width="315" height="100" rx="16" fill="#121214" stroke="rgba(252,248,245,.12)"/>
   <text x="172" y="433" font-family="Plus Jakarta Sans" font-weight="600" font-size="21" fill="#fcf8f5" text-anchor="start" letter-spacing="0">Database + API</text>
@@ -35,7 +35,7 @@
   <text x="507" y="433" font-family="Plus Jakarta Sans" font-weight="600" font-size="21" fill="#fcf8f5" text-anchor="start" letter-spacing="0">Sign-in &amp; users</text>
   <text x="507" y="461" font-family="Plus Jakarta Sans" font-weight="500" font-size="15" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">accounts, orgs, MFA</text>
 </g><g>
-  <rect x="820" y="395" width="315" height="100" rx="16" fill="rgba(255,106,0,.1)" stroke="rgba(255,106,0,.55)"/>
+  <rect x="820" y="395" width="315" height="100" rx="16" fill="rgba(143,178,255,.1)" stroke="rgba(143,178,255,.55)"/>
   <text x="842" y="433" font-family="Plus Jakarta Sans" font-weight="600" font-size="21" fill="#fcf8f5" text-anchor="start" letter-spacing="0">Access rules</text>
   <text x="842" y="461" font-family="Plus Jakarta Sans" font-weight="500" font-size="15" fill="rgba(252,248,245,0.6)" text-anchor="start" letter-spacing="0">who may do what</text>
 </g><g>

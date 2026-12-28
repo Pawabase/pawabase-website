@@ -366,8 +366,8 @@ function Stack({ screens }: { screens: ((p: { at?: string }) => ReactNode)[] }) 
 type Feature = { icon: typeof Data; label: string; title: string; cta: string; href: string; box: () => ReactNode };
 const SHOWCASE: Feature[] = [
   { icon: Element3, label: "Build", title: "A database with its API, sign-in, files and your own code", cta: "Explore the platform", href: DOCS, box: () => <Stack screens={[DatabaseBox, SignupBox, FilesBox, FunctionsBox]} /> },
-  { icon: ShieldTick, label: "Secure", title: "Say a rule once, and every door follows it", cta: "Explore security", href: `${DOCS}/policies/overview`, box: () => <Stack screens={[SecurityBox, RateBox, KeysBox]} /> },
-  { icon: Activity, label: "Monitor", title: "Every request, error and run, in one calm place", cta: "Explore monitoring", href: `${DOCS}/activity/overview`, box: () => <Stack screens={[ObserveBox, ErrorsBox, RunsBox]} /> },
+  { icon: ShieldTick, label: "Secure", title: "Say a rule once, and every door follows it", cta: "Explore security", href: `${DOCS}/rules/overview`, box: () => <Stack screens={[SecurityBox, RateBox, KeysBox]} /> },
+  { icon: Activity, label: "Monitor", title: "Every request, error and run, in one calm place", cta: "Explore monitoring", href: `${DOCS}/monitor/overview`, box: () => <Stack screens={[ObserveBox, ErrorsBox, RunsBox]} /> },
 ];
 
 /** One part as a panel: open, its words and its screen; closed, a narrow strip with a + and its name on its side (ogbon.com). */

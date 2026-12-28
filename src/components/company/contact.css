@@ -25,7 +25,7 @@
 .ct-faq dd { margin: 0; color: rgba(252, 248, 245, 0.62); font-size: 13.5px; line-height: 1.65; }
 .ct-faq a { color: #fcf8f5; text-underline-offset: 4px; }
 
-.ct-copy:focus-visible, .ct-value a:focus-visible, .ct-faq a:focus-visible { outline: 2px solid #ff6a00; outline-offset: 3px; }
+.ct-copy:focus-visible, .ct-value a:focus-visible, .ct-faq a:focus-visible { outline: 2px solid #8fb2ff; outline-offset: 3px; }
 
 @media (max-width: 720px) {
   .ct-ways { grid-template-columns: minmax(0, 1fr); }
