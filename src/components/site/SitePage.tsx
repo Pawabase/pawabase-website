@@ -16,12 +16,12 @@ export function PageHero({ title, quiet, line, note, label, compact = false, pic
   return (
     <section className="relative z-[1] border-b border-(--line)" aria-labelledby="page-title">
       <div className={`relative mx-auto w-[1320px] max-w-[calc(100%-32px)] px-[56px] max-lg:px-6 ${compact ? "pb-16 pt-24" : "pb-20 pt-28"} max-lg:pt-16`}>
-        {label && <span className="text-[15px] text-(--ink)">{label}</span>}
-        <h1 id="page-title" className={`m-0 ${label ? "mt-5" : ""} max-w-[900px] text-[52px] font-medium leading-[1.06] tracking-[-0.025em] text-(--ink) max-lg:text-[36px]`}>
+        {label && <span className="text-[13px] text-(--ink)">{label}</span>}
+        <h1 id="page-title" className={`m-0 ${label ? "mt-5" : ""} max-w-[900px] text-[42px] font-medium leading-[1.06] tracking-[-0.025em] text-(--ink) max-lg:text-[28px]`}>
           {title}{quiet && <><br /><span className="text-(--soft)">{quiet}</span></>}
         </h1>
-        {line && <p className="m-0 mt-6 max-w-[620px] text-[18px] leading-[1.55] text-(--soft)">{line}</p>}
-        {note && <p className="m-0 mt-3 text-[14px] text-(--faint)">{note}</p>}
+        {line && <p className="m-0 mt-6 max-w-[620px] text-[15px] leading-[1.55] text-(--soft)">{line}</p>}
+        {note && <p className="m-0 mt-3 text-[12.5px] text-(--faint)">{note}</p>}
         {children && <div className="mt-10 flex flex-wrap items-center gap-3">{children}</div>}
         {picture && <div className="mt-14">{picture}</div>}
       </div>

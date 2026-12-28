@@ -1,29 +1,55 @@
 import type { CSSProperties } from "react";
 
-/* The site's two themes: every colour on the page is one of these variables. */
+import { ART_DARK, ART_LIGHT } from "./artColours";
+
+/*
+ * The site's colours. Dark is the site as it is first seen: one near-black ground under everything, hairlines and white type. Light is
+ * the same page on white, picked with the switch in the footer. The block pictures have their
+ * own shades for each, in artColours.ts.
+ */
 
 export const U = 48.333;
+const GROUND = "#08090a", LINE = "#202225";
 
-/** The page's colours (attio.com's light greys). `--tone` is the colour every faint fill and hairline is mixed from. */
-export const LIGHT = {
-  "--u": `${U}px`, "--page": "#ffffff", "--ink": "#1c1d1f", "--text": "#1c1d1f", "--soft": "#6f737a", "--faint": "#9aa0a8",
-  "--line": "#e4e7ec", "--line-soft": "#eef0f3", "--dash": "#dde1e6",
-  "--key": "#202124", "--key-ink": "#ffffff", "--key-edge": "#202124", "--panel": "#ffffff", "--panel-2": "#f7f8fa",
-  "--edge": "#e4e7ec", "--cell": "#eff1f4", "--joint": "#9aa0a8", "--accent": "#202124",
-  "--sunk": "#fafafb", "--hero-a": "#e9effd", "--hero-b": "#f4f6fb", "--hero-c": "#f4f4f5", "--stage-a": "#f5f6f8", "--stage-b": "#f0f1f4", "--tab": "#ffffff", "--tab-on": "#f7f8fa", "--dotc": "#d9dde3",
-  "--c-text": "#1c1d1f", "--c-cm": "#8a9099", "--c-str": "#0f7b4f", "--c-var": "#b5591c", "--c-kw": "#7c3aed", "--c-fn": "#2453c7", "--c-type": "#0e7490", "--c-punct": "#8a9099", "--c-ln": "#b4bac4",
-  "--ix-text": "var(--ink)", "--ix-muted": "var(--soft)", "--ix-faint": "var(--faint)", "--ix-line": "var(--line)", "--ix-line-2": "var(--line)", "--ix-dash": "var(--dash)",
-  "--ix-orange": "#3b5bc8", "--ix-mono": "'JetBrains Mono', ui-monospace, monospace", "--ix-gutter": "24px", "--ix-raised": "var(--panel-2)", "--ix-card": "var(--panel)", "--ix-page": "var(--page)", "--ix-deep": "var(--sunk)",
-  "--tone": "#1c1d1f", "--tone-rgb": "28 29 31", "--glow-1": "#eef1f8", "--glow-2": "#3a4f8f", "--glow-3": "#1f3270", "--drop": "rgb(16 24 40 / 0.1)", "--node-a": "#ffffff", "--node-b": "#f3f4f6",
-} as CSSProperties;
-/** Dark: near-black greys, the same shapes. */
+export type Theme = "dark" | "light";
+
 export const DARK = {
-  ...LIGHT,
-  "--page": "#0b0c0e", "--ink": "#ededef", "--text": "#ededef", "--soft": "#8e939b", "--faint": "#5d626a",
-  "--line": "#1f2226", "--line-soft": "#17191c", "--dash": "#24272b",
-  "--key": "#ededef", "--key-ink": "#0b0c0e", "--key-edge": "#ededef", "--panel": "#121316", "--panel-2": "#15171a",
-  "--edge": "#26292e", "--cell": "#16181b", "--joint": "#5d626a", "--accent": "#ededef",
-  "--sunk": "#0e0f11", "--hero-a": "#131a2e", "--hero-b": "#0f1116", "--hero-c": "#121316", "--stage-a": "#111215", "--stage-b": "#0d0e10", "--tab": "#0b0c0e", "--tab-on": "#111215", "--dotc": "#2a2d33",
+  ...ART_DARK, "--grain": "1", "--sat": "0.5",
+  "--u": `${U}px`, "--page": GROUND, "--sunk": GROUND, "--tab": GROUND, "--tab-on": "#0f1116",
+  /* the pictures' own grounds: the stage behind, the windows on it, and the hero's panels */
+  /* light falling into a deep ground: blue from above, a breath of violet from below */
+  "--stage": "radial-gradient(90% 80% at 72% -8%, rgb(92 124 232 / 0.42), transparent 68%), radial-gradient(70% 70% at 8% 108%, rgb(122 96 214 / 0.24), transparent 70%), #0a0c13",
+  "--art": "radial-gradient(90% 80% at 72% -8%, rgb(92 124 232 / 0.42), transparent 68%), radial-gradient(70% 70% at 8% 108%, rgb(122 96 214 / 0.24), transparent 70%), #0a0c13",
+  /* the cards and small screens, and the few colours that carry a meaning */
+  "--card": "#10131c", "--screen": "#0e1119", "--blue": "#8fa8e6", "--off": "#2a2e39",
+  "--t-ok": "#7fcea1", "--t-stop": "#f09a9a", "--t-wait": "#dfb878", "--t-info": "#a5c0ff", "--t-violet": "#c4b0ff",
+  /* the thin outer frame round every window: a hairline set a little way off the edge. A ring, not a shadow */
+  "--frame": "0 0 0 4px #0b0d14, 0 0 0 5px #252a39",
+  "--hero-c": "#0c0e14", "--panel": "#0f1117", "--panel-2": "#141720",
+  "--ink": "#ededef", "--text": "#ededef", "--soft": "#8e939b", "--faint": "#6a6f77",
+  "--line": LINE, "--line-soft": "#141618", "--dash": LINE, "--edge": LINE, "--cell": "#1c1f28", "--joint": "#5d626a",
+  "--key": "#ededef", "--key-ink": GROUND, "--key-edge": "#ededef", "--accent": "#ededef",
   "--c-text": "#e6e6e8", "--c-cm": "#6b7079", "--c-str": "#8fd4a8", "--c-var": "#f0b37a", "--c-kw": "#c4a1ff", "--c-fn": "#8fb2ff", "--c-type": "#6fd3e0", "--c-punct": "#80858d", "--c-ln": "#4a4e55",
-  "--tone": "#ffffff", "--tone-rgb": "255 255 255", "--glow-1": "#0b0c0e", "--glow-2": "#1a2547", "--glow-3": "#24357a", "--drop": "rgb(0 0 0 / 0.6)", "--node-a": "#16181b", "--node-b": "#0f1012",
+  "--ix-text": "var(--ink)", "--ix-muted": "var(--soft)", "--ix-faint": "var(--faint)", "--ix-line": LINE, "--ix-line-2": LINE, "--ix-dash": LINE,
+  "--ix-orange": "#8fb2ff", "--ix-mono": "'JetBrains Mono', ui-monospace, monospace", "--ix-gutter": "24px", "--ix-raised": GROUND, "--ix-card": GROUND, "--ix-page": GROUND, "--ix-deep": GROUND,
+  "--tone": "#ffffff", "--tone-rgb": "255 255 255", "--dotc": "#2a2d33", "--drop": "transparent",
+} as CSSProperties;
+
+const WHITE = "#ffffff", HAIR = "#e3e5ea";
+
+export const LIGHT = {
+  ...DARK, ...ART_LIGHT, "--grain": "0.25", "--sat": "0.85",
+  "--art": "radial-gradient(90% 80% at 72% -8%, rgb(92 124 232 / 0.2), transparent 68%), radial-gradient(70% 70% at 8% 108%, rgb(122 96 214 / 0.12), transparent 70%), #eff2fa",
+  "--page": WHITE, "--sunk": WHITE, "--tab": WHITE, "--tab-on": "#f6f7f9",
+  "--stage": "radial-gradient(90% 80% at 72% -8%, rgb(92 124 232 / 0.16), transparent 68%), radial-gradient(70% 70% at 8% 108%, rgb(122 96 214 / 0.1), transparent 70%), #f1f3f9",
+  "--card": "#f6f7f9", "--screen": WHITE, "--blue": "#3f5bb5", "--off": "#cfd3db",
+  "--t-ok": "#1c7a48", "--t-stop": "#c03a3a", "--t-wait": "#96610c", "--t-info": "#3555b8", "--t-violet": "#6a48c9",
+  "--frame": "0 0 0 4px #ffffff, 0 0 0 5px #dfe3ec",
+  "--hero-c": "#f6f7f9", "--panel": WHITE, "--panel-2": "#f4f5f8",
+  "--ink": "#16181d", "--text": "#16181d", "--soft": "#626873", "--faint": "#7f858f",
+  "--line": HAIR, "--line-soft": "#eef0f3", "--dash": HAIR, "--edge": HAIR, "--cell": "#eceef3", "--joint": "#a3a8b2",
+  "--key": "#16181d", "--key-ink": WHITE, "--key-edge": "#16181d", "--accent": "#16181d",
+  "--c-text": "#1c1d1f", "--c-cm": "#7f858f", "--c-str": "#0f7b4f", "--c-var": "#b5591c", "--c-kw": "#7c3aed", "--c-fn": "#2453c7", "--c-type": "#0e7490", "--c-punct": "#7f858f", "--c-ln": "#a9afb9",
+  "--ix-line": HAIR, "--ix-line-2": HAIR, "--ix-dash": HAIR, "--ix-orange": "#3f5bb5", "--ix-raised": WHITE, "--ix-card": WHITE, "--ix-page": WHITE, "--ix-deep": WHITE,
+  "--tone": "#16181d", "--tone-rgb": "22 24 29", "--dotc": "#d5d9e0",
 } as CSSProperties;

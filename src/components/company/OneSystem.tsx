@@ -9,7 +9,7 @@ import "./company.css";
 const PARTS = ["Data", "Sign-in", "Files", "Background work", "Email", "AI"];
 const USERS = [
   ["Your apps", "web, mobile, APIs"],
-  ["Your team", "Studio, flows, data"],
+  ["Your team", "Studio, data, code"],
   ["Your AI", "agents, MCP, tools"],
 ];
 

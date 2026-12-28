@@ -24,7 +24,7 @@ export function CompanySection({ children, labelledBy, flush }: { children: Reac
 
 export function SectionHeading({ id, title, description }: { id: string; title: string; description?: string }) {
   return (
-    <h2 id={id} className="m-0 max-w-[720px] text-[36px] font-medium leading-[1.1] tracking-[-0.025em] text-(--ink)">
+    <h2 id={id} className="m-0 max-w-[720px] text-[28px] font-normal leading-[1.1] tracking-[-0.025em] text-(--ink)">
       {title}{description && <> <span className="text-(--soft)">{description}</span></>}
     </h2>
   );
@@ -37,8 +37,8 @@ export function Cells({ items }: { items: [string, string][] }) {
       {items.map(([t, p], i) => (
         <li key={t} className={`flex min-h-[260px] flex-col px-[56px] py-10 max-lg:min-h-0 max-lg:px-6 ${i < items.length - 1 ? "border-r border-(--line) max-lg:border-b max-lg:border-r-0" : ""}`}>
           <span className="font-['JetBrains_Mono',ui-monospace,monospace] text-[11px] text-(--faint)">{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="m-0 mt-auto pt-16 text-[19px] font-medium text-(--ink)">{t}</h3>
-          <p className="m-0 mt-2 text-[15px] leading-[1.55] text-(--soft)">{p}</p>
+          <h3 className="m-0 mt-auto pt-16 text-[16px] font-[350] text-(--ink)">{t}</h3>
+          <p className="m-0 mt-2 text-[13px] leading-[1.55] text-(--soft)">{p}</p>
         </li>
       ))}
     </ol>
@@ -48,7 +48,7 @@ export function Cells({ items }: { items: [string, string][] }) {
 export function ArrowLink({ href, children, external, dark = true }: { href: string; children: ReactNode; external?: boolean; dark?: boolean }) {
   return (
     <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-[14.5px] no-underline transition-opacity hover:opacity-90 ${dark ? "bg-(--key) text-(--key-ink)" : "bg-(--tone)/[0.06] text-(--ink)"}`}>
+      className={`inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-[13px] no-underline transition-opacity hover:opacity-90 ${dark ? "bg-(--key) text-(--key-ink)" : "bg-(--tone)/[0.06] text-(--ink)"}`}>
       {children} <ArrowRight2 size={13} color="currentColor" />
     </a>
   );

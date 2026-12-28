@@ -112,7 +112,7 @@ const outside = (href: string) => (external(href) ? { target: "_blank", rel: "no
 function Chevron() {
   return (
     <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="sn-chevron">
-      <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -155,7 +155,7 @@ function Panel({ menu }: { menu: Menu }) {
         </span>
         <a href={menu.feature.href} className="btn btn-sm" {...outside(menu.feature.href)}>
           {menu.feature.cta}
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </a>
       </div>
     </div>

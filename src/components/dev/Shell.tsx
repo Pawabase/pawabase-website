@@ -1,57 +1,59 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  Activity, ArrowRight2, Book1, Code1, Command, Data, DocumentCode, Flash, FolderOpen, Hierarchy, Key, Magicpen, MessageText1,
-  People, Profile2User, Refresh2, Routing2, ShieldTick, Sms, TaskSquare, Wallet3, type Icon,
+  Activity, ArrowRight2, Book1, Code, Code1, Data, DocumentCode, FolderOpen, Hierarchy, Key, Magicpen, MessageText1,
+  Book, People, Profile2User, Routing2, ShieldTick, Sms, TaskSquare, Wallet3, type Icon,
 } from "iconsax-react";
 
-import { DOCS, SIGN_IN, SIGN_UP } from "@/lib/links";
+import { DOCS, SIGN_IN, SIGN_UP, SOURCE } from "@/lib/links";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-import { Cta, Footer, type Theme } from "./Footer";
-import { DARK, LIGHT } from "./theme";
+import { ArtCore, ArtMany, ArtSmall, ArtTwo } from "./Art";
+import { Cta, Footer } from "./Footer";
+import { GithubStars } from "./GithubStars";
+import { DARK, LIGHT, type Theme } from "./theme";
 
 /*
  * The frame every page shares: the theme (light or dark, remembered in this browser), the column's outer rails, the nav with
  * the Products menu, and the footer. The Products menu opens on hover (after a short pause, so passing over it does nothing) or
- * on click, and closes on leaving it, Escape or a click elsewhere. A soft highlight slides to whichever item the pointer is on,
- * and the right-hand pane shows that product.
+ * on click, and closes on leaving it, Escape or a click elsewhere. It is as wide as the page: the products in their groups, and
+ * beside them a picture that changes with the group the pointer is on.
  */
 
 const mono = "font-['JetBrains_Mono',ui-monospace,monospace]";
 
-export type Product = { label: string; href: string; line: string; icon: Icon; tint: string };
+export type Product = { label: string; href: string; icon: Icon };
 export const PRODUCT_GROUPS: { title: string; items: Product[] }[] = [
   {
     title: "Data",
     items: [
-      { label: "Database", href: "/products/database", line: "Postgres tables with an API from day one", icon: Data, tint: "#3b5bc8" },
-      { label: "Data API", href: "/products/data-api", line: "Filters, relations and pages over REST", icon: Code1, tint: "#0e7490" },
-      { label: "Storage", href: "/products/storage", line: "Files, images and share links", icon: FolderOpen, tint: "#b5781c" },
-      { label: "Realtime", href: "/products/realtime", line: "Live changes, channels and presence", icon: Routing2, tint: "#7c3aed" },
+      { label: "Database", href: "/products/database", icon: Data },
+      { label: "Data API", href: "/products/data-api", icon: Code1 },
+      { label: "Storage", href: "/products/storage", icon: FolderOpen },
+      { label: "Realtime", href: "/products/realtime", icon: Routing2 },
     ],
   },
   {
     title: "Identity & security",
     items: [
-      { label: "Authentication", href: "/products/authentication", line: "Users, organizations and sign-in", icon: Profile2User, tint: "#2c8a54" },
-      { label: "Access policies", href: "/products/policies", line: "Write a rule once, use it everywhere", icon: ShieldTick, tint: "#3b5bc8" },
-      { label: "API security", href: "/products/api-security", line: "Scoped keys, limits and an audit log", icon: Key, tint: "#cf4141" },
+      { label: "Authentication", href: "/products/authentication", icon: Profile2User },
+      { label: "Access policies", href: "/products/policies", icon: ShieldTick },
+      { label: "API security", href: "/products/api-security", icon: Key },
     ],
   },
   {
-    title: "Automation",
+    title: "Your code",
     items: [
-      { label: "Flows", href: "/products/flows", line: "Logic on any trigger, canvas or code", icon: Flash, tint: "#0f7b4f" },
-      { label: "Queues", href: "/products/queues", line: "Background jobs, retries, schedules", icon: TaskSquare, tint: "#b5591c" },
-      { label: "Mail", href: "/products/mail", line: "Branded email from templates", icon: Sms, tint: "#c2410c" },
-      { label: "Webhooks", href: "/products/webhooks", line: "Signed events in and out", icon: Hierarchy, tint: "#7c3aed" },
+      { label: "Functions", href: "/products/functions", icon: Code },
+      { label: "Queues", href: "/products/queues", icon: TaskSquare },
+      { label: "Mail", href: "/products/mail", icon: Sms },
+      { label: "Webhooks", href: "/products/webhooks", icon: Hierarchy },
     ],
   },
   {
-    title: "Operations",
+    title: "Run it",
     items: [
-      { label: "Environments", href: "/products/releases", line: "Development to production, reviewed", icon: Refresh2, tint: "#0e7490" },
-      { label: "Observability", href: "/products/observability", line: "Requests, traces, alarms, status", icon: Activity, tint: "#2c8a54" },
+      { label: "Observability", href: "/products/observability", icon: Activity },
+      { label: "Open source", href: "/products/open-source", icon: Book },
     ],
   },
 ];
@@ -59,51 +61,69 @@ const ALL = PRODUCT_GROUPS.flatMap((g) => g.items);
 
 const MORE: [string, string, Icon][] = [
   ["Docs", DOCS, Book1], ["Quickstarts", `${DOCS}/quickstarts/javascript`, DocumentCode], ["MCP for agents", `${DOCS}/mcp/overview`, Magicpen],
-  ["CLI", "https://github.com/Pawabase/pawabase-cli", Command], ["Pricing", "/pricing", Wallet3], ["Blog", "/blog", MessageText1], ["Company", "/company", People],
+  ["Pricing", "/pricing", Wallet3], ["Blog", "/blog", MessageText1], ["Company", "/company", People],
 ];
 
 function Chevron({ open }: { open?: boolean }) {
-  return <svg viewBox="0 0 10 10" fill="none" className={`size-2.5 opacity-80 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  return <svg viewBox="0 0 10 10" fill="none" className={`size-2.5 opacity-80 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true"><path d="M2.5 3.75 5 6.25l2.5-2.5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
+
+/** The picture beside the list: one for each group, with the product under the pointer named below it. */
+const ARTS = [ArtTwo, ArtSmall, ArtCore, ArtMany];
 
 function ProductsMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [hot, setHot] = useState<Product>(ALL[0]);
+  const group = PRODUCT_GROUPS.findIndex((g) => g.items.includes(hot));
+  // drawn the first time the menu opens, then kept
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => { if (open) setDrawn(true); }, [open]);
   return (
     <div
-      className={`absolute inset-x-0 top-full z-50 origin-top transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+      className={`absolute inset-x-0 top-full z-50 border-y border-(--line) bg-(--page) transition-[opacity,visibility,clip-path] duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] max-lg:hidden ${open ? "visible opacity-100 [clip-path:inset(0_0_0_0)]" : "invisible opacity-0 [clip-path:inset(0_0_100%_0)]"}`}
     >
-      <div className="mx-auto w-[860px] max-w-[calc(100%-32px)] pt-2">
-        <div className="rounded-[20px] bg-(--page) p-3 border border-(--line)">
-          <div>
-            <div className="grid grid-cols-4 gap-x-6 p-4">
-              {PRODUCT_GROUPS.map((g) => (
-                <div key={g.title} className="flex flex-col">
-                  <p className="m-0 pb-3 text-[12px] text-(--faint)">{g.title}</p>
-                  {g.items.map((p) => (
+      <div className="mx-auto grid w-[1320px] max-w-[calc(100%-32px)] grid-cols-[1fr_340px] border-x border-(--line)">
+        <div className="flex flex-col">
+          <div className="grid flex-1 grid-cols-4">
+            {PRODUCT_GROUPS.map((g, gi) => (
+              <div key={g.title} className={`px-3 pb-8 pt-7 ${gi ? "border-l border-(--line)" : ""}`}>
+                <p className="m-0 px-3 pb-3 text-[12px] text-(--faint)">{g.title}</p>
+                {g.items.map((p, i) => {
+                  const Ic = p.icon, on = hot === p;
+                  return (
                     <a key={p.label} href={p.href} onMouseEnter={() => setHot(p)} onFocus={() => setHot(p)} onClick={onClose}
-                      className={`-mx-2 rounded-[8px] px-2 py-[7px] text-[15px] no-underline transition-colors ${hot === p ? "bg-(--tone)/[0.05] text-(--ink)" : "text-(--soft) hover:text-(--ink)"}`}>
-                      {p.label}
+                      className={`flex h-11 items-center gap-3 rounded-[8px] px-3 text-[15px] no-underline transition-[background-color,color,opacity,transform] duration-500 ${on ? "bg-(--tone)/[0.06] text-(--ink)" : "text-(--soft)"} ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+                      style={{ transitionDelay: open ? `0ms, 0ms, ${60 + gi * 40 + i * 35}ms, ${60 + gi * 40 + i * 35}ms` : "0ms" }}>
+                      <Ic size={18} color={on ? "var(--t-info)" : "var(--faint)"} variant="TwoTone" className="shrink-0" />{p.label}
                     </a>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <div className="mx-2 mt-2 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-(--line) pt-3">
-              {MORE.map(([t, h]) => (
-                <a key={t} href={h} onClick={onClose} className="flex h-8 items-center rounded-[8px] px-2.5 text-[13.5px] text-(--soft) no-underline transition-colors hover:bg-(--tone)/[0.05] hover:text-(--ink)">{t}</a>
-              ))}
-              <a href={`${DOCS}/guides/import-from-supabase/`} onClick={onClose} className="ml-auto flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] text-(--ink) no-underline">
-                <span className="rounded-[6px] bg-[#3b5bc8] px-1.5 py-px text-[11px] text-[#ffffff]">New</span>Import from Supabase or Appwrite <ArrowRight2 size={12} color="currentColor" />
-              </a>
-            </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center gap-x-1 border-t border-(--line) px-3 py-2.5">
+            {MORE.map(([t, h]) => (
+              <a key={t} href={h} onClick={onClose} className="flex h-8 items-center rounded-[6px] px-3 text-[12.5px] text-(--soft) no-underline transition-colors hover:text-(--ink)">{t}</a>
+            ))}
+            <a href={`${SOURCE}#your-backend-five-minutes-from-now`} onClick={onClose} className="ml-auto flex h-8 items-center gap-1.5 px-3 text-[12.5px] text-(--ink) no-underline">
+              Run it on your own server <ArrowRight2 size={12} color="currentColor" />
+            </a>
           </div>
         </div>
+        <a href={hot.href} onClick={onClose} className="group flex flex-col border-l border-(--line) no-underline">
+          <span className="relative block min-h-[240px] flex-1 overflow-hidden">
+            {drawn && ARTS.map((Art, i) => <span key={i} className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${i === group ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}><Art /></span>)}
+          </span>
+          <span className="flex h-[53px] items-center justify-between gap-4 border-t border-(--line) px-6">
+            <span className="text-[15px] text-(--ink)">{hot.label}</span>
+            <ArrowRight2 size={14} color="var(--ink)" className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </a>
       </div>
     </div>
   );
 }
 
-function Nav({ dark }: { dark: boolean }) {
+function Nav() {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLElement>(null);
   const timer = useRef<number>(0);
@@ -115,22 +135,23 @@ function Nav({ dark }: { dark: boolean }) {
     return () => { window.removeEventListener("keydown", key); window.removeEventListener("mousedown", click); };
   }, []);
   return (
-    <nav ref={wrap} aria-label="Main" className="sticky top-0 z-40 h-14 bg-(--page)/90 backdrop-blur-md" onMouseLeave={() => later(false, 180)}>
-      <div className="relative mx-auto flex h-full w-[1320px] max-w-[calc(100%-32px)] items-center gap-9 px-6">
+    <nav ref={wrap} aria-label="Main" className="sticky top-0 z-40 h-14 border-b border-(--line) bg-(--page)" onMouseLeave={() => later(false, 180)}>
+      <div className="relative mx-auto flex h-full w-[1320px] max-w-[calc(100%-32px)] items-center gap-9 px-6 max-md:gap-3 max-md:px-2">
         <a href="/" aria-label="Pawabase home" className="flex items-center">
-          <img src={dark ? "/brand/horizontal-white.svg" : "/brand/horizontal-black.svg"} width={112} height={18} alt="Pawabase" className="block h-auto w-[112px]" />
+          <img src="/brand/mark-white.svg" width={30} height={30} alt="Pawabase" className="in-data-[theme=light]:invert block size-[30px] object-contain" />
         </a>
-        <div className="flex items-center gap-7 text-[15px] text-(--ink) max-lg:hidden">
+        <div className="flex items-center gap-7 text-[13px] text-(--ink) max-lg:hidden">
           <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)} onMouseEnter={() => later(true, 120)}
-            className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-[inherit] text-[15px] text-(--ink) transition-opacity hover:opacity-70">
+            className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-[inherit] text-[13px] text-(--ink) transition-opacity hover:opacity-70">
             Products <Chevron open={open} />
           </button>
           <a href="/pricing" onMouseEnter={() => later(false, 120)} className="transition-opacity hover:opacity-70">Pricing</a>
           <a href={DOCS} onMouseEnter={() => later(false, 120)} className="transition-opacity hover:opacity-70">Docs</a>
         </div>
-        <div className="ml-auto flex items-center gap-3 text-[15px]" onMouseEnter={() => later(false, 120)}>
-          <a href={SIGN_IN} className="inline-flex h-9 items-center gap-2 px-2 text-(--soft) transition-colors hover:text-(--ink)">Login <kbd className={`${mono} grid size-5 place-items-center rounded-[5px] bg-(--tone)/[0.06] text-[11px] text-(--faint)`}>L</kbd></a>
-          <a href={SIGN_UP} className="inline-flex h-9 items-center gap-2.5 rounded-[10px] bg-(--tone)/[0.06] pl-3.5 pr-2 text-(--ink) transition-colors hover:bg-(--tone)/[0.1]">Sign up <kbd className={`${mono} grid size-5 place-items-center rounded-[5px] bg-(--tone)/[0.08] text-[11px] text-(--soft)`}>S</kbd></a>
+        <div className="ml-auto flex items-center gap-3 text-[13px] max-md:gap-1.5" onMouseEnter={() => later(false, 120)}>
+          <GithubStars />
+          <a href={SIGN_IN} className="inline-flex h-9 items-center gap-2 px-2 text-(--soft) transition-colors hover:text-(--ink)">Login <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--tone)/[0.06] text-[11px] text-(--faint)`}>L</kbd></a>
+          <a href={SIGN_UP} className="inline-flex h-9 items-center gap-2.5 rounded-[6px] whitespace-nowrap bg-(--key) pl-3.5 pr-2 text-(--key-ink) transition-opacity hover:opacity-90 max-md:pr-3.5">Sign up <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--page)/15 text-[11px] text-(--key-ink)/70`}>S</kbd></a>
         </div>
       </div>
       <div onMouseEnter={() => window.clearTimeout(timer.current)}><ProductsMenu open={open} onClose={() => setOpen(false)} /></div>
@@ -140,11 +161,10 @@ function Nav({ dark }: { dark: boolean }) {
 
 /** The page frame. `cta` adds the shared call to start above the footer. */
 export function Shell({ children, cta = true, title, description }: { children: ReactNode; cta?: boolean; title?: string; description?: string }) {
-  usePageMeta(title ?? "Pawabase", description ?? "One platform for your whole backend.");
-  const [theme, setThemeState] = useState<Theme>("light");
-  useEffect(() => { try { if (localStorage.getItem("pawabase.theme") === "dark") setThemeState("dark"); } catch { /* no storage */ } }, []);
-  const setTheme = (t: Theme) => { setThemeState(t); try { localStorage.setItem("pawabase.theme", t); } catch { /* no storage */ } };
-  const dark = theme === "dark";
+  usePageMeta(title ?? "Pawabase", description ?? "The open source backend you don't have to build.");
+  const [theme, setThemeState] = useState<Theme>("dark");
+  useEffect(() => { try { if (localStorage.getItem("pawabase.look") === "light") setThemeState("light"); } catch { /* no storage */ } }, []);
+  const setTheme = (t: Theme) => { setThemeState(t); try { localStorage.setItem("pawabase.look", t); } catch { /* no storage */ } };
   // L opens sign-in, S opens sign-up, as the hints in the nav say (not while typing in a field)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -157,13 +177,13 @@ export function Shell({ children, cta = true, title, description }: { children: 
     return () => window.removeEventListener("keydown", key);
   }, []);
   return (
-    <div data-theme={theme} style={dark ? DARK : LIGHT}
-      className="relative min-h-screen bg-(--page) font-['Inter',-apple-system,system-ui,sans-serif] font-medium text-(--text) antialiased transition-colors duration-500 [font-optical-sizing:auto] motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none">
+    <div data-theme={theme} style={theme === "dark" ? DARK : LIGHT}
+      className="relative min-h-screen overflow-x-clip bg-(--page) font-['Timeless_Sans',system-ui,sans-serif] font-normal text-(--text) antialiased transition-colors duration-500 [font-optical-sizing:auto] motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 top-14 z-0" aria-hidden="true">
         <span className="absolute inset-y-0 left-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
         <span className="absolute inset-y-0 right-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
       </div>
-      <Nav dark={dark} />
+      <Nav />
       {children}
       {cta && <Cta />}
       <Footer theme={theme} setTheme={setTheme} />

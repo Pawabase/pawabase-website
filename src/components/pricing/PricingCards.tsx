@@ -25,25 +25,25 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
             className={`absolute inset-x-0 top-0 h-px ${plan.featured ? "bg-brand" : "bg-white/[0.12]"}`}
           />
           {plan.featured ? (
-            <span className="absolute right-6 top-6 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand min-[768px]:right-7 min-[768px]:top-7">
+            <span className="absolute right-6 top-6 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand min-[768px]:right-7 min-[768px]:top-7">
               Popular
             </span>
           ) : null}
-          <h3 className="text-[21px] font-medium tracking-[-0.035em] text-text">
+          <h3 className="text-[17px] font-[350] tracking-[-0.035em] text-text">
             {plan.name}
           </h3>
-          <p className="mt-3 min-h-[66px] text-[15px] leading-[1.55] tracking-[-0.01em] text-muted">
+          <p className="mt-3 min-h-[66px] text-[13px] leading-[1.55] tracking-[-0.01em] text-muted">
             {plan.description}
           </p>
           <div className="mt-7 flex items-end gap-1 border-b border-white/[0.08] pb-6">
-            <span className={`font-medium leading-none tracking-[-0.065em] text-text ${show(Number(plan.price)).length > 8 ? "text-[34px]" : "text-[50px]"}`}>
+            <span className={`font-normal leading-none tracking-[-0.065em] text-text ${show(Number(plan.price)).length > 8 ? "text-[27px]" : "text-[40px]"}`}>
               {show(Number(plan.price))}
             </span>
-            <span className="mb-1.5 text-[13px] text-muted">/ month</span>
+            <span className="mb-1.5 text-[12px] text-muted">/ month</span>
           </div>
           <ul className="mt-6 space-y-3.5">
             {plan.features.map((feature) => (
-              <li key={feature} className="flex gap-2.5 text-[13.5px] leading-[1.45] text-muted">
+              <li key={feature} className="flex gap-2.5 text-[12.5px] leading-[1.45] text-muted">
                 <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 {feature}
               </li>

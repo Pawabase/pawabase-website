@@ -2,27 +2,27 @@
 
 .ct-main { width: min(100% - 40px, 960px); margin: 0 auto; padding: clamp(56px, 9vw, 112px) 0 clamp(56px, 7vw, 96px); }
 
-.ct-head h1 { margin: 0; color: #fcf8f5; font-size: clamp(38px, 5vw, 56px); font-weight: 500; letter-spacing: -0.035em; }
-.ct-head p { margin: 16px 0 0; max-width: 56ch; color: rgba(252, 248, 245, 0.64); font-size: 17px; line-height: 1.65; }
+.ct-head h1 { margin: 0; color: #fcf8f5; font-size: clamp(31px, 4vw, 46px); font-weight: 500; letter-spacing: -0.035em; }
+.ct-head p { margin: 16px 0 0; max-width: 56ch; color: rgba(252, 248, 245, 0.64); font-size: 14.5px; line-height: 1.65; }
 
 .ct-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 56px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; }
 .ct-way { padding: 28px; }
 .ct-way + .ct-way { border-left: 1px solid rgba(255, 255, 255, 0.08); }
-.ct-way h2 { margin: 0; color: #fcf8f5; font-size: 17px; font-weight: 550; }
+.ct-way h2 { margin: 0; color: #fcf8f5; font-size: 14.5px; font-weight: 550; }
 .ct-value { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding: 10px 10px 10px 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; background: rgba(255, 255, 255, 0.03); }
-.ct-value a { color: #fcf8f5; font: 14.5px var(--ix-mono, ui-monospace, monospace); text-decoration: none; overflow-wrap: anywhere; }
+.ct-value a { color: #fcf8f5; font: 13px var(--ix-mono, ui-monospace, monospace); text-decoration: none; overflow-wrap: anywhere; }
 .ct-value a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ct-copy { flex: none; height: 28px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 7px; background: transparent; color: rgba(252, 248, 245, 0.7); font: inherit; font-size: 12.5px; cursor: pointer; }
+.ct-copy { flex: none; height: 28px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 7px; background: transparent; color: rgba(252, 248, 245, 0.7); font: inherit; font-size: 12px; cursor: pointer; }
 .ct-copy:hover { color: #fcf8f5; border-color: rgba(255, 255, 255, 0.2); }
-.ct-way p { margin: 14px 0 0; color: rgba(252, 248, 245, 0.55); font-size: 14.5px; line-height: 1.6; }
+.ct-way p { margin: 14px 0 0; color: rgba(252, 248, 245, 0.55); font-size: 13px; line-height: 1.6; }
 
 .ct-faq { margin-top: clamp(56px, 7vw, 88px); }
 .ct-faq::before, .ct-faq::after { display: none; }
-.ct-faq h2 { margin: 0 0 8px; color: #fcf8f5; font-size: 24px; font-weight: 550; letter-spacing: -0.02em; }
+.ct-faq h2 { margin: 0 0 8px; color: #fcf8f5; font-size: 19px; font-weight: 550; letter-spacing: -0.02em; }
 .ct-faq dl { margin: 0; }
 .ct-faq dl > div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 8px 40px; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.ct-faq dt { color: #fcf8f5; font-size: 16px; font-weight: 550; }
-.ct-faq dd { margin: 0; color: rgba(252, 248, 245, 0.62); font-size: 15.5px; line-height: 1.65; }
+.ct-faq dt { color: #fcf8f5; font-size: 14px; font-weight: 550; }
+.ct-faq dd { margin: 0; color: rgba(252, 248, 245, 0.62); font-size: 13.5px; line-height: 1.65; }
 .ct-faq a { color: #fcf8f5; text-underline-offset: 4px; }
 
 .ct-copy:focus-visible, .ct-value a:focus-visible, .ct-faq a:focus-visible { outline: 2px solid #ff6a00; outline-offset: 3px; }

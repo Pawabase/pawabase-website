@@ -11,9 +11,9 @@ export const SITE = {
   name: "Pawabase",
   legalName: "Pawabase",
   url: SITE_URL,
-  tagline: "Build apps and APIs on one system",
+  tagline: "Your entire application stack, ready to ship",
   description:
-    "Pawabase is a developer platform for building apps and APIs as one system: Postgres data with a REST API for every table, auth, access policies, storage, flows and agents, shared by your apps, your team and your AI.",
+    "Pawabase is an open source backend as a service: sign-in, a Postgres database with a REST API for every table, access policies, functions, live updates, files and email, in one program you can run yourself.",
   locale: "en_US",
   language: "en",
   themeColor: "#111214",

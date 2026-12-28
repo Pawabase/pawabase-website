@@ -1,15 +1,14 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight2, Moon, Sun1 } from "iconsax-react";
-import { DOCS, SIGN_UP } from "@/lib/links";
+import { DOCS, SIGN_UP, SOURCE } from "@/lib/links";
+
+import type { Theme } from "./theme";
 
 /*
- * The end of the page: a call to start, then the footer. The footer is a field of fine dots that swell under the pointer (the
- * same dots as the hero), link columns, and the light/dark switch. Colours all come from the page's variables, so both follow
- * the theme.
+ * The end of the page: a call to start, then the footer. The footer is link columns over a field of fine dots that swell under the pointer.
  */
 
 const mono = "font-['JetBrains_Mono',ui-monospace,monospace]";
-export type Theme = "light" | "dark";
 
 /* ── call to start ──────────────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -17,18 +16,18 @@ export function Cta() {
   return (
     <section className="relative z-[1] overflow-hidden border-b border-(--line)">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,var(--dotc)_1px,transparent_1.3px)] bg-[length:14px_14px] mask-radial-[60%_100%] mask-radial-at-bottom mask-radial-from-0% mask-radial-to-100%" />
-      <div className="relative mx-auto flex w-[1320px] max-w-[calc(100%-32px)] flex-col items-center px-6 py-36 text-center max-lg:py-24">
-        <h2 className="m-0 max-w-[760px] text-[60px] font-medium leading-[1.02] tracking-[-0.035em] text-(--ink) max-lg:text-[38px]">
-          Build your whole backend this afternoon.
+            <div className="relative mx-auto flex w-[1320px] max-w-[calc(100%-32px)] flex-col items-center px-6 py-28 text-center max-lg:py-24">
+        <h2 className="m-0 max-w-[760px] text-[32px] font-[350] leading-[1.1] tracking-[-0.035em] text-(--ink) max-lg:text-[26px]">
+          Skip the plumbing.
         </h2>
-        <p className="m-0 mt-6 max-w-[520px] text-[18px] leading-[1.5] text-(--soft)">
-          Start free. Shape it in Studio, write it as code, or ask Pawa.
+        <p className="m-0 mt-6 max-w-[520px] text-[15px] leading-[1.5] text-(--soft)">
+          Build the part people came for.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <a href={SIGN_UP} className="flex h-11 items-center gap-1.5 rounded-[10px] bg-(--key) px-5 text-[15px] font-medium text-(--key-ink) no-underline transition-opacity hover:opacity-90">
+          <a href={SIGN_UP} className="flex h-11 items-center gap-1.5 rounded-[6px] bg-(--key) px-5 text-[13px] font-normal text-(--key-ink) no-underline transition-opacity hover:opacity-90">
             Start building <ArrowRight2 size={14} color="currentColor" />
           </a>
-          <a href={DOCS} className="flex h-11 items-center rounded-[10px] bg-(--tone)/[0.06] px-5 text-[15px] font-medium text-(--ink) no-underline transition-colors hover:bg-(--tone)/[0.1]">
+          <a href={DOCS} className="flex h-11 items-center rounded-[6px] border border-(--line) px-5 text-[13px] font-normal text-(--ink) no-underline transition-colors hover:bg-(--tone)/[0.1]">
             Read the docs
           </a>
         </div>
@@ -40,8 +39,8 @@ export function Cta() {
 /* ── footer ─────────────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 const COLS: [string, [string, string][]][] = [
-  ["Product", [["Database", "/products/database"], ["Sign-in", "/products/authentication"], ["Storage", "/products/storage"], ["Flows", "/products/flows"], ["Policies", "/products/policies"], ["Observability", "/products/observability"], ["Pricing", "/pricing"]]],
-  ["Developers", [["Docs", DOCS], ["Quickstarts", `${DOCS}/quickstarts/javascript`], ["REST API", `${DOCS}/database/rest-api`], ["MCP", `${DOCS}/mcp/overview`], ["CLI", "https://github.com/Pawabase/pawabase-cli"], ["SKILL.md", "/SKILL.md"]]],
+  ["Product", [["Database", "/products/database"], ["Sign-in", "/products/authentication"], ["Storage", "/products/storage"], ["Functions", "/products/functions"], ["Policies", "/products/policies"], ["Observability", "/products/observability"], ["Open source", "/products/open-source"], ["Pricing", "/pricing"]]],
+  ["Developers", [["Docs", DOCS], ["Quickstarts", `${DOCS}/quickstarts/javascript`], ["REST API", `${DOCS}/database/rest-api`], ["MCP", `${DOCS}/mcp/overview`], ["GitHub", SOURCE], ["SKILL.md", "/SKILL.md"]]],
   ["Company", [["About", "/company"], ["Blog", "/blog"], ["Careers", "/company/careers"], ["Contact", "/company/contact"]]],
   ["Legal", [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"], ["Cookies", "/legal/cookies"], ["DPA", "/legal/dpa"]]],
 ];
@@ -94,10 +93,10 @@ function ThemeSwitch({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme) =
   const Ic = on ? Moon : Sun1;
   return (
     <button type="button" role="switch" aria-checked={on} aria-label="Dark mode" onClick={() => setTheme(on ? "light" : "dark")}
-      className="flex cursor-pointer items-center gap-3 border-0 bg-transparent p-0 font-[inherit] text-[13.5px] text-(--soft) transition-colors hover:text-(--ink)">
-      <span className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-[#3b5bc8]" : "bg-(--tone)/[0.15]"}`}>
-        <span className={`absolute top-[3px] grid size-4 place-items-center rounded-full bg-[#ffffff] transition-[left] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "left-[21px]" : "left-[3px]"}`}>
-          <Ic size={10} color={on ? "#3b5bc8" : "#80858d"} variant="Bold" />
+      className="flex cursor-pointer items-center gap-3 border-0 bg-transparent p-0 font-[inherit] text-[13px] text-(--soft) transition-colors hover:text-(--ink)">
+      <span className={`relative h-[22px] w-[40px] shrink-0 rounded-full transition-colors duration-300 bg-(--off)`}>
+        <span className={`absolute top-[3px] grid size-4 place-items-center rounded-full bg-white transition-[left] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${on ? "left-[21px]" : "left-[3px]"}`}>
+          <Ic size={10} color={on ? "#16181d" : "#80858d"} variant="Bold" />
         </span>
       </span>
       Dark mode
@@ -112,15 +111,15 @@ export function Footer({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme)
         <div className="grid grid-cols-[1.3fr_repeat(4,1fr)] gap-10 max-lg:grid-cols-2">
           <div className="max-lg:col-span-2">
             <img src={theme === "dark" ? "/brand/horizontal-white.svg" : "/brand/horizontal-black.svg"} width={128} height={20} alt="Pawabase" className="block h-auto w-[128px]" />
-            <p className="m-0 mt-5 max-w-[260px] text-[15px] leading-[1.5] text-(--soft)">One platform for your whole backend.</p>
-            <a href="mailto:teams@pawabase.com" className={`${mono} mt-6 inline-block text-[13px] text-(--ink) no-underline underline-offset-4 hover:underline`}>teams@pawabase.com</a>
+            <p className="m-0 mt-5 max-w-[260px] text-[13px] leading-[1.5] text-(--soft)">The open source backend you don't have to build.</p>
+            <a href="mailto:teams@pawabase.com" className={`${mono} mt-6 inline-block text-[12px] text-(--ink) no-underline underline-offset-4 hover:underline`}>teams@pawabase.com</a>
             <div className="mt-6"><ThemeSwitch theme={theme} setTheme={setTheme} /></div>
           </div>
           {COLS.map(([head, links]) => (
             <div key={head}>
-              <p className="m-0 text-[13px] text-(--faint)">{head}</p>
+              <p className="m-0 text-[12px] text-(--faint)">{head}</p>
               <ul className="m-0 mt-4 flex list-none flex-col gap-2.5 p-0">
-                {links.map(([t, h]) => <li key={t}><a href={h} className="text-[14.5px] text-(--ink) no-underline transition-opacity hover:opacity-60">{t}</a></li>)}
+                {links.map(([t, h]) => <li key={t}><a href={h} className="text-[13px] text-(--ink) no-underline transition-opacity hover:opacity-60">{t}</a></li>)}
               </ul>
             </div>
           ))}
@@ -130,7 +129,7 @@ export function Footer({ theme, setTheme }: { theme: Theme; setTheme: (t: Theme)
       <div className="relative mt-20 h-[220px] max-lg:h-[160px]">
         <DotField />
         <div className="relative mx-auto flex h-full w-[1320px] max-w-[calc(100%-32px)] items-end justify-between gap-6 px-6 pb-8 max-md:flex-col-reverse max-md:items-start">
-          <div className="flex items-center gap-5 text-[13px] text-(--soft)">
+          <div className="flex items-center gap-5 text-[12px] text-(--soft)">
             <span>© {new Date().getFullYear()} Pawabase</span>
             <a href="https://github.com/Pawabase" aria-label="GitHub" className="text-(--soft) transition-colors hover:text-(--ink)">
               <svg viewBox="0 0 16 16" fill="currentColor" className="size-4" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>

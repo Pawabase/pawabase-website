@@ -4,3 +4,4 @@ const DASHBOARD = "https://dashboard.pawabase.com";
 export const SIGN_IN = `${DASHBOARD}/login`;
 export const SIGN_UP = `${DASHBOARD}/signup`;
 export const DOCS = "https://docs.pawabase.com";
+export const SOURCE = "https://github.com/Pawabase/pawabase";

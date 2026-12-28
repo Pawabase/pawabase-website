@@ -90,7 +90,7 @@ export function ProductArticle({
           )}
 
           <footer className="pa-end">
-            <p>Pawabase is free to start, on Pawabase Cloud or your own servers.</p>
+            <p>Pawabase is open source: free on your own server, or from $10 a month on Pawabase Cloud.</p>
             <div className="pa-actions">
               <a className="btn btn-light" href={SIGN_UP}>Start building</a>
               <a className="btn" href={`${DOCS}${docs}`} target="_blank" rel="noreferrer">Read the docs</a>

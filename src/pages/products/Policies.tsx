@@ -8,29 +8,31 @@ import { Avatar, Btn, Code, LIFT, Row, Tour, Win, mono, type Chapter } from "@/c
 const Cond = ({ children, op }: { children: React.ReactNode; op?: string }) => (
   <div className="flex items-center gap-2 px-4 py-2">
     {op && <span className={`${mono} w-10 text-[11px] text-(--faint)`}>{op}</span>}
-    <span className="flex flex-1 items-center gap-1.5 rounded-[9px] bg-(--panel-2) px-3 py-2 text-[13px] text-(--ink) shadow-[inset_0_0_0_1px_var(--line)]">{children}</span>
+    <span className="flex flex-1 items-center gap-1.5 rounded-[9px] bg-(--panel-2) px-3 py-2 text-[12px] text-(--ink) shadow-[inset_0_0_0_1px_var(--line)]">{children}</span>
   </div>
 );
-const Chip = ({ children }: { children: React.ReactNode }) => <span className="rounded-[6px] bg-[rgb(59_91_200/0.1)] px-1.5 py-0.5 text-[12.5px] text-[#3b5bc8]">{children}</span>;
+const Chip = ({ children }: { children: React.ReactNode }) => <span className="rounded-[6px] bg-[rgb(143_178_255/0.1)] px-1.5 py-0.5 text-[12px] text-(--t-info)">{children}</span>;
 
-function BuilderStage() {
+export function BuilderStage() {
   return (
     <>
-      <Win title={<><ShieldTick size={15} color="#3b5bc8" variant="TwoTone" />team_member</>} meta="named rule" className="absolute left-0 top-0 h-[560px] w-[580px]">
-        <p className="m-0 px-4 pb-1 pt-4 text-[12px] text-(--faint)">All of these</p>
+      <Win title={<><ShieldTick size={15} color="var(--soft)" variant="TwoTone" />team_member</>} meta="named rule" className="absolute left-0 top-0 h-[560px] w-[580px]">
+        <p className="m-0 px-4 pb-1 pt-4 text-[11.5px] text-(--faint)">All of these</p>
         <Cond>The caller <Chip>is signed in</Chip></Cond>
         <Cond op="and">The caller's <Chip>organization</Chip> equals the record's <Chip>org_id</Chip></Cond>
-        <p className="m-0 px-4 pb-1 pt-4 text-[12px] text-(--faint)">Any of these</p>
+        <p className="m-0 px-4 pb-1 pt-4 text-[11.5px] text-(--faint)">Any of these</p>
         <Cond>The caller <Chip>owns the record</Chip></Cond>
         <Cond op="or">The caller has role <Chip>staff</Chip></Cond>
         <div className="flex gap-2 px-4 py-4"><Btn dark>Save rule</Btn><Btn>Test as a user</Btn></div>
       </Win>
-      <Win title="The same rule, in code" meta="access.pwa" className={`absolute right-0 top-[260px] w-[310px] ${LIFT}`}>
-        <Code className="px-4 py-3">{`policy team_member {
-  condition: org("org_id")
-    and (owner("owner_id")
-         or role("staff"))
-}`}</Code>
+      <Win title="The same rule, as data" meta="for the API" className={`absolute right-0 top-[260px] w-[310px] ${LIFT}`}>
+        <Code className="px-4 py-3">{`{ "all": [
+  { "eq": ["$record.org_id",
+           "$auth.org_id"] },
+  { "any": [
+    { "eq": ["$record.owner_id",
+             "$auth.user_id"] },
+    { "role": "staff" } ] } ] }`}</Code>
       </Win>
     </>
   );
@@ -55,12 +57,12 @@ function ServerStage() {
     <>
       <Win title="Requests" meta="orders · get" className="absolute left-0 top-0 h-[560px] w-[600px]">
         <Row lead={<Avatar s="A" />} name="Ada · from the web app" note="owns the record" tag="200" tone="ok" />
-        <Row lead={<Avatar s="M" hue="rgb(201 138 43/0.14)" ink="#b5781c" />} name="Musa · from the iOS app" note="doesn't own it" tag="404" tone="dim" />
+        <Row lead={<Avatar s="M" hue="rgb(201 138 43/0.14)" ink="#dfb06a" />} name="Musa · from the iOS app" note="doesn't own it" tag="404" tone="dim" />
         <Row lead={<Avatar s="?" hue="var(--cell)" ink="var(--soft)" />} name="A script with a publishable key" note="not signed in" tag="401" tone="stop" />
-        <Row lead={<Avatar s="S" hue="rgb(44 138 84/0.12)" ink="#2c8a54" />} name="Your server · secret key" note="passes every rule" tag="200" tone="ok" />
+        <Row lead={<Avatar s="S" hue="rgb(44 138 84/0.12)" ink="#6cc392" />} name="Your server · secret key" note="passes every rule" tag="200" tone="ok" />
       </Win>
       <Win title="Why 404?" className={`absolute right-0 top-[230px] w-[300px] ${LIFT}`}>
-        <p className="m-0 px-4 py-4 text-[13px] leading-[1.55] text-(--soft)">A record the caller may not read answers as missing, so its existence isn't revealed.</p>
+        <p className="m-0 px-4 py-4 text-[12px] leading-[1.55] text-(--soft)">A record the caller may not read answers as missing, so its existence isn't revealed.</p>
       </Win>
     </>
   );
@@ -106,31 +108,31 @@ LIMIT 50`}</Code>
 function FastTile() {
   return (
     <Win title="Fast form">
-      <Row lead={<TickCircle size={15} color="#2c8a54" variant="Bold" />} name="owner, role, org checks" note="become WHERE clauses" />
+      <Row lead={<TickCircle size={15} color="#6cc392" variant="Bold" />} name="owner, role, org checks" note="become WHERE clauses" />
     </Win>
   );
 }
-function EachTile() {
+export function EachTile() {
   return (
     <Win title="Each person, their rows">
       <Row lead={<Avatar s="A" />} name="Ada" tag="212 rows" tone="info" />
-      <Row lead={<Avatar s="M" hue="rgb(201 138 43/0.14)" ink="#b5781c" />} name="Musa" tag="9 rows" tone="info" />
+      <Row lead={<Avatar s="M" hue="rgb(201 138 43/0.14)" ink="#dfb06a" />} name="Musa" tag="9 rows" tone="info" />
     </Win>
   );
 }
 
 function NamedStage() {
-  const uses: [string, string][] = [["orders", "table · list, get"], ["invoices", "bucket · read"], ["team:*", "channel · join"], ["POST /refunds", "route"], ["order.*", "event subscription"]];
+  const uses: [string, string][] = [["orders", "table · list, get"], ["invoices", "bucket · read"], ["team:*", "channel · join"], ["refund", "function"]];
   return (
     <>
-      <Win title={<><ShieldTick size={15} color="#3b5bc8" variant="TwoTone" />staff_with_2fa</>} meta="used in 5 places" className="absolute left-0 top-0 h-[560px] w-[560px]">
+      <Win title={<><ShieldTick size={15} color="var(--soft)" variant="TwoTone" />staff_with_2fa</>} meta="used in 4 places" className="absolute left-0 top-0 h-[560px] w-[560px]">
         <Cond>The caller has role <Chip>staff</Chip></Cond>
         <Cond op="and">Signed in with a <Chip>second step</Chip></Cond>
-        <p className="m-0 px-4 pb-2 pt-5 text-[12px] text-(--faint)">Used by</p>
+        <p className="m-0 px-4 pb-2 pt-5 text-[11.5px] text-(--faint)">Used by</p>
         {uses.map(([n, k]) => <Row key={n} name={<span className={mono}>{n}</span>} note={k} />)}
       </Win>
       <Win title="Edit once" className={`absolute right-0 top-[280px] w-[300px] ${LIFT}`}>
-        <Row name="+ or role finance" note="every use follows at once" tag="5 updated" tone="ok" />
+        <Row name="+ or role finance" note="every use follows at once" tag="4 updated" tone="ok" />
       </Win>
     </>
   );
@@ -138,15 +140,15 @@ function NamedStage() {
 function ExplainsTile() {
   return (
     <Win title="orders" meta="rules">
-      <Row name={<span className={mono}>update</span>} right={<span className="text-[12px] text-[#3b5bc8]">team_member</span>} />
-      <Row name={<span className={mono}>delete</span>} right={<span className="text-[12px] text-[#3b5bc8]">staff_with_2fa</span>} />
+      <Row name={<span className={mono}>update</span>} right={<span className="text-[11.5px] text-(--t-info)">team_member</span>} />
+      <Row name={<span className={mono}>delete</span>} right={<span className="text-[11.5px] text-(--t-info)">staff_with_2fa</span>} />
     </Win>
   );
 }
 function ReadyTile() {
   return (
     <Win title="Ready-made checks">
-      <div className="flex flex-wrap gap-1.5 px-4 py-4">{["Is signed in", "Has role", "Has permission", "Owns the record", "Signed in with 2FA", "Uses a secret key", "Key has scope", "Same organization"].map((c) => <span key={c} className="rounded-[6px] bg-(--panel-2) px-2 py-1 text-[12px] text-(--ink)">{c}</span>)}</div>
+      <div className="flex flex-wrap gap-1.5 px-4 py-4">{["Is signed in", "Has role", "Has permission", "Owns the record", "Signed in with 2FA", "Uses a secret key", "Key has scope", "Same organization"].map((c) => <span key={c} className="rounded-[6px] bg-(--panel-2) px-2 py-1 text-[11.5px] text-(--ink)">{c}</span>)}</div>
     </Win>
   );
 }
@@ -154,9 +156,9 @@ function ReadyTile() {
 function TestStage() {
   return (
     <>
-      <Win title={<><Profile2User size={15} color="#3b5bc8" variant="TwoTone" />API Explorer</>} meta="act as" className="absolute left-0 top-0 h-[560px] w-[580px]">
-        <div className="flex gap-2 px-4 py-3">{["Ada · staff", "Musa · customer", "Visitor"].map((p, i) => <span key={p} className={`rounded-[7px] px-2.5 py-1 text-[12.5px] ${i === 1 ? "bg-(--key) text-(--key-ink)" : "bg-(--panel-2) text-(--soft)"}`}>{p}</span>)}</div>
-        <div className={`${mono} border-y border-(--tone)/[0.06] px-4 py-3 text-[12.5px] text-(--ink)`}><span className="text-[#cf4141]">DELETE</span> /rest/v1/orders/01JD8Z…</div>
+      <Win title={<><Profile2User size={15} color="var(--soft)" variant="TwoTone" />Try a rule</>} meta="as someone" className="absolute left-0 top-0 h-[560px] w-[580px]">
+        <div className="flex gap-2 px-4 py-3">{["Ada · staff", "Musa · customer", "Visitor"].map((p, i) => <span key={p} className={`rounded-[7px] px-2.5 py-1 text-[12px] ${i === 1 ? "bg-(--key) text-(--key-ink)" : "bg-(--panel-2) text-(--soft)"}`}>{p}</span>)}</div>
+        <div className={`${mono} border-y border-(--line) px-4 py-3 text-[12px] text-(--ink)`}><span className="text-(--t-stop)">DELETE</span> /rest/v1/orders/01JD8Z…</div>
         <Code className="px-4 py-3">{`403 Forbidden
 { "error": "forbidden",
   "policy": "staff_with_2fa",
@@ -186,17 +188,17 @@ function SafeTile() {
 }
 
 const CHAPTERS: Chapter[] = [
-  { nav: "Rules", strong: "Rules that read like sentences.", rest: "Click conditions together in Studio, or write the same rule in code. Most of the time you just pick one.", stage: () => <BuilderStage />, tiles: [["About anything in the request.", "The caller, the record, the data, the request.", () => <FactsTile />], ["Groups.", "All, any or none of these.", () => <GroupsTile />]] },
-  { nav: "On the server", strong: "Checked for every request.", rest: "Rules run in Pawabase, so they hold whatever app, script or key made the call.", stage: () => <ServerStage />, tiles: [["Nothing skips them.", "Not a browser, not a script.", () => <NoSkipTile />], ["Refusals explain themselves.", "The rule and a request id.", () => <RefusalTile />]] },
-  { nav: "Lists", strong: "A list is decided before rows are read.", rest: "What doesn't need a row is settled first; the rest becomes a filter in the query, so pages are full and totals exact.", stage: () => <ListStage />, tiles: [["The fast form.", "Owner, role and org checks become SQL.", () => <FastTile />], ["Same list, different rows.", "Each person receives only theirs.", () => <EachTile />]] },
-  { nav: "Named rules", strong: "Name it once, use it everywhere.", rest: "Tables, buckets, channels, routes and events point at one rule; change it once and they all follow.", stage: () => <NamedStage />, tiles: [["Tables that explain themselves.", "A name says what it checks.", () => <ExplainsTile />], ["Checks for the usual cases.", "Pick one from a menu.", () => <ReadyTile />]] },
-  { nav: "Testing", strong: "Test it before it matters.", rest: "Send real requests as different people of your app, and see which rule decided each one.", stage: () => <TestStage />, tiles: [["Both sides of a rule.", "What should work, and what shouldn't.", () => <TryTile />], ["Change with care.", "One table first.", () => <SafeTile />]] },
+  { nav: "Rules", strong: "Rules that read like sentences.", rest: "Put them together in Studio. Most of the time you just pick one.", stage: () => <BuilderStage />, tiles: [["About anything in the request.", "The caller, the record, the data, the request.", () => <FactsTile />], ["Groups.", "All, any or none of these.", () => <GroupsTile />]] },
+  { nav: "On the server", strong: "Checked for every request.", rest: "The person asking never has to be trusted, because the server already knows what is theirs.", stage: () => <ServerStage />, tiles: [["Nothing skips them.", "Not a browser, not a script.", () => <NoSkipTile />], ["Refusals explain themselves.", "The rule and a request id.", () => <RefusalTile />]] },
+  { nav: "Lists", strong: "A list is decided before rows are read.", rest: "Ask for orders as Ada, and you only ever get Ada's. Pages are full and totals are right.", stage: () => <ListStage />, tiles: [["The fast form.", "Owner, role and org checks become SQL.", () => <FastTile />], ["Same list, different rows.", "Each person receives only theirs.", () => <EachTile />]] },
+  { nav: "Named rules", strong: "Name it once, use it everywhere.", rest: "Change a rule in one place, and every door follows it.", stage: () => <NamedStage />, tiles: [["Tables that explain themselves.", "A name says what it checks.", () => <ExplainsTile />], ["Checks for the usual cases.", "Pick one from a menu.", () => <ReadyTile />]] },
+  { nav: "Testing", strong: "Test it before it matters.", rest: "Be Ada for a minute, then be a stranger, and see what each one gets.", stage: () => <TestStage />, tiles: [["Both sides of a rule.", "What should work, and what shouldn't.", () => <TryTile />], ["Change with care.", "One table first.", () => <SafeTile />]] },
 ];
 
 export default function PoliciesPage() {
   return (
-    <Shell title="Access Policies for Tables, Files, Flows and Routes | Pawabase" description="Write an access rule once and reuse it across tables, files, channels, flows and routes, enforced in the database so it can't be skipped.">
-      <Tour name="Access policies" title="Write who may do what, once." rest="One rule, named and reused on every table, bucket, channel and route." docs="/policies/overview" chapters={CHAPTERS} />
+    <Shell title="Access Policies for Tables, Files and Live Updates | Pawabase" description="Say who may do what once, and every table, file, channel and function follows it, enforced on the server so it can't be skipped.">
+      <Tour name="Access policies" title="Rules you say once." rest="The API, files and live updates all follow them." docs="/policies/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

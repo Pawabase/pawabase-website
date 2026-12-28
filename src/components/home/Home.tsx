@@ -136,7 +136,7 @@ export function Pricing({ title = "Start free", compare = "/pricing" }: { title?
   const cuts = plans.slice(1).map((_, i) => (i + 1) / plans.length);
   return (
     <section id="pricing" className="ix-section ix-band" aria-labelledby="pricing-title" data-plain="">
-      <SectionHead id="pricing-title" title={title} lead="Start on the free plan and move up as the system grows.">
+      <SectionHead id="pricing-title" title={title} lead="Free on your own server, or on Pawabase Cloud from $10 a month.">
         <div className="ix-pricing-tools"><CurrencyPicker /><a href={compare} className="ix-link">Compare every limit</a></div>
       </SectionHead>
       <div className="ix-panel ix-plans" style={{ "--plans": plans.length } as CSSProperties} data-reveal="up">

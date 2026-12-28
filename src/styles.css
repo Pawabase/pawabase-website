@@ -2,8 +2,10 @@
 @import "./components/site/button.css";
 @font-face { font-family: "Plus Jakarta Sans"; src: url("/brand/PlusJakartaSans-Variable.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
 
+@font-face { font-family: "Timeless Sans"; src: url("/brand/fonts/TimelessSans.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+
 @theme {
-  --color-page: #111214;
+  --color-page: #08090a;
   --color-shell: #111214;
   --color-deep: #0c0d0f;
   --color-elevated: #1d1e22;
@@ -18,7 +20,7 @@
   --color-card: #17181b;
   --color-tint: #141518;
   --color-warm: #141518;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Timeless Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --animate-marquee: marquee 52s linear infinite;
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -496,3 +498,68 @@ main > section#platform::before, main > section#platform::after { display: none;
 /* used from inline styles, so kept outside @theme where they are always emitted */
 @keyframes grow-x { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 @keyframes lane { 0% { left: 0%; opacity: 0; } 12%, 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+/* The bento's pictures (components/dev/BentoArt.tsx). They move a little on their own; pointing at a card makes them run faster and
+   adds the hover moves. 1 unit along a picture's right-hand axis is (0.866, 0.5) on the screen. */
+.bn-breathe { animation: bn-breathe 5s ease-in-out infinite; }
+.bn-float { animation: bn-breathe 6s ease-in-out infinite; }
+.bn-ripple { transition: transform 0.4s; }
+.bn-card:hover .bn-ripple { animation: bn-ripple 3.4s ease-in-out infinite; }
+.bn-row, .bn-size, .bn-sun, .bn-moon, .bn-lock, .bn-code { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.bn-card:hover .bn-row { transform: translateY(-9px); }
+.bn-wire { animation: bn-wire 3s ease-in-out infinite; }
+.bn-land { animation: bn-land 3s ease-in-out infinite; }
+.bn-card:hover .bn-size-0 { transform: translate(-16px, -9px); }
+.bn-card:hover .bn-size-1 { transform: translate(8px, 1px); }
+.bn-card:hover .bn-size-2 { transform: translate(34px, 14px); }
+.bn-card:hover .bn-sun { transform: translateY(-9%); }
+.bn-sun { transform-box: view-box; }
+.bn-card:hover .bn-lock { transform: translateY(3px); }
+.bn-belt { animation: bn-belt 7s linear infinite; }
+.bn-code { transform-box: fill-box; transform-origin: center; }
+.bn-card:hover .bn-code { transform: scale(1.18); }
+.bn-send { animation: bn-send 5s linear infinite; }
+.bn-reach { animation: bn-reach 5s linear infinite; }
+.bn-said { animation: bn-said 5s ease-out infinite; }
+.bn-heard { animation: bn-heard 5s ease-out infinite; }
+.bn-ring { animation: bn-ring 5s ease-out infinite; }
+.bn-moon { animation: bn-drift 7s ease-in-out infinite; }
+.bn-scan { animation: bn-scan 4.5s ease-in-out infinite; }
+.bn-in { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.bn-card:hover .bn-in { opacity: 1; transform: none; transition-delay: 0.55s; }
+.bn-rest * { animation-play-state: paused !important; }
+@keyframes bn-breathe { 50% { transform: translateY(-5px); } }
+@keyframes bn-drift { 50% { transform: translateY(-14px); } }
+@keyframes bn-ripple { 0%, 40%, 100% { transform: none; } 18% { transform: translateY(-6px); } }
+@keyframes bn-wire { 0%, 20% { transform: none; opacity: 0; } 28% { opacity: 1; } 55% { transform: translate(25px, 14.5px); opacity: 1; } 62%, 100% { transform: translate(25px, 14.5px); opacity: 0; } }
+@keyframes bn-land { 0%, 55%, 100% { transform: none; } 66% { transform: translateY(-7px); } 80% { transform: none; } }
+@keyframes bn-belt { to { transform: translate(62.354px, 36px); } }
+@keyframes bn-send { 0%, 8% { stroke-dashoffset: 15; } 32%, 100% { stroke-dashoffset: -101; } }
+@keyframes bn-reach { 0%, 34% { stroke-dashoffset: 15; } 60%, 100% { stroke-dashoffset: -101; } }
+@keyframes bn-said { 0% { transform: translateY(-9px); } 10%, 100% { transform: none; } }
+@keyframes bn-heard { 0%, 56% { opacity: 0; transform: translateY(-14px); } 66%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes bn-ring { 0%, 30% { transform: scale(0.4); opacity: 0; } 36% { opacity: 0.8; } 58%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes bn-scan { 0%, 45% { transform: translateX(-70px); } 85%, 100% { transform: translateX(270px); } }
+@media (prefers-reduced-motion: reduce) { .bn-card *, .bn-card { animation: none !important; transition: none !important; } .bn-wire, .bn-scan { opacity: 0; } }
+
+/* the row under the bento */
+.bn-layer, .bn-back, .bn-note, .bn-bad { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.bn-card:hover .bn-layer-0 { transform: translateY(14px); }
+.bn-card:hover .bn-layer-1 { transform: translateY(7px); }
+.bn-card:hover .bn-layer-3 { transform: translateY(-7px); }
+.bn-card:hover .bn-layer-4 { transform: translateY(-14px); }
+.bn-stream { animation: bn-stream 2.4s linear infinite; }
+.bn-lift { animation: bn-lift 6s ease-in-out infinite; }
+.bn-card:hover .bn-back { transform: translateY(-34px); }
+.bn-card:hover .bn-bad, .bn-card:hover .bn-note { transform: translateY(-12px); }
+.bn-hop { animation: bn-hop 6s linear infinite; }
+.bn-hop-try { animation: bn-hop-up 6s infinite; }
+.bn-hop-no { animation: bn-hop-no 6s linear infinite; }
+.bn-hop-done { animation: bn-hop-done 6s ease-out infinite; }
+@keyframes bn-stream { to { stroke-dashoffset: -6.25; } }
+@keyframes bn-lift { 0%, 100% { transform: translateY(-22px); } 50% { transform: translateY(-40px); } }
+@keyframes bn-hop { 0%, 18% { transform: none; opacity: 1; } 30%, 44% { transform: translate(129.9px, 75px); opacity: 1; } 56% { transform: translate(259.8px, 150px); opacity: 1; } 56.1%, 99% { transform: translate(259.8px, 150px); opacity: 0; } 99.1% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes bn-hop-up { 0%, 18%, 30%, 44%, 56%, 100% { transform: none; } 18%, 44% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 24%, 50% { transform: translateY(-46px); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3); } }
+@keyframes bn-hop-no { 0%, 7% { opacity: 0; } 9%, 18% { opacity: 1; } 21%, 33% { opacity: 0; } 35%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes bn-hop-done { 0%, 56% { opacity: 0; transform: none; } 56.1% { opacity: 1; transform: none; } 61% { transform: translateY(-9px); } 66%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bn-hop { opacity: 0; } .bn-lift { transform: translateY(-22px); } }

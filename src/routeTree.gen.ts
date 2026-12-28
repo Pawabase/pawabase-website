@@ -26,13 +26,13 @@ import { Route as ProductsApiSecurityRouteImport } from './routes/products/api-s
 import { Route as ProductsAuthenticationRouteImport } from './routes/products/authentication'
 import { Route as ProductsDataApiRouteImport } from './routes/products/data-api'
 import { Route as ProductsDatabaseRouteImport } from './routes/products/database'
-import { Route as ProductsFlowsRouteImport } from './routes/products/flows'
+import { Route as ProductsFunctionsRouteImport } from './routes/products/functions'
 import { Route as ProductsMailRouteImport } from './routes/products/mail'
 import { Route as ProductsObservabilityRouteImport } from './routes/products/observability'
+import { Route as ProductsOpenSourceRouteImport } from './routes/products/open-source'
 import { Route as ProductsPoliciesRouteImport } from './routes/products/policies'
 import { Route as ProductsQueuesRouteImport } from './routes/products/queues'
 import { Route as ProductsRealtimeRouteImport } from './routes/products/realtime'
-import { Route as ProductsReleasesRouteImport } from './routes/products/releases'
 import { Route as ProductsStorageRouteImport } from './routes/products/storage'
 import { Route as ProductsWebhooksRouteImport } from './routes/products/webhooks'
 import { Route as BlogPagePageRouteImport } from './routes/blog/page.$page'
@@ -123,9 +123,9 @@ const ProductsDatabaseRoute = ProductsDatabaseRouteImport.update({
   path: '/products/database',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsFlowsRoute = ProductsFlowsRouteImport.update({
-  id: '/products/flows',
-  path: '/products/flows',
+const ProductsFunctionsRoute = ProductsFunctionsRouteImport.update({
+  id: '/products/functions',
+  path: '/products/functions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsMailRoute = ProductsMailRouteImport.update({
@@ -136,6 +136,11 @@ const ProductsMailRoute = ProductsMailRouteImport.update({
 const ProductsObservabilityRoute = ProductsObservabilityRouteImport.update({
   id: '/products/observability',
   path: '/products/observability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsOpenSourceRoute = ProductsOpenSourceRouteImport.update({
+  id: '/products/open-source',
+  path: '/products/open-source',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsPoliciesRoute = ProductsPoliciesRouteImport.update({
@@ -151,11 +156,6 @@ const ProductsQueuesRoute = ProductsQueuesRouteImport.update({
 const ProductsRealtimeRoute = ProductsRealtimeRouteImport.update({
   id: '/products/realtime',
   path: '/products/realtime',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsReleasesRoute = ProductsReleasesRouteImport.update({
-  id: '/products/releases',
-  path: '/products/releases',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsStorageRoute = ProductsStorageRouteImport.update({
@@ -195,13 +195,13 @@ export interface FileRoutesByFullPath {
   '/products/authentication': typeof ProductsAuthenticationRoute
   '/products/data-api': typeof ProductsDataApiRoute
   '/products/database': typeof ProductsDatabaseRoute
-  '/products/flows': typeof ProductsFlowsRoute
+  '/products/functions': typeof ProductsFunctionsRoute
   '/products/mail': typeof ProductsMailRoute
   '/products/observability': typeof ProductsObservabilityRoute
+  '/products/open-source': typeof ProductsOpenSourceRoute
   '/products/policies': typeof ProductsPoliciesRoute
   '/products/queues': typeof ProductsQueuesRoute
   '/products/realtime': typeof ProductsRealtimeRoute
-  '/products/releases': typeof ProductsReleasesRoute
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog/': typeof BlogIndexRoute
@@ -225,13 +225,13 @@ export interface FileRoutesByTo {
   '/products/authentication': typeof ProductsAuthenticationRoute
   '/products/data-api': typeof ProductsDataApiRoute
   '/products/database': typeof ProductsDatabaseRoute
-  '/products/flows': typeof ProductsFlowsRoute
+  '/products/functions': typeof ProductsFunctionsRoute
   '/products/mail': typeof ProductsMailRoute
   '/products/observability': typeof ProductsObservabilityRoute
+  '/products/open-source': typeof ProductsOpenSourceRoute
   '/products/policies': typeof ProductsPoliciesRoute
   '/products/queues': typeof ProductsQueuesRoute
   '/products/realtime': typeof ProductsRealtimeRoute
-  '/products/releases': typeof ProductsReleasesRoute
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog': typeof BlogIndexRoute
@@ -256,13 +256,13 @@ export interface FileRoutesById {
   '/products/authentication': typeof ProductsAuthenticationRoute
   '/products/data-api': typeof ProductsDataApiRoute
   '/products/database': typeof ProductsDatabaseRoute
-  '/products/flows': typeof ProductsFlowsRoute
+  '/products/functions': typeof ProductsFunctionsRoute
   '/products/mail': typeof ProductsMailRoute
   '/products/observability': typeof ProductsObservabilityRoute
+  '/products/open-source': typeof ProductsOpenSourceRoute
   '/products/policies': typeof ProductsPoliciesRoute
   '/products/queues': typeof ProductsQueuesRoute
   '/products/realtime': typeof ProductsRealtimeRoute
-  '/products/releases': typeof ProductsReleasesRoute
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog/': typeof BlogIndexRoute
@@ -288,13 +288,13 @@ export interface FileRouteTypes {
     | '/products/authentication'
     | '/products/data-api'
     | '/products/database'
-    | '/products/flows'
+    | '/products/functions'
     | '/products/mail'
     | '/products/observability'
+    | '/products/open-source'
     | '/products/policies'
     | '/products/queues'
     | '/products/realtime'
-    | '/products/releases'
     | '/products/storage'
     | '/products/webhooks'
     | '/blog/'
@@ -318,13 +318,13 @@ export interface FileRouteTypes {
     | '/products/authentication'
     | '/products/data-api'
     | '/products/database'
-    | '/products/flows'
+    | '/products/functions'
     | '/products/mail'
     | '/products/observability'
+    | '/products/open-source'
     | '/products/policies'
     | '/products/queues'
     | '/products/realtime'
-    | '/products/releases'
     | '/products/storage'
     | '/products/webhooks'
     | '/blog'
@@ -348,13 +348,13 @@ export interface FileRouteTypes {
     | '/products/authentication'
     | '/products/data-api'
     | '/products/database'
-    | '/products/flows'
+    | '/products/functions'
     | '/products/mail'
     | '/products/observability'
+    | '/products/open-source'
     | '/products/policies'
     | '/products/queues'
     | '/products/realtime'
-    | '/products/releases'
     | '/products/storage'
     | '/products/webhooks'
     | '/blog/'
@@ -379,13 +379,13 @@ export interface RootRouteChildren {
   ProductsAuthenticationRoute: typeof ProductsAuthenticationRoute
   ProductsDataApiRoute: typeof ProductsDataApiRoute
   ProductsDatabaseRoute: typeof ProductsDatabaseRoute
-  ProductsFlowsRoute: typeof ProductsFlowsRoute
+  ProductsFunctionsRoute: typeof ProductsFunctionsRoute
   ProductsMailRoute: typeof ProductsMailRoute
   ProductsObservabilityRoute: typeof ProductsObservabilityRoute
+  ProductsOpenSourceRoute: typeof ProductsOpenSourceRoute
   ProductsPoliciesRoute: typeof ProductsPoliciesRoute
   ProductsQueuesRoute: typeof ProductsQueuesRoute
   ProductsRealtimeRoute: typeof ProductsRealtimeRoute
-  ProductsReleasesRoute: typeof ProductsReleasesRoute
   ProductsStorageRoute: typeof ProductsStorageRoute
   ProductsWebhooksRoute: typeof ProductsWebhooksRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -515,11 +515,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsDatabaseRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/flows': {
-      id: '/products/flows'
-      path: '/products/flows'
-      fullPath: '/products/flows'
-      preLoaderRoute: typeof ProductsFlowsRouteImport
+    '/products/functions': {
+      id: '/products/functions'
+      path: '/products/functions'
+      fullPath: '/products/functions'
+      preLoaderRoute: typeof ProductsFunctionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/mail': {
@@ -534,6 +534,13 @@ declare module '@tanstack/react-router' {
       path: '/products/observability'
       fullPath: '/products/observability'
       preLoaderRoute: typeof ProductsObservabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/open-source': {
+      id: '/products/open-source'
+      path: '/products/open-source'
+      fullPath: '/products/open-source'
+      preLoaderRoute: typeof ProductsOpenSourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/policies': {
@@ -555,13 +562,6 @@ declare module '@tanstack/react-router' {
       path: '/products/realtime'
       fullPath: '/products/realtime'
       preLoaderRoute: typeof ProductsRealtimeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products/releases': {
-      id: '/products/releases'
-      path: '/products/releases'
-      fullPath: '/products/releases'
-      preLoaderRoute: typeof ProductsReleasesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/storage': {
@@ -611,13 +611,13 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsAuthenticationRoute: ProductsAuthenticationRoute,
   ProductsDataApiRoute: ProductsDataApiRoute,
   ProductsDatabaseRoute: ProductsDatabaseRoute,
-  ProductsFlowsRoute: ProductsFlowsRoute,
+  ProductsFunctionsRoute: ProductsFunctionsRoute,
   ProductsMailRoute: ProductsMailRoute,
   ProductsObservabilityRoute: ProductsObservabilityRoute,
+  ProductsOpenSourceRoute: ProductsOpenSourceRoute,
   ProductsPoliciesRoute: ProductsPoliciesRoute,
   ProductsQueuesRoute: ProductsQueuesRoute,
   ProductsRealtimeRoute: ProductsRealtimeRoute,
-  ProductsReleasesRoute: ProductsReleasesRoute,
   ProductsStorageRoute: ProductsStorageRoute,
   ProductsWebhooksRoute: ProductsWebhooksRoute,
   BlogIndexRoute: BlogIndexRoute,

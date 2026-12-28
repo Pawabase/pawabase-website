@@ -21,12 +21,12 @@ export default function RefundPage() {
       <section>
         <h2>2. Plans</h2>
         <p>
-          Paid plans are billed monthly in Nigerian naira through Paystack, and renew each month until you move to the Free plan. We do not
-          offer refunds for partial months. When you move to Free, your plan stays until the end of the month you paid for.
+          Plans are billed monthly or yearly in Nigerian naira through Paystack, and renew until you cancel. We do not offer refunds for
+          partial months or years. When you cancel, your plan stays until the end of what you paid for. When you leave a yearly plan for
+          another plan, the unused part of your year is added to your credits.
         </p>
         <p>
-          Earlier plans (Team and Scale) come with compute credit as part of the plan. Credit left unused at the end of a month is not
-          refunded or paid out.
+          Plans come with credit for servers each month. Plan credit that is left unused is not refunded or paid out.
         </p>
       </section>
 

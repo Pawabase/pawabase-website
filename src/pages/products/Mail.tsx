@@ -9,15 +9,15 @@ function AuthMailStage() {
   const mails = ["Confirm your email", "Sign-in code", "Sign-in link", "Reset your password", "Password changed", "Verification code", "New sign-in", "Confirm a new address", "Invitation"];
   return (
     <>
-      <Win title={<><Sms size={15} color="#c2410c" variant="TwoTone" />Authentication emails</>} meta="9 · sent for you" className="absolute left-0 top-0 h-[560px] w-[560px]">
+      <Win title={<><Sms size={15} color="var(--soft)" variant="TwoTone" />Authentication emails</>} meta="9 · sent for you" className="absolute left-0 top-0 h-[560px] w-[560px]">
         {mails.map((m, i) => <Row key={m} name={m} note={i === 1 ? "your template" : "default wording"} tag={i === 1 ? "custom" : "default"} tone={i === 1 ? "violet" : "dim"} />)}
       </Win>
       <Win title="Your sign-in code" meta="to ada@acme.io" className={`absolute right-0 top-[170px] w-[320px] ${LIFT}`}>
         <div className="px-5 py-5">
-          <div className="flex items-center gap-2"><span className="grid size-7 place-items-center rounded-[7px] bg-[#1c1d1f] text-[12px] font-semibold text-[#ffffff]">A</span><span className="text-[13px] text-(--ink)">Acme</span></div>
-          <p className="m-0 mt-4 text-[13px] text-(--soft)">Use this code to sign in.</p>
-          <p className={`${mono} m-0 mt-2 text-[26px] tracking-[0.2em] text-(--ink)`}>481906</p>
-          <p className="m-0 mt-4 text-[11.5px] text-(--faint)">Acme Ltd · Lagos</p>
+          <div className="flex items-center gap-2"><span className="grid size-7 place-items-center rounded-[7px] bg-(--key) text-[11.5px] font-medium text-(--key-ink)">A</span><span className="text-[12px] text-(--ink)">Acme</span></div>
+          <p className="m-0 mt-4 text-[12px] text-(--soft)">Use this code to sign in.</p>
+          <p className={`${mono} m-0 mt-2 text-[21px] tracking-[0.2em] text-(--ink)`}>481906</p>
+          <p className="m-0 mt-4 text-[11px] text-(--faint)">Acme Ltd · Lagos</p>
         </div>
       </Win>
     </>
@@ -26,7 +26,7 @@ function AuthMailStage() {
 function DayOneTile() {
   return (
     <Win title="On day one">
-      <Row name="Sign-in mail works with no setup" note="Pawabase's sender" tag="ready" tone="ok" />
+      <Row name="Sign-in mail is already written" note="connect a sender, and it goes out" tag="ready" tone="ok" />
     </Win>
   );
 }
@@ -38,23 +38,23 @@ function RewordTile() {
   );
 }
 
-function EditorStage() {
+export function EditorStage() {
   return (
     <>
-      <Win title={<><Brush2 size={15} color="#7c3aed" variant="TwoTone" />receipt</>} meta="visual editor" className="absolute left-0 top-0 h-[560px] w-[600px]">
+      <Win title={<><Brush2 size={15} color="var(--soft)" variant="TwoTone" />receipt</>} meta="visual editor" className="absolute left-0 top-0 h-[560px] w-[600px]">
         <div className="flex h-[515px]">
-          <div className="w-[150px] border-r border-(--tone)/[0.06] px-3 py-3">
-            {["Heading", "Text", "Button", "Columns", "Image", "Divider", "Condition", "Loop"].map((b) => <p key={b} className="m-0 rounded-[7px] px-2 py-1.5 text-[12.5px] text-(--soft)">{b}</p>)}
+          <div className="w-[150px] border-r border-(--line) px-3 py-3">
+            {["Heading", "Text", "Button", "Columns", "Image", "Divider", "Condition", "Loop"].map((b) => <p key={b} className="m-0 rounded-[7px] px-2 py-1.5 text-[12px] text-(--soft)">{b}</p>)}
           </div>
           <div className="flex-1 bg-(--panel-2) p-5">
             <div className="rounded-[10px] bg-(--panel) p-5 shadow-[0_0_0_1px_var(--line)]">
-              <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-[6px] bg-[#1c1d1f] text-[11px] font-semibold text-[#ffffff]">A</span><span className="text-[12.5px] text-(--ink)">Acme</span></div>
-              <p className="m-0 mt-4 text-[16px] text-(--ink)">Thanks, {"{{ name }}"}!</p>
-              <p className="m-0 mt-2 text-[12.5px] text-(--soft)">Order {"{{ order.id }}"} is paid.</p>
-              <div className="mt-4 rounded-[8px] ring-2 ring-[#3b5bc8]/40">
-                {[["Sneakers", "₦42,000"], ["Socks ×2", "₦4,000"]].map(([a, b]) => <div key={a} className="flex justify-between px-3 py-2 text-[12px] text-(--ink)"><span>{a}</span><span className={mono}>{b}</span></div>)}
+              <div className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-[6px] bg-(--key) text-[11px] font-medium text-(--key-ink)">A</span><span className="text-[12px] text-(--ink)">Acme</span></div>
+              <p className="m-0 mt-4 text-[14px] text-(--ink)">Thanks, {"{{ name }}"}!</p>
+              <p className="m-0 mt-2 text-[12px] text-(--soft)">Order {"{{ order.id }}"} is paid.</p>
+              <div className="mt-4 rounded-[8px] ring-2 ring-[#8fb2ff]/40">
+                {[["Sneakers", "₦42,000"], ["Socks ×2", "₦4,000"]].map(([a, b]) => <div key={a} className="flex justify-between px-3 py-2 text-[11.5px] text-(--ink)"><span>{a}</span><span className={mono}>{b}</span></div>)}
               </div>
-              <div className="mt-4 inline-flex h-8 items-center rounded-[7px] bg-[#c2410c] px-3 text-[12px] text-[#ffffff]">View your order</div>
+              <div className="mt-4 inline-flex h-8 items-center rounded-[7px] bg-[#f0a27a] px-3 text-[11.5px] text-[#ffffff]">View your order</div>
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@ function EditorStage() {
 function BrandTile() {
   return (
     <Win title="Brand kit">
-      <div className="flex items-center gap-2 px-4 py-4">{["#1c1d1f", "#c2410c", "#f6efe7"].map((c) => <span key={c} className="size-8 rounded-[8px] shadow-[0_0_0_1px_var(--line)]" style={{ background: c }} />)}<span className="ml-2 text-[12.5px] text-(--soft)">logo, colours, fonts, footer</span></div>
+      <div className="flex items-center gap-2 px-4 py-4">{["#1c1d1f", "#f0a27a", "#f6efe7"].map((c) => <span key={c} className="size-8 rounded-[8px] shadow-[0_0_0_1px_var(--line)]" style={{ background: c }} />)}<span className="ml-2 text-[12px] text-(--soft)">logo, colours, fonts, footer</span></div>
     </Win>
   );
 }
@@ -85,16 +85,16 @@ function HtmlTile() {
 function SendStage() {
   return (
     <>
-      <Win title="order_paid" meta="flow · on event order.paid" className="absolute left-0 top-0 h-[560px] w-[580px]">
-        <Row lead={<span className="grid size-8 place-items-center rounded-[8px] bg-(--panel-2)"><Notification size={15} color="#3b5bc8" /></span>} name="order.paid" note="event" />
-        <Row lead={<span className="grid size-8 place-items-center rounded-[8px] bg-(--panel-2)"><Send2 size={15} color="#c2410c" /></span>} name="Send mail" note="template: receipt" tag="selected" tone="info" />
-        <Code className="m-4 rounded-[10px] bg-(--panel-2) px-4 py-3">{`mail.send(
-    to: order.email,
-    template: "receipt",
-    data: { name: order.name, order: order })`}</Code>
+      <Win title="order_paid" meta="function · on orders.updated" className="absolute left-0 top-0 h-[560px] w-[580px]">
+        <Row lead={<span className="grid size-8 place-items-center rounded-[8px] bg-(--panel-2)"><Notification size={15} color="#8fb2ff" /></span>} name="orders.updated" note="event" />
+        <Row lead={<span className="grid size-8 place-items-center rounded-[8px] bg-(--panel-2)"><Send2 size={15} color="#f0a27a" /></span>} name="Send mail" note="template: receipt" tag="selected" tone="info" />
+        <Code className="m-4 rounded-[10px] bg-(--panel-2) px-4 py-3">{`POST /mail/v1/send
+{ "to": ["ada@acme.io"],
+  "template": "receipt",
+  "data": { "name": "Ada", "order": … } }`}</Code>
       </Win>
       <Win title="Sent" meta="receipt · 2 s" className={`absolute right-0 top-[260px] w-[290px] ${LIFT}`}>
-        <Row lead={<TickCircle size={15} color="#2c8a54" variant="Bold" />} name="ada@acme.io" note="Thanks, Ada!" tag="sent" tone="ok" />
+        <Row lead={<TickCircle size={15} color="#6cc392" variant="Bold" />} name="ada@acme.io" note="Thanks, Ada!" tag="sent" tone="ok" />
       </Win>
     </>
   );
@@ -109,7 +109,7 @@ function ReminderTile() {
 function AppTile() {
   return (
     <Win title="Your app">
-      <Row name="Knows nothing about mail" note="the flow sends it" />
+      <Row name="Knows nothing about mail" note="a function sends it" />
     </Win>
   );
 }
@@ -124,8 +124,8 @@ function LogStage() {
         <Row name="musa@partner" note="receipt · 08:55" tag="failed" tone="stop" />
         <Row name="ife@acme.io" note="weekly summary · 08:00" tag="sent" tone="ok" />
       </Win>
-      <Win title={<><Warning2 size={15} color="#cf4141" variant="Bold" />musa@partner</>} meta="failed" className={`absolute right-0 top-[230px] w-[300px] ${LIFT}`}>
-        <p className="m-0 px-4 py-3 text-[12.5px] text-(--soft)">The address has no domain.</p>
+      <Win title={<><Warning2 size={15} color="#f08a8a" variant="Bold" />musa@partner</>} meta="failed" className={`absolute right-0 top-[230px] w-[300px] ${LIFT}`}>
+        <p className="m-0 px-4 py-3 text-[12px] text-(--soft)">The address has no domain.</p>
         <div className="px-4 pb-4"><Btn dark>Send again</Btn></div>
       </Win>
     </>
@@ -135,29 +135,29 @@ function SenderTile() {
   return (
     <Win title="Sender">
       <Row name="Your SMTP provider" note="from your domain" tag="yours" tone="info" />
-      <Row name="Pawabase mail" note="to get started" tag="default" tone="dim" />
+      <Row name="Sendly" note="with a key" tag="built in" tone="dim" />
     </Win>
   );
 }
-function AlarmTile() {
+function TriedTile() {
   return (
-    <Win title="Alarm" meta="failed mail">
-      <Row name="Above 0 in 10 min" note="emails Ada" tag="armed" tone="wait" />
+    <Win title="musa@partner" meta="3 attempts">
+      <Row name="Tried again on its own" note="then kept with the reason" tag="failed" tone="stop" />
     </Win>
   );
 }
 
 const CHAPTERS: Chapter[] = [
-  { nav: "Sign-in emails", strong: "The emails you'd otherwise write first.", rest: "Codes, links, resets and invitations go out from day one, nine in all, in your brand.", stage: () => <AuthMailStage />, tiles: [["Working from the start.", "No mail setup before sign-in.", () => <DayOneTile />], ["Yours to change.", "Words or the whole design.", () => <RewordTile />]] },
-  { nav: "Templates", strong: "Templates you can design or write.", rest: "Blocks in a visual editor with a live preview, or HTML, with values, conditions and loops.", stage: () => <EditorStage />, tiles: [["One brand everywhere.", "Applied to every template.", () => <BrandTile />], ["HTML when you want it.", "Same data, same tags.", () => <HtmlTile />]] },
-  { nav: "Sending", strong: "Send from a flow.", rest: "One step: the template, the recipient and the data. A receipt on payment, a reminder on a schedule.", stage: () => <SendStage />, tiles: [["On a schedule.", "Reminders and summaries.", () => <ReminderTile />], ["Out of your app's way.", "It never handles mail.", () => <AppTile />]] },
-  { nav: "Delivery", strong: "See what happened to every message.", rest: "Every message is logged with its status. Read why one failed and send it again.", stage: () => <LogStage />, tiles: [["Your sender or ours.", "SMTP from your domain, or ours to start.", () => <SenderTile />], ["Hear about failures.", "An alarm on failed mail.", () => <AlarmTile />]] },
+  { nav: "Sign-in emails", strong: "The emails you'd otherwise write first.", rest: "Codes, links, resets and invitations. Nine of them, already written.", stage: () => <AuthMailStage />, tiles: [["Written for you.", "Connect a sender and they go out.", () => <DayOneTile />], ["Yours to change.", "Words or the whole design.", () => <RewordTile />]] },
+  { nav: "Templates", strong: "Templates you can design or write.", rest: "Design them in Studio, with your colours and your logo, or write the HTML yourself.", stage: () => <EditorStage />, tiles: [["One brand everywhere.", "Applied to every template.", () => <BrandTile />], ["HTML when you want it.", "Same data, same tags.", () => <HtmlTile />]] },
+  { nav: "Sending", strong: "Send when it matters.", rest: "A receipt when they pay. A reminder the day before.", stage: () => <SendStage />, tiles: [["On a schedule.", "Reminders and summaries.", () => <ReminderTile />], ["Out of your app's way.", "It never handles mail.", () => <AppTile />]] },
+  { nav: "Delivery", strong: "See what happened to every message.", rest: "Every message is written down, so “I never got it” has an answer.", stage: () => <LogStage />, tiles: [["The provider you already use.", "From your own domain.", () => <SenderTile />], ["Tried again for you.", "And kept when it still fails.", () => <TriedTile />]] },
 ];
 
 export default function MailPage() {
   return (
-    <Shell title="Mail: Branded Email from Templates | Pawabase" description="Sign-in emails from the first day, templates you design or write, sending from any flow, and a delivery log for every message.">
-      <Tour name="Mail" title="Email that belongs to your app." rest="Sign-in mail on day one, your own templates, and a log of every message." docs="/mail/overview" chapters={CHAPTERS} />
+    <Shell title="Mail: Branded Email from Templates | Pawabase" description="Sign-in emails from the first day, templates you design or write, sending from your own code, and a delivery log for every message.">
+      <Tour name="Mail" title="Email people want to open." rest="Your colours, your logo, and the provider you already use." docs="/mail/overview" chapters={CHAPTERS} />
     </Shell>
   );
 }

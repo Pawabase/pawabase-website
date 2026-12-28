@@ -11,8 +11,7 @@
   padding: 40px;
   border: 1px solid var(--ix-line);
   border-radius: var(--ix-radius);
-  background: linear-gradient(180deg, rgb(var(--tone-rgb) / 0.03), rgb(var(--tone-rgb) / 0) 40%), var(--ix-card);
-  box-shadow: inset 0 1px 0 rgb(var(--tone-rgb) / 0.06);
+  background: var(--ix-card);
 }
 
 .ab-col { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -26,12 +25,12 @@
   border: 1px solid var(--ix-line);
   border-radius: 8px;
   background: var(--ix-raised);
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--ix-text);
 }
 .ab-users li { flex-direction: column; align-items: flex-start; gap: 2px; padding: 16px 16px; }
-.ab-users li b { font-weight: 500; }
-.ab-users li span { font-size: 12.5px; color: var(--ix-faint); }
+.ab-users li b { font-weight: 400; }
+.ab-users li span { font-size: 12px; color: var(--ix-faint); }
 
 /* the connectors: dashed, toward the middle, with a slow pulse */
 .ab-col li::after {
@@ -80,8 +79,8 @@
   box-shadow: 0 0 0 6px rgba(59, 91, 200, 0.05), 0 20px 60px rgba(59, 91, 200, 0.08);
   text-align: center;
 }
-.ab-core b { margin-bottom: 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--ix-text); }
-.ab-core span { font: 12px var(--ix-mono); color: var(--ix-muted); }
+.ab-core b { margin-bottom: 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: var(--ix-text); }
+.ab-core span { font: 11.5px var(--ix-mono); color: var(--ix-muted); }
 
 /* the principles' pictures */
 .sp-cells .ab-art { display: block; width: 120px; height: 64px; margin-top: 18px; }

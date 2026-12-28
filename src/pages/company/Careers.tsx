@@ -25,11 +25,11 @@ export default function CareersPage() {
         <div className="grid grid-cols-[1.2fr_1fr] max-lg:grid-cols-1">
           <div className="border-r border-(--line) px-[56px] py-24 max-lg:border-b max-lg:border-r-0 max-lg:px-6 max-lg:py-16">
             <SectionHeading id="careers-roles" title="No role fits neatly yet." description="We aren't listing openings right now, but thoughtful introductions are always welcome." />
-            <p className="m-0 mt-6 max-w-[520px] text-[16px] leading-[1.6] text-(--soft)">Tell us what you're unusually good at, and show us work you care about.</p>
+            <p className="m-0 mt-6 max-w-[520px] text-[14px] leading-[1.6] text-(--soft)">Tell us what you're unusually good at, and show us work you care about.</p>
           </div>
           <a href={MAIL} className="group flex flex-col justify-between bg-(--sunk) px-[56px] py-24 no-underline max-lg:px-6 max-lg:py-16">
-            <span className="text-[14px] text-(--soft)">Start a conversation</span>
-            <span className="mt-10 text-[26px] font-medium tracking-[-0.02em] text-(--ink) underline-offset-[6px] group-hover:underline">{COMPANY_EMAIL}</span>
+            <span className="text-[12.5px] text-(--soft)">Start a conversation</span>
+            <span className="mt-10 text-[21px] font-normal tracking-[-0.02em] text-(--ink) underline-offset-[6px] group-hover:underline">{COMPANY_EMAIL}</span>
           </a>
         </div>
       </CompanySection>

@@ -1,4 +1,4 @@
-import { PLANS } from "../components/pricing/plans.ts";
+import { NAIRA_FOR_A_DOLLAR, PLANS } from "../components/pricing/plans.ts";
 import { QUESTIONS } from "./faq.ts";
 import { canonical, ogImage, PAGES, type Page } from "./pages.ts";
 import { absolute, SITE } from "./site.ts";
@@ -32,7 +32,8 @@ export const website = (): Node => ({
   publisher: { "@id": ORG_ID },
 });
 
-const priced = () => PLANS.map((p) => Number(p.price));
+const usd = (naira: string) => Number(naira) / NAIRA_FOR_A_DOLLAR;
+const priced = () => PLANS.map((p) => usd(p.price));
 
 /** The product as software: what it is, what it costs, what it does. */
 export const software = (): Node => ({
@@ -49,7 +50,7 @@ export const software = (): Node => ({
   featureList: PAGES.filter((p) => p.kind === "product").map((p) => p.name),
   offers: {
     "@type": "AggregateOffer",
-    priceCurrency: "NGN",
+    priceCurrency: "USD",
     lowPrice: Math.min(...priced()),
     highPrice: Math.max(...priced()),
     offerCount: PLANS.length,
@@ -57,14 +58,14 @@ export const software = (): Node => ({
       "@type": "Offer",
       name: p.name,
       description: p.description,
-      price: p.price,
-      priceCurrency: "NGN",
+      price: usd(p.price),
+      priceCurrency: "USD",
       url: absolute("/pricing"),
       availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: p.price,
-        priceCurrency: "NGN",
+        price: usd(p.price),
+        priceCurrency: "USD",
         billingDuration: 1,
         billingIncrement: 1,
         unitCode: "MON",

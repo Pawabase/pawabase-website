@@ -138,8 +138,8 @@ const legal = (slug: string, name: string, description: string, file: string): P
 export const PAGES: Page[] = [
   {
     path: "/",
-    title: "Pawabase | The complete backend for anything you build",
-    description: "Data, APIs, auth, access rules, storage, flows and AI agents in one backend, from a weekend project to the system a company runs on. Start free.",
+    title: "Pawabase | Your entire application stack, ready to ship",
+    description: "The open source backend you don't have to build: sign-in, a Postgres database with its API, files, live updates and your own code, on day one.",
     kind: "home",
     name: "Pawabase",
     source: "src/pages/Landing.tsx",
@@ -148,8 +148,8 @@ export const PAGES: Page[] = [
   },
   {
     path: "/pricing",
-    title: "Pricing | Pawabase: start free, every plan has the whole system",
-    description: "Pawabase Cloud pricing: start free, and every plan includes the whole system. Pick a plan by projects, database size and users, not by which features you get.",
+    title: "Pricing | Pawabase: free and open source, or from $10 a month",
+    description: "Run Pawabase yourself for free, or on Pawabase Cloud from $10 a month. Every plan comes with credit for servers, and a year costs ten months.",
     kind: "pricing",
     name: "Pricing",
     source: "src/pages/Pricing.tsx",
@@ -158,26 +158,26 @@ export const PAGES: Page[] = [
   },
 
   product("database", "Database", "Data", "Postgres Database with an Instant API | Pawabase", "Build your app's backend on Postgres tables with an API from day one: access rules, a visual editor, relations, vector search and safe schema changes.", "Database"),
-  product("data-api", "Data API", "Data", "REST Data API for Every Table | Pawabase", "Build an API without writing one: a REST API for every table with filters, relations, full-text search, pagination, OpenAPI docs and API versions.", "DataApi"),
+  product("data-api", "Data API", "Data", "REST Data API for Every Table | Pawabase", "Build an API without writing one: a REST API for every table with filters, relations, full-text search, pagination, batches and types made from your tables.", "DataApi"),
   product("storage", "Storage", "Data", "File Storage with Access Rules and Share Links | Pawabase", "File storage with per-action access rules, share links that expire, on-the-fly image resizing, folders and S3-compatible backends.", "Storage"),
   product("realtime", "Realtime", "Data", "Realtime: Live Changes, Channels and Presence | Pawabase", "Live table changes, channels, presence and durable message history over WebSockets or server-sent events, under the same access rules as the rest of your data.", "Realtime"),
 
-  product("authentication", "Authentication", "Identity & security", "Authentication: Passkeys, SSO, MFA and Organizations | Pawabase", "Add sign-in to your app or API: email, passkeys, social and company login, two-step verification, organizations, roles and sessions, tied to your data.", "Authentication"),
-  product("policies", "Access policies", "Identity & security", "Access Policies for Tables, Files, Flows and Routes | Pawabase", "Write an access rule once and reuse it across tables, files, channels, flows and routes, enforced in the database so it can't be skipped.", "Policies"),
+  product("authentication", "Authentication", "Identity & security", "Authentication: Passkeys, Social Login, MFA and Teams | Pawabase", "Sign-in that is already finished: passwords, passkeys, magic links, Google and GitHub, two-step verification, organizations, roles and sessions.", "Authentication"),
+  product("policies", "Access policies", "Identity & security", "Access Policies for Tables, Files and Live Updates | Pawabase", "Say who may do what once, and every table, file, channel and function follows it, enforced on the server so it can't be skipped.", "Policies"),
   product("api-security", "API security", "Identity & security", "API Security: Scoped Keys, Rate Limits and Audit Log | Pawabase", "Publishable and secret keys, keys scoped to routes and addresses, expiring keys, rate limits and an audit log of who did what.", "ApiSecurity"),
 
-  product("flows", "Flows", "Automation", "Visual Workflow Automation with AI Steps | Pawabase", "Build app logic and API endpoints as visual workflows with eight kinds of triggers, branches, loops, retries, AI and agent steps, and a full history of every run.", "Flows"),
-  product("queues", "Queues", "Automation", "Background Jobs and Queues with Retries | Pawabase", "Background jobs with durable retries and schedules, plus failed jobs you can see, inspect and run again.", "Queues"),
-  product("mail", "Mail", "Automation", "Transactional Email with a Visual Template Editor | Pawabase", "Transactional email with a visual template editor, sign-in emails, sends from flows, a delivery log and retries over your own SMTP.", "Mail"),
-  product("webhooks", "Webhooks", "Automation", "Webhooks: Inbound Triggers, Signed Outbound Events | Pawabase", "Inbound webhooks that start flows, and signed, retried outbound events with a history of every delivery.", "Webhooks"),
+  product("functions", "Functions", "Your code", "TypeScript Functions Beside Your Data | Pawabase", "Write your own TypeScript beside your data and run it on a call, an event, a schedule or a webhook, with a queue, retries and every version kept.", "Functions"),
+  product("queues", "Queues", "Your code", "Background Jobs and Queues with Retries | Pawabase", "Background jobs with durable retries and schedules, plus failed jobs you can see, inspect and run again.", "Queues"),
+  product("mail", "Mail", "Your code", "Transactional Email with a Visual Template Editor | Pawabase", "Transactional email with a visual template editor, sign-in emails already written, a delivery log and retries, through the provider you already use.", "Mail"),
+  product("webhooks", "Webhooks", "Your code", "Webhooks: Signed Events In and Out | Pawabase", "Hear from Stripe, Paystack, GitHub, Shopify and Slack with signatures checked, and send signed, retried events with a history of every delivery.", "Webhooks"),
 
-  product("observability", "Observability", "Operate", "Observability: Logs, Traces, Metrics and Alarms | Pawabase", "Request logs, traces, metrics, alarms, dashboards, an audit log and a public status page for everything your system does.", "Observability"),
-  product("releases", "Environments", "Operate", "Dev, Staging and Production Environments | Pawabase", "Separate development, staging and production environments, reviewed promotion, short-lived previews, side-by-side API versions and backups.", "Releases"),
+  product("observability", "Observability", "Run it", "Observability: Requests, Logs, Errors and Status | Pawabase", "Every request on record, logs and metrics, errors counted together, an audit log and a public status page for everything your app does.", "Observability"),
+  product("open-source", "Open source", "Run it", "Open Source Backend You Can Host Yourself | Pawabase", "Pawabase is open source under the MIT license. Every feature is in the free version, and it runs as one program and one Postgres on your own server.", "OpenSource"),
 
   {
     path: "/company",
     title: "About Pawabase: we build the system | Pawabase",
-    description: "Pawabase gives developers one place to build the data, rules, flows and agents that their apps, their team and their AI all use.",
+    description: "Pawabase gives developers one place to build the data, sign-in, files and code that their apps and their team all use.",
     kind: "company",
     name: "About",
     source: "src/pages/company/About.tsx",
@@ -187,7 +187,7 @@ export const PAGES: Page[] = [
   {
     path: "/company/careers",
     title: "Careers at Pawabase: a small team building one product",
-    description: "Work with Pawabase: a small team building data, identity, automation and AI as one product. No open roles listed yet, but thoughtful introductions are welcome.",
+    description: "Work with Pawabase: a small team building an open source backend for everyone. No open roles listed yet, but thoughtful introductions are welcome.",
     kind: "company",
     name: "Careers",
     source: "src/pages/company/Careers.tsx",
@@ -211,7 +211,7 @@ export const PAGES: Page[] = [
   legal("privacy", "Privacy Policy", "How Pawabase collects, uses, and protects your personal information when you use our website, products, and services.", "Privacy"),
   legal("terms", "Terms of Service", "The terms and conditions governing your use of Pawabase's website, products, and services.", "Terms"),
   legal("cookies", "Cookie Policy", "How Pawabase uses cookies and similar tracking technologies on our website.", "Cookies"),
-  legal("refund", "Refund Policy", "How refunds work for Pawabase plans and the credits you buy: monthly plans through Paystack, and unused credits.", "Refund"),
+  legal("refund", "Refund Policy", "How refunds work for Pawabase plans and the credits you buy: monthly and yearly plans through Paystack, and unused credits.", "Refund"),
   legal("dpa", "Data Processing Addendum", "Terms governing the processing of personal data in accordance with applicable data protection laws, including GDPR.", "Dpa"),
   legal("acceptable-use", "Acceptable Use Policy", "Guidelines for appropriate and safe use of Pawabase's services and platform.", "AcceptableUse"),
 ];

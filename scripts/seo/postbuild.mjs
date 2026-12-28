@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { PRICING_METRICS, PLANS } from "../../src/components/pricing/plans.ts";
+import { dollars, PRICING_METRICS, PLANS } from "../../src/components/pricing/plans.ts";
 import { QUESTIONS } from "../../src/seo/faq.ts";
 import { headHtml } from "../../src/seo/head.ts";
 import { canonical, ogImage, ogImagePath, PAGES } from "../../src/seo/pages.ts";
@@ -22,8 +22,6 @@ import blog from "../../src/content/blog.json" with { type: "json" };
 import { cardPng } from "../blog/og.mjs";
 import { articleHtml, jsonFeed, rss } from "../blog/feeds.mjs";
 
-/** A plan's price as the pricing page writes it: ₦6,500 a month (Free for zero). Plans are priced in naira. */
-const naira = (price) => (Number(price) ? `₦${Number(price).toLocaleString("en-NG")}` : "Free");
 
 const DIST = `${ROOT}/dist`;
 const problems = [];
@@ -204,7 +202,7 @@ const llms = `# ${SITE.name}
 
 > ${SITE.description}
 
-Pawabase Cloud is the hosted version: every project gets its own Postgres database, environments, release controls and operational visibility. Start free at ${SITE.dashboard}/signup. Documentation lives at ${SITE.docs}.
+Pawabase Cloud is the hosted version: every project gets a server and a Postgres database of its own. Pawabase is open source under the MIT license and free on your own server. Sign up at ${SITE.dashboard}/signup. Documentation lives at ${SITE.docs}.
 
 ## Products
 
@@ -214,7 +212,7 @@ ${groups.map((g) => `### ${g}\n\n${byKind("product").filter((p) => p.group === g
 
 ${link(PAGES.find((p) => p.kind === "pricing"))}
 
-${PLANS.map((p) => `- ${p.name}: ${naira(p.price)} per month. ${p.description}`).join("\n")}
+${PLANS.map((p) => `- ${p.name}: ${dollars(Number(p.price))} per month, or ${dollars(p.yearly)} a year. ${p.description}`).join("\n")}
 
 ## Documentation
 
@@ -242,7 +240,7 @@ write(`${DIST}/blog/feed.json`, jsonFeed(feed));
 
 const planTable = `| | ${PLANS.map((p) => p.name).join(" | ")} |
 | --- | ${PLANS.map(() => "---").join(" | ")} |
-| Price per month | ${PLANS.map((p) => naira(p.price)).join(" | ")} |
+| Price per month | ${PLANS.map((p) => dollars(Number(p.price))).join(" | ")} |
 ${PRICING_METRICS.map((m) => `| ${m.label} | ${m.values.join(" | ")} |`).join("\n")}`;
 
 write(
@@ -258,7 +256,7 @@ ${QUESTIONS.map((q) => `## ${q.q}\n\n${q.a}`).join("\n\n")}
 
 # Plans in detail
 
-Every plan includes the whole system; plans differ in how much you can run.
+Each project runs on a server of its own, and every plan comes with credit for servers.
 
 ${planTable}
 `,
@@ -298,6 +296,9 @@ write(
   Access-Control-Allow-Origin: *
 `,
 );
+
+// Pages that are gone, and where what they were about is now.
+write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n");
 
 // ── SKILL.md: the Pawabase skill for coding agents, built from skill/ on every build ──
 try {

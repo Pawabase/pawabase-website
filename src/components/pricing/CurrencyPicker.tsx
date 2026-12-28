@@ -10,7 +10,7 @@ const GAP = 6;
 type Place = { left: number; maxHeight: number; top?: number; bottom?: number };
 
 /**
- * Prices are in naira; this shows the equivalent in another currency: a small button that opens a searchable list. The list is drawn on the page
+ * Prices are shown in dollars; this shows them in another currency: a small button that opens a searchable list. The list is drawn on the page
  * itself rather than inside the plan cards (which would paint over it) and sits above the button when there is no room below, so it can always be
  * reached and scrolled.
  */
@@ -65,6 +65,12 @@ export function CurrencyPicker() {
     };
   }, [open]);
 
+  // A hidden field cannot take the focus, so it waits until the list has its place.
+  const placed = open && place !== null;
+  useEffect(() => {
+    if (placed) menu.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [placed]);
+
   const needle = query.trim().toLowerCase();
   const shown = options.filter((code) => `${code} ${currencyName(code)}`.toLowerCase().includes(needle));
   return (
@@ -75,14 +81,14 @@ export function CurrencyPicker() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-(--tone)/[0.06] px-3.5 text-[13px] text-(--ink) transition-colors hover:bg-(--tone)/[0.1]"
+        className="inline-flex h-9 items-center gap-2 rounded-[8px] border border-(--line) px-3.5 text-[12px] text-(--ink) transition-colors hover:bg-(--tone)/[0.1]"
       >
         {currency}
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      {converted ? <span className="text-[12.5px] text-(--faint)">Charged in naira ({base})</span> : null}
+      {converted ? <span className="text-[12px] text-(--faint)">Charged in naira ({base})</span> : null}
       {open
         ? createPortal(
             <div
@@ -93,11 +99,10 @@ export function CurrencyPicker() {
               className="flex flex-col gap-2 overflow-hidden rounded-[12px] bg-(--page) p-2 ring-1 ring-(--line)"
             >
               <input
-                autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search currency"
-                className="h-9 w-full shrink-0 rounded-[8px] bg-(--panel-2) px-3 text-[13px] text-(--ink) outline-none placeholder:text-(--faint) focus:ring-1 focus:ring-(--faint)"
+                className="h-9 w-full shrink-0 rounded-[8px] bg-(--panel-2) px-3 text-[12px] text-(--ink) outline-none placeholder:text-(--faint) focus:ring-1 focus:ring-(--faint)"
               />
               <div className="overflow-y-auto overscroll-contain" data-lenis-prevent style={{ maxHeight: Math.max(120, (place?.maxHeight ?? 320) - 60) }}>
                 {shown.map((code) => (
@@ -111,16 +116,17 @@ export function CurrencyPicker() {
                       setOpen(false);
                       setQuery("");
                     }}
-                    className={`flex w-full items-baseline gap-3 rounded-lg px-3 py-2 text-left text-[13px] hover:bg-(--panel-2) ${code === currency ? "bg-(--tone)/[0.06]" : ""}`}
+                    className={`flex w-full items-baseline gap-3 rounded-lg px-3 py-2 text-left text-[12px] hover:bg-(--panel-2) ${code === currency ? "bg-(--tone)/[0.06]" : ""}`}
                   >
-                    <b className="w-10 shrink-0 font-medium text-(--ink)">{code}</b>
+                    <b className="w-10 shrink-0 font-normal text-(--ink)">{code}</b>
                     <span className="truncate text-(--soft)">{currencyName(code)}</span>
                   </button>
                 ))}
-                {shown.length === 0 ? <div className="p-3 text-center text-[13px] text-(--soft)">No match</div> : null}
+                {shown.length === 0 ? <div className="p-3 text-center text-[12px] text-(--soft)">No match</div> : null}
               </div>
             </div>,
-            document.body,
+            // The colours are set on the themed wrapper: outside it the list has no background.
+            button.current?.closest("[data-theme]") ?? document.body,
           )
         : null}
     </div>

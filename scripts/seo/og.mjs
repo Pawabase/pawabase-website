@@ -13,7 +13,7 @@ import { C, ROOT, line, png, rect } from "./lib.mjs";
 
 const W = 1200;
 const H = 630;
-const file = readFileSync(`${ROOT}/public/brand/horizontal-dark.svg`, "utf8");
+const file = readFileSync(`${ROOT}/public/brand/horizontal-white.svg`, "utf8");
 const logo = file.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>.*?<\/title>/, "");
 const view = file.match(/viewBox="([^"]+)"/)[1];
 const [, , vw, vh] = view.split(/\s+/).map(Number);

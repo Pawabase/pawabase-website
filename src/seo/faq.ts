@@ -1,35 +1,35 @@
-/** The home page's questions and answers. The page shows them, and search engines get them as FAQ structured data. */
+/** The home page's questions and answers: search engines get them as FAQ structured data. */
 export const QUESTIONS: { q: string; a: string }[] = [
   {
     q: "What is Pawabase?",
-    a: "A place to build complete systems: data, auth, policies, storage, flows, agents and APIs. Your apps, your team and your agents all work from it.",
+    a: "An open source backend you don't have to build. Sign-in, a Postgres database with its API, files, live updates, email and your own code, in one program.",
   },
   {
-    q: "Is it just a backend?",
-    a: "It can be one, but most people use it for more. The same system serves your app, the people who run things, your partners and your agents.",
+    q: "Is Pawabase really free?",
+    a: "Yes. It is open source under the MIT license, and every feature is in the version you run on your own server.",
   },
   {
-    q: "How do I get started?",
-    a: "Create a Pawabase Cloud project, then use Studio to define your data, access rules, storage and automation. Every project starts with a dedicated database and the core platform already connected.",
+    q: "How do I run it myself?",
+    a: "You need Docker. Clone the repository, run setup.sh, and start it with docker compose. Studio, the dashboard, comes with it.",
   },
   {
     q: "Is there a hosted version?",
-    a: "Yes. Pawabase Cloud runs the platform for you, with projects that have their own database, environments, release controls and operational visibility.",
+    a: "Yes. Pawabase Cloud runs Pawabase for you, on a server of its own for every project.",
   },
   {
     q: "How do policies work?",
-    a: "Write a rule once and use it anywhere: endpoints, tables, files and agents. Rules know the user, their team and their role.",
+    a: "Say who may do what once. The API, files and live updates all follow it, and the server checks every request.",
+  },
+  {
+    q: "Can I write my own code?",
+    a: "Yes. Functions are TypeScript that runs beside your data when someone calls, when something happens or on a schedule. Slow work goes to a queue.",
   },
   {
     q: "What can connect to it?",
-    a: "Anything that speaks HTTP. There are TypeScript and Python clients, the REST API, and MCP for AI tools.",
+    a: "Anything that speaks HTTP. There is a JavaScript client, @pawabase/client, and a REST API for everything else.",
   },
   {
-    q: "Where do agents fit in?",
-    a: "Call them from a flow, an endpoint or a route. Add the models you like. They follow the same policies as everyone else.",
-  },
-  {
-    q: "How are changes released?",
-    a: "On paid plans, work happens in one environment, such as development or staging, and is released to production. Snapshots and alarms back it up, and a release can be rolled back.",
+    q: "Is my data locked in?",
+    a: "No. It is in plain Postgres tables, so you can read it with SQL and take it anywhere.",
   },
 ];
