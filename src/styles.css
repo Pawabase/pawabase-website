@@ -563,3 +563,9 @@ main > section#platform::before, main > section#platform::after { display: none;
 @keyframes bn-hop-no { 0%, 7% { opacity: 0; } 9%, 18% { opacity: 1; } 21%, 33% { opacity: 0; } 35%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
 @keyframes bn-hop-done { 0%, 56% { opacity: 0; transform: none; } 56.1% { opacity: 1; transform: none; } 61% { transform: translateY(-9px); } 66%, 94% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bn-hop { opacity: 0; } .bn-lift { transform: translateY(-22px); } }
+
+/* the Pxxl link in the navbar: purple letters that crackle with electricity */
+.pxxl-link { position: relative; color: #a855f7; }
+[data-theme="light"] .pxxl-link { color: #7e22ce; }
+.pxxl-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pxxl-arc { display: none; } }

@@ -123,6 +123,28 @@ function ProductsMenu({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
+/** Pxxl, electric: the letters stay still while arcs crackle along their edges, drawn behind them. */
+function PxxlLink({ onMouseEnter }: { onMouseEnter: () => void }) {
+  const word = (stroke: string, width: number) => <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" stroke={stroke} strokeWidth={width} fill="none">Pxxl</text>;
+  return (
+    <a href="https://pxxl.app" target="_blank" rel="noopener" onMouseEnter={onMouseEnter} className="pxxl-link px-1 font-semibold no-underline">
+      <span className="relative z-10 text-[#f3e8ff] in-data-[theme=light]:text-[#581c87]">Pxxl</span>
+      <svg className="pxxl-arc" aria-hidden="true">
+        <filter id="pxxl-shake" x="-30%" y="-60%" width="160%" height="220%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="1" result="noise">
+            <animate attributeName="seed" values="1;7;3;11;5;13;2;9" dur="0.6s" calcMode="discrete" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <g filter="url(#pxxl-shake)">
+          {word("#9333ea", 2.6)}
+          {word("#c084fc", 0.8)}
+        </g>
+      </svg>
+    </a>
+  );
+}
+
 function Nav() {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLElement>(null);
@@ -135,23 +157,24 @@ function Nav() {
     return () => { window.removeEventListener("keydown", key); window.removeEventListener("mousedown", click); };
   }, []);
   return (
-    <nav ref={wrap} aria-label="Main" className="sticky top-0 z-40 h-14 border-b border-(--line) bg-(--page)" onMouseLeave={() => later(false, 180)}>
+    <nav ref={wrap} aria-label="Main" className="relative z-40 h-[72px]" onMouseLeave={() => later(false, 180)}>
       <div className="relative mx-auto flex h-full w-[1320px] max-w-[calc(100%-32px)] items-center gap-9 px-6 max-md:gap-3 max-md:px-2">
         <a href="/" aria-label="Pawabase home" className="flex items-center">
-          <img src="/brand/mark-white.svg" width={30} height={30} alt="Pawabase" className="in-data-[theme=light]:invert block size-[30px] object-contain" />
+          <img src="/brand/mark-white.svg" width={38} height={38} alt="Pawabase" className="in-data-[theme=light]:invert block size-[38px] object-contain" />
         </a>
-        <div className="flex items-center gap-7 text-[13px] text-(--ink) max-lg:hidden">
+        <div className="flex items-center gap-7 text-[15px] text-(--ink) max-lg:hidden">
           <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)} onMouseEnter={() => later(true, 120)}
-            className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-[inherit] text-[13px] text-(--ink) transition-opacity hover:opacity-70">
+            className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-[inherit] text-[15px] text-(--ink) transition-opacity hover:opacity-70">
             Products <Chevron open={open} />
           </button>
           <a href="/pricing" onMouseEnter={() => later(false, 120)} className="transition-opacity hover:opacity-70">Pricing</a>
           <a href={DOCS} onMouseEnter={() => later(false, 120)} className="transition-opacity hover:opacity-70">Docs</a>
+          <PxxlLink onMouseEnter={() => later(false, 120)} />
         </div>
-        <div className="ml-auto flex items-center gap-3 text-[13px] max-md:gap-1.5" onMouseEnter={() => later(false, 120)}>
+        <div className="ml-auto flex items-center gap-3 text-[15px] max-md:gap-1.5" onMouseEnter={() => later(false, 120)}>
           <GithubStars />
-          <a href={SIGN_IN} className="inline-flex h-9 items-center gap-2 px-2 text-(--soft) transition-colors hover:text-(--ink)">Login <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--tone)/[0.06] text-[11px] text-(--faint)`}>L</kbd></a>
-          <a href={SIGN_UP} className="inline-flex h-9 items-center gap-2.5 rounded-[6px] whitespace-nowrap bg-(--key) pl-3.5 pr-2 text-(--key-ink) transition-opacity hover:opacity-90 max-md:pr-3.5">Sign up <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--page)/15 text-[11px] text-(--key-ink)/70`}>S</kbd></a>
+          <a href={SIGN_IN} className="inline-flex h-10 items-center gap-2 px-2 text-(--soft) transition-colors hover:text-(--ink)">Login <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--tone)/[0.06] text-[11px] text-(--faint)`}>L</kbd></a>
+          <a href={SIGN_UP} className="inline-flex h-10 items-center gap-2.5 rounded-[6px] whitespace-nowrap bg-(--key) pl-3.5 pr-2 text-(--key-ink) transition-opacity hover:opacity-90 max-md:pr-3.5">Sign up <kbd className={`${mono} max-md:hidden grid size-5 place-items-center rounded-[5px] bg-(--page)/15 text-[11px] text-(--key-ink)/70`}>S</kbd></a>
         </div>
       </div>
       <div onMouseEnter={() => window.clearTimeout(timer.current)}><ProductsMenu open={open} onClose={() => setOpen(false)} /></div>
@@ -179,7 +202,7 @@ export function Shell({ children, cta = true, title, description }: { children: 
   return (
     <div data-theme={theme} style={theme === "dark" ? DARK : LIGHT}
       className="relative min-h-screen overflow-x-clip bg-(--page) font-['Timeless_Sans',system-ui,sans-serif] font-normal text-(--text) antialiased transition-colors duration-500 [font-optical-sizing:auto] motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-14 z-0" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[72px] z-0" aria-hidden="true">
         <span className="absolute inset-y-0 left-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
         <span className="absolute inset-y-0 right-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
       </div>
