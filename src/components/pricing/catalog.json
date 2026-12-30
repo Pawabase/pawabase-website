@@ -11,13 +11,13 @@
    "yearly": 0,
    "compute_credit": 0,
    "included": {
-    "requests": 0,
-    "bandwidth": 5,
+    "requests": 0.0,
+    "bandwidth": 5.0,
     "database": 0.5,
-    "files": 1,
-    "users": 10000,
-    "emails": 20,
-    "realtime_messages": 200000
+    "files": 1.0,
+    "users": 10000.0,
+    "emails": 20.0,
+    "realtime_messages": 200000.0
    },
    "projects": 1,
    "perks": [],
@@ -351,7 +351,9 @@
    "vcpus": 2,
    "shared_cpu": true,
    "memory_gb": 0.5,
-   "disk_gb": 8
+   "disk_gb": 8,
+   "hour": 1000,
+   "month": 730000
   },
   {
    "code": "everyday-1gb",
@@ -359,8 +361,10 @@
    "family": "everyday",
    "vcpus": 2,
    "shared_cpu": true,
-   "memory_gb": 1,
-   "disk_gb": 8
+   "memory_gb": 1.0,
+   "disk_gb": 8,
+   "hour": 1800,
+   "month": 1314000
   },
   {
    "code": "everyday-2gb",
@@ -368,8 +372,10 @@
    "family": "everyday",
    "vcpus": 2,
    "shared_cpu": true,
-   "memory_gb": 2,
-   "disk_gb": 8
+   "memory_gb": 2.0,
+   "disk_gb": 8,
+   "hour": 2800,
+   "month": 2044000
   },
   {
    "code": "base",
@@ -377,8 +383,10 @@
    "family": "everyday",
    "vcpus": 2,
    "shared_cpu": true,
-   "memory_gb": 4,
-   "disk_gb": 8
+   "memory_gb": 4.0,
+   "disk_gb": 8,
+   "hour": 9700,
+   "month": 7081000
   },
   {
    "code": "plus",
@@ -386,8 +394,10 @@
    "family": "everyday",
    "vcpus": 2,
    "shared_cpu": true,
-   "memory_gb": 8,
-   "disk_gb": 8
+   "memory_gb": 8.0,
+   "disk_gb": 8,
+   "hour": 19000,
+   "month": 13870000
   },
   {
    "code": "pro",
@@ -395,8 +405,10 @@
    "family": "everyday",
    "vcpus": 4,
    "shared_cpu": true,
-   "memory_gb": 16,
-   "disk_gb": 8
+   "memory_gb": 16.0,
+   "disk_gb": 8,
+   "hour": 37800,
+   "month": 27594000
   },
   {
    "code": "max",
@@ -404,8 +416,10 @@
    "family": "everyday",
    "vcpus": 8,
    "shared_cpu": true,
-   "memory_gb": 32,
-   "disk_gb": 8
+   "memory_gb": 32.0,
+   "disk_gb": 8,
+   "hour": 75200,
+   "month": 54896000
   },
   {
    "code": "balanced-1",
@@ -413,8 +427,10 @@
    "family": "balanced",
    "vcpus": 1,
    "shared_cpu": false,
-   "memory_gb": 4,
-   "disk_gb": 24
+   "memory_gb": 4.0,
+   "disk_gb": 24,
+   "hour": 13600,
+   "month": 9928000
   },
   {
    "code": "balanced-2",
@@ -422,8 +438,10 @@
    "family": "balanced",
    "vcpus": 2,
    "shared_cpu": false,
-   "memory_gb": 8,
-   "disk_gb": 24
+   "memory_gb": 8.0,
+   "disk_gb": 24,
+   "hour": 25200,
+   "month": 18396000
   },
   {
    "code": "balanced-4",
@@ -431,8 +449,10 @@
    "family": "balanced",
    "vcpus": 4,
    "shared_cpu": false,
-   "memory_gb": 16,
-   "disk_gb": 24
+   "memory_gb": 16.0,
+   "disk_gb": 24,
+   "hour": 48600,
+   "month": 35478000
   },
   {
    "code": "balanced-8",
@@ -440,8 +460,10 @@
    "family": "balanced",
    "vcpus": 8,
    "shared_cpu": false,
-   "memory_gb": 32,
-   "disk_gb": 24
+   "memory_gb": 32.0,
+   "disk_gb": 24,
+   "hour": 95300,
+   "month": 69569000
   },
   {
    "code": "balanced-16",
@@ -449,8 +471,10 @@
    "family": "balanced",
    "vcpus": 16,
    "shared_cpu": false,
-   "memory_gb": 64,
-   "disk_gb": 24
+   "memory_gb": 64.0,
+   "disk_gb": 24,
+   "hour": 188600,
+   "month": 137678000
   },
   {
    "code": "balanced-32",
@@ -458,8 +482,10 @@
    "family": "balanced",
    "vcpus": 32,
    "shared_cpu": false,
-   "memory_gb": 128,
-   "disk_gb": 24
+   "memory_gb": 128.0,
+   "disk_gb": 24,
+   "hour": 375400,
+   "month": 274042000
   },
   {
    "code": "balanced-48",
@@ -467,8 +493,10 @@
    "family": "balanced",
    "vcpus": 48,
    "shared_cpu": false,
-   "memory_gb": 192,
-   "disk_gb": 24
+   "memory_gb": 192.0,
+   "disk_gb": 24,
+   "hour": 562100,
+   "month": 410333000
   },
   {
    "code": "balanced-64",
@@ -476,8 +504,10 @@
    "family": "balanced",
    "vcpus": 64,
    "shared_cpu": false,
-   "memory_gb": 256,
-   "disk_gb": 24
+   "memory_gb": 256.0,
+   "disk_gb": 24,
+   "hour": 748900,
+   "month": 546697000
   },
   {
    "code": "balanced-96",
@@ -485,8 +515,10 @@
    "family": "balanced",
    "vcpus": 96,
    "shared_cpu": false,
-   "memory_gb": 384,
-   "disk_gb": 24
+   "memory_gb": 384.0,
+   "disk_gb": 24,
+   "hour": 1122300,
+   "month": 819279000
   },
   {
    "code": "balanced-192",
@@ -494,8 +526,10 @@
    "family": "balanced",
    "vcpus": 192,
    "shared_cpu": false,
-   "memory_gb": 768,
-   "disk_gb": 24
+   "memory_gb": 768.0,
+   "disk_gb": 24,
+   "hour": 2242800,
+   "month": 1637244000
   },
   {
    "code": "compute-1",
@@ -503,8 +537,10 @@
    "family": "compute",
    "vcpus": 1,
    "shared_cpu": false,
-   "memory_gb": 2,
-   "disk_gb": 24
+   "memory_gb": 2.0,
+   "disk_gb": 24,
+   "hour": 11800,
+   "month": 8614000
   },
   {
    "code": "compute-2",
@@ -512,8 +548,10 @@
    "family": "compute",
    "vcpus": 2,
    "shared_cpu": false,
-   "memory_gb": 4,
-   "disk_gb": 24
+   "memory_gb": 4.0,
+   "disk_gb": 24,
+   "hour": 21800,
+   "month": 15914000
   },
   {
    "code": "compute-4",
@@ -521,8 +559,10 @@
    "family": "compute",
    "vcpus": 4,
    "shared_cpu": false,
-   "memory_gb": 8,
-   "disk_gb": 24
+   "memory_gb": 8.0,
+   "disk_gb": 24,
+   "hour": 41700,
+   "month": 30441000
   },
   {
    "code": "compute-8",
@@ -530,8 +570,10 @@
    "family": "compute",
    "vcpus": 8,
    "shared_cpu": false,
-   "memory_gb": 16,
-   "disk_gb": 24
+   "memory_gb": 16.0,
+   "disk_gb": 24,
+   "hour": 81500,
+   "month": 59495000
   },
   {
    "code": "compute-16",
@@ -539,8 +581,10 @@
    "family": "compute",
    "vcpus": 16,
    "shared_cpu": false,
-   "memory_gb": 32,
-   "disk_gb": 24
+   "memory_gb": 32.0,
+   "disk_gb": 24,
+   "hour": 161100,
+   "month": 117603000
   },
   {
    "code": "compute-32",
@@ -548,8 +592,10 @@
    "family": "compute",
    "vcpus": 32,
    "shared_cpu": false,
-   "memory_gb": 64,
-   "disk_gb": 24
+   "memory_gb": 64.0,
+   "disk_gb": 24,
+   "hour": 320300,
+   "month": 233819000
   },
   {
    "code": "compute-48",
@@ -557,8 +603,10 @@
    "family": "compute",
    "vcpus": 48,
    "shared_cpu": false,
-   "memory_gb": 96,
-   "disk_gb": 24
+   "memory_gb": 96.0,
+   "disk_gb": 24,
+   "hour": 479500,
+   "month": 350035000
   },
   {
    "code": "compute-64",
@@ -566,8 +614,10 @@
    "family": "compute",
    "vcpus": 64,
    "shared_cpu": false,
-   "memory_gb": 128,
-   "disk_gb": 24
+   "memory_gb": 128.0,
+   "disk_gb": 24,
+   "hour": 638600,
+   "month": 466178000
   },
   {
    "code": "compute-96",
@@ -575,8 +625,10 @@
    "family": "compute",
    "vcpus": 96,
    "shared_cpu": false,
-   "memory_gb": 192,
-   "disk_gb": 24
+   "memory_gb": 192.0,
+   "disk_gb": 24,
+   "hour": 957000,
+   "month": 698610000
   },
   {
    "code": "compute-192",
@@ -584,8 +636,10 @@
    "family": "compute",
    "vcpus": 192,
    "shared_cpu": false,
-   "memory_gb": 384,
-   "disk_gb": 24
+   "memory_gb": 384.0,
+   "disk_gb": 24,
+   "hour": 1912200,
+   "month": 1395906000
   },
   {
    "code": "memory-1",
@@ -593,8 +647,10 @@
    "family": "memory",
    "vcpus": 1,
    "shared_cpu": false,
-   "memory_gb": 8,
-   "disk_gb": 24
+   "memory_gb": 8.0,
+   "disk_gb": 24,
+   "hour": 17300,
+   "month": 12629000
   },
   {
    "code": "memory-2",
@@ -602,8 +658,10 @@
    "family": "memory",
    "vcpus": 2,
    "shared_cpu": false,
-   "memory_gb": 16,
-   "disk_gb": 24
+   "memory_gb": 16.0,
+   "disk_gb": 24,
+   "hour": 32700,
+   "month": 23871000
   },
   {
    "code": "memory-4",
@@ -611,8 +669,10 @@
    "family": "memory",
    "vcpus": 4,
    "shared_cpu": false,
-   "memory_gb": 32,
-   "disk_gb": 24
+   "memory_gb": 32.0,
+   "disk_gb": 24,
+   "hour": 63400,
+   "month": 46282000
   },
   {
    "code": "memory-8",
@@ -620,8 +680,10 @@
    "family": "memory",
    "vcpus": 8,
    "shared_cpu": false,
-   "memory_gb": 64,
-   "disk_gb": 24
+   "memory_gb": 64.0,
+   "disk_gb": 24,
+   "hour": 124900,
+   "month": 91177000
   },
   {
    "code": "memory-16",
@@ -629,8 +691,10 @@
    "family": "memory",
    "vcpus": 16,
    "shared_cpu": false,
-   "memory_gb": 128,
-   "disk_gb": 24
+   "memory_gb": 128.0,
+   "disk_gb": 24,
+   "hour": 248000,
+   "month": 181040000
   },
   {
    "code": "memory-32",
@@ -638,8 +702,10 @@
    "family": "memory",
    "vcpus": 32,
    "shared_cpu": false,
-   "memory_gb": 256,
-   "disk_gb": 24
+   "memory_gb": 256.0,
+   "disk_gb": 24,
+   "hour": 494100,
+   "month": 360693000
   },
   {
    "code": "memory-48",
@@ -647,8 +713,10 @@
    "family": "memory",
    "vcpus": 48,
    "shared_cpu": false,
-   "memory_gb": 384,
-   "disk_gb": 24
+   "memory_gb": 384.0,
+   "disk_gb": 24,
+   "hour": 740200,
+   "month": 540346000
   },
   {
    "code": "memory-64",
@@ -656,8 +724,10 @@
    "family": "memory",
    "vcpus": 64,
    "shared_cpu": false,
-   "memory_gb": 512,
-   "disk_gb": 24
+   "memory_gb": 512.0,
+   "disk_gb": 24,
+   "hour": 986300,
+   "month": 719999000
   },
   {
    "code": "memory-96",
@@ -665,8 +735,10 @@
    "family": "memory",
    "vcpus": 96,
    "shared_cpu": false,
-   "memory_gb": 768,
-   "disk_gb": 24
+   "memory_gb": 768.0,
+   "disk_gb": 24,
+   "hour": 1478500,
+   "month": 1079305000
   },
   {
    "code": "memory-192",
@@ -674,8 +746,10 @@
    "family": "memory",
    "vcpus": 192,
    "shared_cpu": false,
-   "memory_gb": 1536,
-   "disk_gb": 24
+   "memory_gb": 1536.0,
+   "disk_gb": 24,
+   "hour": 2955100,
+   "month": 2157223000
   },
   {
    "code": "memory-max-1",
@@ -683,8 +757,10 @@
    "family": "memory-max",
    "vcpus": 1,
    "shared_cpu": false,
-   "memory_gb": 16,
-   "disk_gb": 24
+   "memory_gb": 16.0,
+   "disk_gb": 24,
+   "hour": 29200,
+   "month": 21316000
   },
   {
    "code": "memory-max-2",
@@ -692,8 +768,10 @@
    "family": "memory-max",
    "vcpus": 2,
    "shared_cpu": false,
-   "memory_gb": 32,
-   "disk_gb": 24
+   "memory_gb": 32.0,
+   "disk_gb": 24,
+   "hour": 56500,
+   "month": 41245000
   },
   {
    "code": "memory-max-4",
@@ -701,8 +779,10 @@
    "family": "memory-max",
    "vcpus": 4,
    "shared_cpu": false,
-   "memory_gb": 64,
-   "disk_gb": 24
+   "memory_gb": 64.0,
+   "disk_gb": 24,
+   "hour": 111100,
+   "month": 81103000
   },
   {
    "code": "memory-max-8",
@@ -710,8 +790,10 @@
    "family": "memory-max",
    "vcpus": 8,
    "shared_cpu": false,
-   "memory_gb": 128,
-   "disk_gb": 24
+   "memory_gb": 128.0,
+   "disk_gb": 24,
+   "hour": 220300,
+   "month": 160819000
   },
   {
    "code": "memory-max-16",
@@ -719,8 +801,10 @@
    "family": "memory-max",
    "vcpus": 16,
    "shared_cpu": false,
-   "memory_gb": 256,
-   "disk_gb": 24
+   "memory_gb": 256.0,
+   "disk_gb": 24,
+   "hour": 438700,
+   "month": 320251000
   },
   {
    "code": "memory-max-32",
@@ -728,8 +812,10 @@
    "family": "memory-max",
    "vcpus": 32,
    "shared_cpu": false,
-   "memory_gb": 512,
-   "disk_gb": 24
+   "memory_gb": 512.0,
+   "disk_gb": 24,
+   "hour": 875500,
+   "month": 639115000
   },
   {
    "code": "memory-max-48",
@@ -737,8 +823,10 @@
    "family": "memory-max",
    "vcpus": 48,
    "shared_cpu": false,
-   "memory_gb": 768,
-   "disk_gb": 24
+   "memory_gb": 768.0,
+   "disk_gb": 24,
+   "hour": 1312300,
+   "month": 957979000
   },
   {
    "code": "memory-max-64",
@@ -746,8 +834,10 @@
    "family": "memory-max",
    "vcpus": 64,
    "shared_cpu": false,
-   "memory_gb": 1024,
-   "disk_gb": 24
+   "memory_gb": 1024.0,
+   "disk_gb": 24,
+   "hour": 1749100,
+   "month": 1276843000
   },
   {
    "code": "memory-max-96",
@@ -755,8 +845,10 @@
    "family": "memory-max",
    "vcpus": 96,
    "shared_cpu": false,
-   "memory_gb": 1536,
-   "disk_gb": 24
+   "memory_gb": 1536.0,
+   "disk_gb": 24,
+   "hour": 2622700,
+   "month": 1914571000
   },
   {
    "code": "memory-max-192",
@@ -764,8 +856,10 @@
    "family": "memory-max",
    "vcpus": 192,
    "shared_cpu": false,
-   "memory_gb": 3072,
-   "disk_gb": 24
+   "memory_gb": 3072.0,
+   "disk_gb": 24,
+   "hour": 5243500,
+   "month": 3827755000
   }
  ],
  "regions": [
@@ -776,13 +870,13 @@
    "open": true,
    "disk_gb_month": 20534,
    "hours": {
-    "everyday-512mb": 1300,
-    "everyday-1gb": 3600,
-    "everyday-2gb": 5700,
-    "base": 10000,
-    "plus": 18600,
-    "pro": 35800,
-    "max": 70100,
+    "everyday-512mb": 1000,
+    "everyday-1gb": 1800,
+    "everyday-2gb": 2800,
+    "base": 9700,
+    "plus": 19000,
+    "pro": 37800,
+    "max": 75200,
     "balanced-1": 13600,
     "balanced-2": 25200,
     "balanced-4": 48600,
@@ -832,13 +926,13 @@
    "open": false,
    "disk_gb_month": 21659,
    "hours": {
-    "everyday-512mb": 1400,
-    "everyday-1gb": 3600,
-    "everyday-2gb": 5800,
-    "base": 10200,
-    "plus": 19000,
-    "pro": 36500,
-    "max": 71600,
+    "everyday-512mb": 1100,
+    "everyday-1gb": 1800,
+    "everyday-2gb": 2800,
+    "base": 9900,
+    "plus": 19500,
+    "pro": 38600,
+    "max": 76900,
     "balanced-1": 14000,
     "balanced-2": 26100,
     "balanced-4": 50400,
@@ -878,13 +972,13 @@
    "open": false,
    "disk_gb_month": 21659,
    "hours": {
-    "everyday-512mb": 1400,
-    "everyday-1gb": 3600,
-    "everyday-2gb": 5800,
-    "base": 10200,
-    "plus": 19000,
-    "pro": 36500,
-    "max": 71600,
+    "everyday-512mb": 1100,
+    "everyday-1gb": 1800,
+    "everyday-2gb": 2800,
+    "base": 9900,
+    "plus": 19500,
+    "pro": 38600,
+    "max": 76900,
     "balanced-1": 14100,
     "balanced-2": 26400,
     "balanced-4": 50800,
@@ -924,13 +1018,13 @@
    "open": false,
    "disk_gb_month": 22213,
    "hours": {
-    "everyday-512mb": 1400,
-    "everyday-1gb": 3700,
-    "everyday-2gb": 5900,
-    "base": 10400,
-    "plus": 19400,
-    "pro": 37300,
-    "max": 73100,
+    "everyday-512mb": 1100,
+    "everyday-1gb": 1900,
+    "everyday-2gb": 2900,
+    "base": 10100,
+    "plus": 19900,
+    "pro": 39400,
+    "max": 78500,
     "balanced-1": 14500,
     "balanced-2": 27000,
     "balanced-4": 52100,
@@ -980,13 +1074,13 @@
    "open": false,
    "disk_gb_month": 19512,
    "hours": {
-    "everyday-512mb": 1300,
-    "everyday-1gb": 3400,
-    "everyday-2gb": 5400,
-    "base": 9500,
-    "plus": 17500,
-    "pro": 33500,
-    "max": 65600,
+    "everyday-512mb": 1000,
+    "everyday-1gb": 1700,
+    "everyday-2gb": 2800,
+    "base": 9000,
+    "plus": 17800,
+    "pro": 35300,
+    "max": 70300,
     "balanced-1": 13000,
     "balanced-2": 24100,
     "balanced-4": 46400,
@@ -1036,13 +1130,13 @@
    "open": false,
    "disk_gb_month": 24433,
    "hours": {
-    "everyday-512mb": 1600,
-    "everyday-1gb": 4000,
-    "everyday-2gb": 6500,
-    "base": 11600,
-    "plus": 21700,
-    "pro": 42000,
-    "max": 82500,
+    "everyday-512mb": 1200,
+    "everyday-1gb": 1900,
+    "everyday-2gb": 3200,
+    "base": 11400,
+    "plus": 21000,
+    "pro": 40200,
+    "max": 78600,
     "balanced-1": 15900,
     "balanced-2": 29700,
     "balanced-4": 57400,
@@ -1082,13 +1176,13 @@
    "open": false,
    "disk_gb_month": 18673,
    "hours": {
-    "everyday-512mb": 1200,
-    "everyday-1gb": 3400,
-    "everyday-2gb": 5300,
-    "base": 9300,
-    "plus": 17100,
-    "pro": 32800,
-    "max": 64100,
+    "everyday-512mb": 900,
+    "everyday-1gb": 1600,
+    "everyday-2gb": 2800,
+    "base": 8800,
+    "plus": 17400,
+    "pro": 34500,
+    "max": 68700,
     "balanced-1": 12300,
     "balanced-2": 22800,
     "balanced-4": 43700,
@@ -1138,13 +1232,13 @@
    "open": false,
    "disk_gb_month": 18673,
    "hours": {
-    "everyday-512mb": 1200,
-    "everyday-1gb": 3400,
-    "everyday-2gb": 5300,
-    "base": 9300,
-    "plus": 17100,
-    "pro": 32800,
-    "max": 64100,
+    "everyday-512mb": 900,
+    "everyday-1gb": 1600,
+    "everyday-2gb": 2800,
+    "base": 8800,
+    "plus": 17400,
+    "pro": 34500,
+    "max": 68700,
     "balanced-1": 12300,
     "balanced-2": 22800,
     "balanced-4": 43700,
@@ -1194,13 +1288,13 @@
    "open": false,
    "disk_gb_month": 18673,
    "hours": {
-    "everyday-512mb": 1200,
-    "everyday-1gb": 3400,
-    "everyday-2gb": 5300,
-    "base": 9300,
-    "plus": 17100,
-    "pro": 32800,
-    "max": 64100,
+    "everyday-512mb": 900,
+    "everyday-1gb": 1600,
+    "everyday-2gb": 2800,
+    "base": 8800,
+    "plus": 17400,
+    "pro": 34500,
+    "max": 68700,
     "balanced-1": 12300,
     "balanced-2": 22800,
     "balanced-4": 43700,
@@ -1250,13 +1344,13 @@
    "open": false,
    "disk_gb_month": 20534,
    "hours": {
-    "everyday-512mb": 1300,
-    "everyday-1gb": 3600,
-    "everyday-2gb": 5700,
-    "base": 10000,
-    "plus": 18600,
-    "pro": 35800,
-    "max": 70100,
+    "everyday-512mb": 1000,
+    "everyday-1gb": 1800,
+    "everyday-2gb": 2800,
+    "base": 9700,
+    "plus": 19000,
+    "pro": 37800,
+    "max": 75200,
     "balanced-1": 13600,
     "balanced-2": 25200,
     "balanced-4": 48600,
@@ -1296,13 +1390,13 @@
    "open": false,
    "disk_gb_month": 35470,
    "hours": {
-    "everyday-512mb": 2000,
-    "everyday-1gb": 4700,
-    "everyday-2gb": 7900,
-    "base": 14100,
-    "plus": 26600,
-    "pro": 51600,
-    "max": 101700,
+    "everyday-512mb": 1500,
+    "everyday-1gb": 2200,
+    "everyday-2gb": 4000,
+    "base": 11500,
+    "plus": 21000,
+    "pro": 40200,
+    "max": 78600,
     "balanced-1": 19100,
     "balanced-2": 35800,
     "balanced-4": 69100,
@@ -1342,13 +1436,13 @@
    "open": false,
    "disk_gb_month": 21286,
    "hours": {
-    "everyday-512mb": 900,
-    "everyday-1gb": 2800,
-    "everyday-2gb": 4100,
-    "base": 6700,
-    "plus": 11900,
-    "pro": 22400,
-    "max": 43300,
+    "everyday-512mb": 700,
+    "everyday-1gb": 1200,
+    "everyday-2gb": 2200,
+    "base": 6000,
+    "plus": 11700,
+    "pro": 23100,
+    "max": 45900,
     "balanced-1": 9400,
     "balanced-2": 16900,
     "balanced-4": 31900,
@@ -1388,13 +1482,13 @@
    "open": false,
    "disk_gb_month": 22403,
    "hours": {
-    "everyday-512mb": 1500,
-    "everyday-1gb": 3900,
-    "everyday-2gb": 6400,
-    "base": 11400,
-    "plus": 21200,
-    "pro": 41000,
-    "max": 80600,
+    "everyday-512mb": 1200,
+    "everyday-1gb": 1900,
+    "everyday-2gb": 3200,
+    "base": 11100,
+    "plus": 21000,
+    "pro": 40200,
+    "max": 78600,
     "balanced-1": 15000,
     "balanced-2": 28100,
     "balanced-4": 54300,
@@ -1434,13 +1528,13 @@
    "open": false,
    "disk_gb_month": 22403,
    "hours": {
-    "everyday-512mb": 1600,
-    "everyday-1gb": 4000,
-    "everyday-2gb": 6500,
-    "base": 11500,
-    "plus": 21600,
-    "pro": 41800,
-    "max": 82100,
+    "everyday-512mb": 1200,
+    "everyday-1gb": 1900,
+    "everyday-2gb": 3200,
+    "base": 11300,
+    "plus": 21000,
+    "pro": 40200,
+    "max": 78600,
     "balanced-1": 15500,
     "balanced-2": 29000,
     "balanced-4": 56100,
@@ -1480,56 +1574,88 @@
    "label": "API requests",
    "unit": "requests",
    "per": 1000000,
-   "price": 0
+   "price": 0,
+   "free": 0.0,
+   "gauge": false,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "bandwidth",
    "label": "Traffic",
    "unit": "GB",
    "per": 1,
-   "price": 14000
+   "price": 14000,
+   "free": 5.0,
+   "gauge": false,
+   "always": true,
+   "opt_in": false
   },
   {
    "key": "database",
    "label": "Database",
    "unit": "GB-month",
    "per": 1,
-   "price": 0
+   "price": 0,
+   "free": 0.5,
+   "gauge": true,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "files",
    "label": "File storage",
    "unit": "GB-month",
    "per": 1,
-   "price": 6000
+   "price": 6000,
+   "free": 1.0,
+   "gauge": true,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "users",
    "label": "Monthly active users",
    "unit": "users",
    "per": 1,
-   "price": 500
+   "price": 500,
+   "free": 10000.0,
+   "gauge": false,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "emails",
    "label": "Emails through Pawabase",
    "unit": "emails",
    "per": 1,
-   "price": 0
+   "price": 0,
+   "free": 20.0,
+   "gauge": false,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "realtime_messages",
    "label": "Realtime messages",
    "unit": "messages",
    "per": 1000000,
-   "price": 350000
+   "price": 350000,
+   "free": 200000.0,
+   "gauge": false,
+   "always": false,
+   "opt_in": false
   },
   {
    "key": "builder_extra",
    "label": "Extra Pawa messages",
    "unit": "messages",
    "per": 1,
-   "price": 5000
+   "price": 5000,
+   "free": 0.0,
+   "gauge": false,
+   "always": false,
+   "opt_in": true
   }
  ]
 }
