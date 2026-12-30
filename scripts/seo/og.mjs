@@ -1,6 +1,6 @@
 /**
- * The share images, 1200 x 630 (what Facebook, LinkedIn, X, Slack, Discord, WhatsApp and iMessage use): one per page, with the
- * page's headline and its own picture (cards.tsx), and the blog posts' covers.
+ * The share images, 1200 x 630 (what Facebook, LinkedIn, X, Slack, Discord, WhatsApp and iMessage use): one per page and blog post, with its
+ * headline and the parts of Pawabase it is about (cards.tsx).
  *
  *   node scripts/seo/og.mjs
  *
@@ -29,9 +29,8 @@ try {
   mkdirSync(`${ROOT}/public/og`, { recursive: true });
   for (const [name, card] of Object.entries(CARDS)) shot(card, `${ROOT}/public/og/${name}.png`);
   copyFileSync(`${ROOT}/public/og/home.png`, `${ROOT}/public/og.png`);
-  // a post's cover is also its share image; postbuild.mjs picks it up by the post's address
+  // the posts' share images; postbuild.mjs picks each up by the post's address. The covers inside the blog are left as they are
   for (const [folder, card] of Object.entries(COVERS)) {
-    shot(card, `${ROOT}/content/blog/2026/${folder}/assets/cover.webp`);
     shot(card, `${ROOT}/public/og/post-${folder.replace(/^\d\d-\d\d-/, "")}.png`);
   }
 } finally {
