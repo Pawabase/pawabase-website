@@ -19,7 +19,7 @@ export async function withImages(use) {
       const page = join(work, "card.html");
       mkdirSync(dirname(out), { recursive: true });
       writeFileSync(page, html);
-      execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, "--virtual-time-budget=2000", `--screenshot=${out}`, `file://${page}`], { stdio: "ignore", timeout: 60_000 });
+      execFileSync(CHROME, ["--headless=new", ...(process.env.CI ? ["--no-sandbox"] : []), "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, "--virtual-time-budget=2000", `--screenshot=${out}`, `file://${page}`], { stdio: "ignore", timeout: 60_000 });
     };
     return await use(cards, shot);
   } finally {

@@ -1,6 +1,6 @@
 import { Blocks, Command, Picture } from "@/components/releases/parts";
 import { SitePage } from "@/components/site/SitePage";
-import { anchor, introOf, longDay, onGithub, RELEASES, type Release } from "@/lib/releases";
+import { anchor, introOf, longDay, onGithub, useReleases, type Release } from "@/lib/releases";
 
 /*
  * One release, whole: its picture, every feature with its own, and how to get it. The sections are listed beside the text, and the
@@ -10,8 +10,10 @@ import { anchor, introOf, longDay, onGithub, RELEASES, type Release } from "@/li
 const WRAP = "relative mx-auto w-[1320px] max-w-[calc(100%-32px)] px-[56px] max-lg:px-5";
 const H2 = "m-0 scroll-mt-24 text-[25px] font-medium leading-[1.2] tracking-[-0.022em] text-(--ink) max-lg:text-[21px]";
 
-export function ReleasePage({ release: r }: { release: Release }) {
-  const i = RELEASES.findIndex((x) => x.version === r.version), newer = RELEASES[i - 1], older = RELEASES[i + 1];
+export function ReleasePage({ release }: { release: Release }) {
+  const { releases } = useReleases(), i = releases.findIndex((x) => x.version === release.version);
+  // the notes as they are on GitHub now, once it has answered
+  const r = releases[i] ?? release, newer = releases[i - 1], older = releases[i + 1];
   const sections = r.sections.filter((s) => s.heading), [major, minor] = r.version.split(".").map(Number);
   const core = major > 2 || (major === 2 && minor >= 2);
   const listed = [...sections.map((s) => s.heading!), "Get it"];
@@ -30,13 +32,13 @@ export function ReleasePage({ release: r }: { release: Release }) {
         <article className="min-w-0">
           <p className="m-0 text-[15px] text-(--soft)"><a href="/changelog" className="text-(--soft) lg:hidden">Changelog</a><span className="lg:hidden"> / </span>Pawabase {r.version}, <time dateTime={r.date}>{longDay(r.date)}</time></p>
           <h1 className="m-0 mt-4 max-w-[820px] text-[46px] font-medium leading-[1.06] tracking-[-0.032em] text-(--ink) max-lg:text-[30px]">{r.title}</h1>
-          <Picture art={r.art} given={r.given} className="mt-10 aspect-[2/1] max-lg:mt-7 max-lg:aspect-[3/2]" />
+          <Picture shown={r.cover} className="mt-10 aspect-[2/1] max-lg:mt-7 max-lg:aspect-[3/2]" />
           <div className="mt-10 max-w-[720px]"><Blocks blocks={introOf(r)} /></div>
 
           {sections.map((s) => (
             <section key={s.heading} className="mt-16 max-lg:mt-12" aria-labelledby={anchor(s.heading!)}>
               <h2 id={anchor(s.heading!)} className={H2}>{s.heading}</h2>
-              {s.picture && <Picture art={s.picture.art} given={s.picture.given} className="mt-6 aspect-[2/1] max-lg:aspect-[3/2]" />}
+              {s.picture && <Picture shown={s.picture} className="mt-6 aspect-[2/1] max-lg:aspect-[3/2]" />}
               <div className="mt-5 max-w-[720px]"><Blocks blocks={s.blocks} /></div>
             </section>
           ))}

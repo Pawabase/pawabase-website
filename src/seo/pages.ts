@@ -1,5 +1,6 @@
 import blog from "../content/blog.json" with { type: "json" };
 import notes from "../content/release-names.json" with { type: "json" };
+import { clip } from "../lib/release-notes.ts";
 import { absolute } from "./site.ts";
 
 /**
@@ -106,7 +107,10 @@ const postPage = (post: BlogPost): Page => ({
   },
 });
 
-// ── the changelog, from src/content/releases.json (scripts/releases/collect.mjs) ──
+// ── the changelog, from the releases on GitHub (scripts/releases/collect.mjs) ──
+
+/** The build copies it from the release (scripts/seo/postbuild.mjs). */
+const releaseCard = (r: { version: string; share: string | null }) => (r.share ? { image: `/og/releases/${r.version}.jpg` } : {});
 
 const releasePages: Page[] = [
   {
@@ -119,20 +123,20 @@ const releasePages: Page[] = [
     route: "src/routes/changelog/index.tsx",
     priority: 0.6,
     changefreq: "weekly",
-    image: `/releases/${notes.releases[0]!.tag}/share.jpg`,
+    ...releaseCard(notes.releases[0]!),
     modified: notes.releases[0]!.date,
   },
   ...notes.releases.map((r): Page => ({
     path: `/changelog/${r.version}`,
-    title: `Pawabase ${r.version}: ${r.title}`,
-    description: `What is new in Pawabase ${r.version}, released on ${r.date}. ${r.summary}`,
+    title: clip(`Pawabase ${r.version}: ${r.title}`, 65),
+    description: clip(`What is new in Pawabase ${r.version}, released on ${r.date}. ${r.summary}`, 165),
     kind: "release",
     name: `Pawabase ${r.version}`,
-    source: `content/releases/${r.version}.md`,
+    source: "src/pages/changelog/Release.tsx",
     route: "src/routes/changelog/$version.tsx",
     priority: 0.3,
     changefreq: "yearly",
-    image: `/releases/${r.tag}/share.jpg`,
+    ...releaseCard(r),
     modified: r.date,
   })),
 ];

@@ -1,92 +1,60 @@
 /**
- * The release notes, read from content/releases. One source for the changelog page, the notes on GitHub and their pictures.
+ * Reads the releases from GitHub and puts them where the pages find them. Runs before a build and before development.
  *
- *   content/releases/<version>.md   a release of Pawabase: YAML at the top, then Markdown
- *   content/releases/1.x.yaml       the releases before 2.0, when every part had a version of its own
- *
- * At the top of a release: version, date, title, summary, art (a picture's name, see src/components/releases/art.tsx) and, for the
- * pictures that show two versions or addresses, from and to. In the text, `![what it shows](art:name)` right under a `##` heading is
- * that feature's picture; `art:updates?from=1&to=2` hands it its words.
- *
- * Say `security: true` when it fixes a security problem and `breaking: true` when it changes stored data in a way the version before cannot
- * read: Pawabase Cloud decides from these what it installs by itself.
- *
- * Writes src/content/releases.json, which the page imports.
+ * Writes src/content/releases.json and src/content/release-names.json (only names and dates, for the page registry every page loads). They
+ * are not in git: GitHub is where release notes live. When GitHub does not answer, the last copy is used: the one on this computer, or the
+ * one the site itself serves at /releases.json.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
 
-import { parse } from "yaml";
-
+import { readGithub, REPO } from "../../src/lib/release-notes.ts";
+import { absolute } from "../../src/seo/site.ts";
 import { ROOT } from "../seo/lib.mjs";
 
-export const CONTENT = join(ROOT, "content/releases");
 export const OUTPUT = join(ROOT, "src/content/releases.json");
-/** Only the names and dates, for the page registry that every page of the site loads. */
 const NAMES = join(ROOT, "src/content/release-names.json");
-/** The parts of 1.x by the first half of their tag. */
-export const PARTS = { pawabase: "All-in-one", studio: "Studio", tablo: "Data API", idhub: "Sign-in", storage_api: "Files", realtime: "Realtime", functions: "Functions", flowrun: "Flows", mail: "Mail", logs: "Logs", gateway: "Gateway", control: "Control", deploy: "Servers" };
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
-const PICTURE = /^!\[([^\]]*)\]\(art:([a-z-]+)(?:\?([^)]*))?\)$/;
-
-/** Markdown as the few things a release note is made of: paragraphs, lists, code and a picture under a heading. */
-function sections(body) {
-  const out = [{ blocks: [] }];
-  for (const block of body.trim().split(/\n{2,}(?![ \t])/)) {
-    const now = out.at(-1), heading = block.match(/^## (.+)$/), picture = block.match(PICTURE), code = block.match(/^```\w*\n([\s\S]*?)\n```$/);
-    if (heading) out.push({ heading: heading[1].trim(), blocks: [] });
-    else if (picture) now.picture = { alt: picture[1], art: picture[2], given: Object.fromEntries(new URLSearchParams(picture[3] ?? "")) };
-    else if (code) now.blocks.push({ code: code[1] });
-    else if (/^- /.test(block)) now.blocks.push({ list: block.split(/\n(?=- )/).map((l) => l.slice(2).replace(/\n\s*/g, " ")) });
-    else if (/^#/.test(block)) throw new Error(`only "## " headings are used: ${block.slice(0, 50)}`);
-    else if (block.trim()) now.blocks.push({ text: block.replace(/\n/g, " ") });
+/** Every release as GitHub has it. */
+export async function askGithub() {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const answer = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, { headers: { accept: "application/vnd.github+json", "user-agent": "pawabase-website", ...(token && { authorization: `Bearer ${token}` }) }, signal: AbortSignal.timeout(20_000) });
+    if (!answer.ok) throw new Error(`GitHub answered ${answer.status}`);
+    const some = await answer.json();
+    all.push(...some);
+    if (some.length < 100) return all;
   }
-  return out;
 }
 
-const day = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? ""));
-const newer = (a, b) => b.version.localeCompare(a.version, "en", { numeric: true });
-
-/** Everything, newest first, and what is wrong with it. */
-export function readReleases() {
-  const problems = [], releases = [];
-  const check = (name, r) => {
-    for (const k of ["title", "summary", "art"]) if (!r[k]) problems.push(`${name}: no ${k}`);
-    if (!/^\d{4}-\d\d-\d\d$/.test(r.date)) problems.push(`${name}: the date must look like 2026-12-31`);
-    if (/TODO/.test(JSON.stringify(r))) problems.push(`${name}: there is still a TODO in it`);
-  };
-  for (const file of readdirSync(CONTENT).filter((f) => /^\d+\.\d+\.\d+\.md$/.test(f))) {
-    const [, head, body] = readFileSync(join(CONTENT, file), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
-    if (!head) { problems.push(`${file}: it has no details at the top`); continue; }
-    try {
-      const { version, date, title, summary, art, from, to, security, breaking } = parse(head);
-      const r = { version: String(version), tag: String(version), date: day(date), title, summary, art, ...(security && { security: true }), ...(breaking && { breaking: true }), given: { from: from && String(from), to: String(to ?? version) }, sections: sections(body) };
-      if (`${r.version}.md` !== file) problems.push(`${file}: the version inside it is ${r.version}`);
-      check(file, r);
-      releases.push(r);
-    } catch (error) { problems.push(`${file}: ${error.message}`); }
-  }
-  releases.sort(newer);
-  const old = join(CONTENT, "1.x.yaml");
-  const parts = (existsSync(old) ? parse(readFileSync(old, "utf8")) : []).map((r) => {
-    const [part, version] = r.tag.split("-v");
-    const all = { ...r, part, name: PARTS[part] ?? part, version, date: day(r.date), items: r.items ?? [], given: { to: version } };
-    check(r.tag, all);
-    return all;
-  });
-  return { releases, parts, problems };
+async function lastCopy(why) {
+  if (existsSync(OUTPUT)) { console.warn(`releases: ${why}; using the copy from before`); return JSON.parse(readFileSync(OUTPUT, "utf8")); }
+  const answer = await fetch(absolute("/releases.json"), { signal: AbortSignal.timeout(20_000) });
+  if (!answer.ok) throw new Error(`releases: ${why}, and ${absolute("/releases.json")} answered ${answer.status}`);
+  console.warn(`releases: ${why}; using the copy on ${absolute("/")}`);
+  return answer.json();
 }
 
-/** Writes the index and returns what is wrong; with something wrong it writes nothing. */
-export function writeReleases() {
-  const { releases, parts, problems } = readReleases();
-  if (problems.length) return problems;
-  const names = releases.map(({ version, tag, date, title, summary }) => ({ version, tag, date, title, summary }));
-  for (const [file, data] of [[OUTPUT, { releases, parts: parts.map(({ tag, date, title, name, version }) => ({ tag, date, title, name, version })) }], [NAMES, { releases: names }]]) {
-    const text = `${JSON.stringify(data, null, 1)}\n`;
-    if (existsSync(file) && readFileSync(file, "utf8") === text) continue;
+export async function writeReleases() {
+  let found;
+  for (let again = 0; again < 3 && !found; again++) {
+    try { found = readGithub(await askGithub()); } catch (error) {
+      if (again === 2) found = await lastCopy(error.message);
+      else await new Promise((done) => setTimeout(done, 1500));
+    }
+  }
+  if (!found.releases.length) throw new Error("releases: GitHub has none");
+  const names = { releases: found.releases.map(({ version, tag, date, title, summary, share }) => ({ version, tag, date, title, summary, share: share ?? null })) };
+  for (const [file, data] of [[OUTPUT, found], [NAMES, names]]) {
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, text);
+    writeFileSync(file, `${JSON.stringify(data, null, 1)}\n`);
   }
-  return [];
+  return found;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { releases, parts } = await writeReleases();
+  console.log(`releases: ${releases.length} of Pawabase, ${parts.length} of its parts before 2.0; the newest is ${releases[0].version}`);
 }

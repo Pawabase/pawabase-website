@@ -1,18 +1,28 @@
-/** A release as the text GitHub shows: a cover, a picture for each feature, and how to get the version. */
+/** A release as the text GitHub shows: a cover, a picture for each feature, and how to get the version. src/lib/release-notes.ts reads it back. */
+import { REPO } from "../../src/lib/release-notes.ts";
 import { absolute } from "../../src/seo/site.ts";
 
-export const REPO = "Pawabase/pawabase";
+export { REPO };
 const page = (r) => absolute(r.part ? "/changelog" : `/changelog/${r.version}`);
-/** Where a release's pictures are, under public/ and on the site. */
-export const coverFile = (r) => `releases/${r.tag}/cover.webp`;
-export const featureFile = (r, section) => `releases/${r.tag}/${section.picture.art}.webp`;
-const image = (file, alt) => `<img width="1200" alt="${alt.replace(/"/g, "&quot;")}" src="${absolute(`/${file}`)}" />`;
+/** A release's pictures are files of the release itself. */
+export const COVER = "cover.webp", SHARE = "share.jpg";
+export const featureFile = (section) => `${section.picture.art}.webp`;
+export const picturesOf = (r) => [COVER, ...(r.part ? [] : [SHARE]), ...new Set((r.sections ?? []).filter((s) => s.picture).map(featureFile))];
+export const fileOf = (tag, name) => `https://github.com/${REPO}/releases/download/${tag}/${name}`;
+export const image = (tag, name, alt) => `<img width="1200" alt="${alt.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" src="${fileOf(tag, name)}" />`;
 
 export const releaseName = (r) => (r.part ? `${r.name} ${r.version}: ${r.title}` : `Pawabase ${r.version}: ${r.title}`);
 
+/** What the page needs to draw the pictures itself. Nobody sees it on GitHub. */
+export const hiddenLine = (hidden) => `<!-- pawabase ${JSON.stringify(hidden).replace(/>/g, "\\u003e")} -->`;
+const hiddenOf = (r) => {
+  const pictures = Object.fromEntries((r.sections ?? []).filter((s) => s.picture && Object.keys(s.picture.given).length).map((s) => [s.picture.art, s.picture.given]));
+  return { art: r.art, ...(r.given.from && { from: r.given.from }), ...(r.given.to !== r.version && { to: r.given.to }), summary: r.summary, ...(Object.keys(pictures).length && { pictures }) };
+};
+
 /** ``before`` is the tag of the release before it, for the link to every change. */
 export function githubNotes(r, before) {
-  const out = [`<a href="${page(r)}">${image(coverFile(r), releaseName(r))}</a>`];
+  const out = [`<a href="${page(r)}">${image(r.tag, COVER, releaseName(r))}</a>`];
   const compare = before && `[Every change since ${before}](https://github.com/${REPO}/compare/${before}...${r.tag})`;
   if (r.part) {
     out.push(r.summary);
@@ -26,20 +36,20 @@ export function githubNotes(r, before) {
   if (r.breaking) out.push("<!-- ### Breaking -->\n**This release changes what is stored. Make a backup before you update.**");
   for (const s of r.sections) {
     if (s.heading) out.push(`## ${s.heading}`);
-    if (s.picture) out.push(image(featureFile(r, s), s.picture.alt));
+    if (s.picture) out.push(image(r.tag, featureFile(s), s.picture.alt));
     for (const b of s.blocks) out.push(b.list ? b.list.map((l) => `- ${l}`).join("\n") : b.code ? `\`\`\`sh\n${b.code}\n\`\`\`` : b.text);
   }
-  out.push("## Get it", `\`\`\`sh\ndocker pull pawabase/pawabase:${r.version}\n\`\`\``);
-  if (hasCore(r.version)) out.push(`With a Postgres of your own, use \`pawabase/core:${r.version}\`.`);
-  out.push([`[Read it on pawabase.com](${page(r)})`, compare].filter(Boolean).join(" · "));
+  out.push(getIt(r.version), [`[Read it on pawabase.com](${page(r)})`, compare].filter(Boolean).join(" · "), hiddenLine(hiddenOf(r)));
   return `${out.join("\n\n")}\n`;
 }
 
-/** pawabase/core, the image without Postgres, exists since 2.3; it was also published for 2.2.0. */
-export const hasCore = (version) => { const [a, b] = version.split(".").map(Number); return a > 2 || (a === 2 && b >= 2); };
+/** The notes of a release nobody has written any for: a cover, and what CHANGELOG.md says. */
+export const plainNotes = (version, changes) => [
+  `<a href="${absolute(`/changelog/${version}`)}">${image(version, COVER, `Pawabase ${version}`)}</a>`,
+  changes || `Pawabase ${version} is out.`, getIt(version), `[Read it on pawabase.com](${absolute(`/changelog/${version}`)})`, hiddenLine({ art: "version" }),
+].join("\n\n") + "\n";
 
-/** The tag before each release: the older version of Pawabase, or of the same part. */
-export function tagBefore(r, { releases, parts }) {
-  const list = r.part ? parts.filter((p) => p.part === r.part).sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true })) : releases;
-  return list[list.findIndex((x) => x.tag === r.tag) + 1]?.tag;
-}
+const getIt = (version) => [`## Get it`, `\`\`\`sh\ndocker pull pawabase/pawabase:${version}\n\`\`\``, ...(hasCore(version) ? [`With a Postgres of your own, use \`pawabase/core:${version}\`.`] : [])].join("\n\n");
+
+/** pawabase/core, the image without Postgres, exists since 2.3; it was also published for 2.2.0. */
+const hasCore = (version) => { const [a, b] = version.split(".").map(Number); return a > 2 || (a === 2 && b >= 2); };

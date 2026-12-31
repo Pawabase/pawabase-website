@@ -1,15 +1,111 @@
 {
  "releases": [
   {
+   "version": "2.8.0",
+   "tag": "2.8.0",
+   "date": "2026-12-31",
+   "title": "Tables that stay right",
+   "summary": "Change your tables in Studio, with SQL or with a migration tool. Pawabase keeps up, and their rules stay with them.",
+   "cover": {
+    "alt": "Pawabase 2.8.0: Tables that stay right",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.8.0/cover.webp",
+    "art": "data",
+    "given": {
+     "to": "2.8.0"
+    }
+   },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.8.0/share.jpg",
+   "security": true,
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Change your tables wherever you like: in Studio, in the SQL editor, with `psql`, or with a migration tool. Pawabase sees the change by itself, and the rules you set stay with the right table."
+      }
+     ]
+    },
+    {
+     "heading": "Make a table with SQL and use it",
+     "blocks": [
+      {
+       "text": "A table made with SQL is in Studio and in the API by itself. Only secret keys can use it until you answer one question: who can use it?"
+      },
+      {
+       "text": "Changes made by other programs show up within a few seconds, on every server."
+      }
+     ],
+     "picture": {
+      "alt": "A table and its rows",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.8.0/studio.webp",
+      "art": "studio",
+      "given": {
+       "to": "2.8.0"
+      }
+     }
+    },
+    {
+     "heading": "Rules belong to the table, not its name",
+     "blocks": [
+      {
+       "text": "Before, if a table was dropped or renamed with SQL and a new one took the old name, the new table also took over the old rules. It could be open to people nobody had let in. Now the new table starts closed, and a renamed table keeps its rules."
+      }
+     ],
+     "picture": {
+      "alt": "Rules that decide who gets in",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.8.0/rules.webp",
+      "art": "rules",
+      "given": {
+       "to": "2.8.0"
+      }
+     }
+    },
+    {
+     "heading": "Rename a column, and everything follows",
+     "blocks": [
+      {
+       "text": "Rename a column with SQL and what names it is renamed too: rules, the owner, search, hidden and read-only fields, its description, and the policies only that table uses."
+      },
+      {
+       "text": "If a rule needs a column that is gone, it lets nobody in. Studio shows which rule it is and what it misses."
+      }
+     ],
+     "picture": {
+      "alt": "A list of things checked",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.8.0/checks.webp",
+      "art": "checks",
+      "given": {
+       "to": "2.8.0"
+      }
+     }
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "`GET /rest/v1/{table}` with a secret key now answers for a table made with SQL. It was a 404 until the table was put in the API. To keep one out, send `{\"exposed\": false}` to `PATCH /rest/v1/manage/tables/{table}`.",
+        "The published API reference leaves out tables nobody has said anything about yet."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "version": "2.7.0",
    "tag": "2.7.0",
    "date": "2026-12-31",
    "title": "Pawa, over any page",
    "summary": "Pawa opens beside what you are working on, knows what it is, and writes the code or the rule for you.",
-   "art": "pawa",
-   "given": {
-    "to": "2.7.0"
+   "cover": {
+    "alt": "Pawabase 2.7.0: Pawa, over any page",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.7.0/cover.webp",
+    "art": "pawa",
+    "given": {
+     "to": "2.7.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.7.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -59,11 +155,16 @@
    "date": "2026-12-31",
    "title": "Mail through Sendly, at its new address",
    "summary": "Sendly moved. This version sends your mail to the new address.",
-   "art": "address",
-   "given": {
-    "from": "api.sendlyai.com",
-    "to": "api.sendlyai.app"
+   "cover": {
+    "alt": "Pawabase 2.6.5: Mail through Sendly, at its new address",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.5/cover.webp",
+    "art": "address",
+    "given": {
+     "from": "api.sendlyai.com",
+     "to": "api.sendlyai.app"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.5/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -96,10 +197,15 @@
    "date": "2026-12-31",
    "title": "A test of update notices",
    "summary": "Nothing changes in how Pawabase works.",
-   "art": "version",
-   "given": {
-    "to": "2.6.4"
+   "cover": {
+    "alt": "Pawabase 2.6.4: A test of update notices",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.4/cover.webp",
+    "art": "version",
+    "given": {
+     "to": "2.6.4"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.4/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -116,10 +222,15 @@
    "date": "2026-12-31",
    "title": "A test of update notices",
    "summary": "Nothing changes in how Pawabase works.",
-   "art": "version",
-   "given": {
-    "to": "2.6.3"
+   "cover": {
+    "alt": "Pawabase 2.6.3: A test of update notices",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.3/cover.webp",
+    "art": "version",
+    "given": {
+     "to": "2.6.3"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.3/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -136,10 +247,15 @@
    "date": "2026-12-31",
    "title": "Know when there is something new",
    "summary": "The bell in Studio tells you about new versions, waiting security fixes and updates that did not work.",
-   "art": "notices",
-   "given": {
-    "to": "2.6.2"
+   "cover": {
+    "alt": "Pawabase 2.6.2: Know when there is something new",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.2/cover.webp",
+    "art": "notices",
+    "given": {
+     "to": "2.6.2"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.2/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -169,10 +285,15 @@
    "date": "2026-12-31",
    "title": "A test of updates",
    "summary": "Nothing changes in how Pawabase works.",
-   "art": "version",
-   "given": {
-    "to": "2.6.1"
+   "cover": {
+    "alt": "Pawabase 2.6.1: A test of updates",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.1/cover.webp",
+    "art": "version",
+    "given": {
+     "to": "2.6.1"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.1/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -189,11 +310,16 @@
    "date": "2026-12-31",
    "title": "Updates, the way you want them",
    "summary": "Choose what installs itself and how often, and move to a newer Postgres with one button.",
-   "art": "updates",
-   "given": {
-    "from": "2.5.0",
-    "to": "2.6.0"
+   "cover": {
+    "alt": "Pawabase 2.6.0: Updates, the way you want them",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.0/cover.webp",
+    "art": "updates",
+    "given": {
+     "from": "2.5.0",
+     "to": "2.6.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.6.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -214,8 +340,11 @@
      ],
      "picture": {
       "alt": "Four steps from security fixes to every version",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.0/choice.webp",
       "art": "choice",
-      "given": {}
+      "given": {
+       "to": "2.6.0"
+      }
      }
     },
     {
@@ -227,8 +356,11 @@
      ],
      "picture": {
       "alt": "Postgres 16, 17 and 18, with the data moving to the newest",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.6.0/postgres.webp",
       "art": "postgres",
-      "given": {}
+      "given": {
+       "to": "2.6.0"
+      }
      }
     }
    ]
@@ -239,10 +371,15 @@
    "date": "2026-12-31",
    "title": "A status page for every project",
    "summary": "Every project has a public page that says whether it is working.",
-   "art": "status",
-   "given": {
-    "to": "2.5.0"
+   "cover": {
+    "alt": "Pawabase 2.5.0: A status page for every project",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.5.0/cover.webp",
+    "art": "status",
+    "given": {
+     "to": "2.5.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.5.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -275,10 +412,15 @@
    "date": "2026-12-30",
    "title": "A new guide in Studio",
    "summary": "A picture for every step, from your first table to live updates.",
-   "art": "guide",
-   "given": {
-    "to": "2.4.0"
+   "cover": {
+    "alt": "Pawabase 2.4.0: A new guide in Studio",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.4.0/cover.webp",
+    "art": "guide",
+    "given": {
+     "to": "2.4.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.4.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -299,8 +441,11 @@
      ],
      "picture": {
       "alt": "Six parts of the program, one of them made again",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.4.0/parts.webp",
       "art": "parts",
-      "given": {}
+      "given": {
+       "to": "2.4.0"
+      }
      }
     }
    ]
@@ -311,10 +456,15 @@
    "date": "2026-12-29",
    "title": "One command, database included",
    "summary": "The Pawabase image now comes with Postgres inside. Bring your own if you prefer.",
-   "art": "inside",
-   "given": {
-    "to": "2.3.0"
+   "cover": {
+    "alt": "Pawabase 2.3.0: One command, database included",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.3.0/cover.webp",
+    "art": "inside",
+    "given": {
+     "to": "2.3.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.3.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -349,8 +499,11 @@
      ],
      "picture": {
       "alt": "Three files going into one function",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.3.0/folder.webp",
       "art": "folder",
-      "given": {}
+      "given": {
+       "to": "2.3.0"
+      }
      }
     }
    ]
@@ -361,10 +514,15 @@
    "date": "2026-12-29",
    "title": "Ready for companies",
    "summary": "Company sign-in, keys for services and AI agents, tools for personal data, and an import from Supabase.",
-   "art": "company",
-   "given": {
-    "to": "2.2.0"
+   "cover": {
+    "alt": "Pawabase 2.2.0: Ready for companies",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/cover.webp",
+    "art": "company",
+    "given": {
+     "to": "2.2.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -385,8 +543,11 @@
      ],
      "picture": {
       "alt": "Tables, rules, people and files crossing over",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/import.webp",
       "art": "import",
-      "given": {}
+      "given": {
+       "to": "2.2.0"
+      }
      }
     },
     {
@@ -401,8 +562,11 @@
      ],
      "picture": {
       "alt": "A company's sign-in giving three groups their roles",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/roles.webp",
       "art": "roles",
-      "given": {}
+      "given": {
+       "to": "2.2.0"
+      }
      }
     },
     {
@@ -417,8 +581,11 @@
      ],
      "picture": {
       "alt": "A machine with two keys, one for a service and one for a person",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/machines.webp",
       "art": "machines",
-      "given": {}
+      "given": {
+       "to": "2.2.0"
+      }
      }
     },
     {
@@ -433,8 +600,11 @@
      ],
      "picture": {
       "alt": "A gate that lets one request through and stops two",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/rules.webp",
       "art": "rules",
-      "given": {}
+      "given": {
+       "to": "2.2.0"
+      }
      }
     },
     {
@@ -446,8 +616,11 @@
      ],
      "picture": {
       "alt": "One person's card lifted out of a drawer",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.2.0/person.webp",
       "art": "person",
-      "given": {}
+      "given": {
+       "to": "2.2.0"
+      }
      }
     },
     {
@@ -490,10 +663,15 @@
    "date": "2026-12-28",
    "title": "Studio, in the dark",
    "summary": "Studio takes the look of pawabase.com, and is dark by default.",
-   "art": "studio",
-   "given": {
-    "to": "2.1.1"
+   "cover": {
+    "alt": "Pawabase 2.1.1: Studio, in the dark",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.1.1/cover.webp",
+    "art": "studio",
+    "given": {
+     "to": "2.1.1"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.1.1/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -510,10 +688,15 @@
    "date": "2026-12-27",
    "title": "See what your project uses",
    "summary": "Requests, traffic, realtime messages, active users and files, counted in one place.",
-   "art": "meter",
-   "given": {
-    "to": "2.1.0"
+   "cover": {
+    "alt": "Pawabase 2.1.0: See what your project uses",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.1.0/cover.webp",
+    "art": "meter",
+    "given": {
+     "to": "2.1.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.1.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -546,10 +729,15 @@
    "date": "2026-12-27",
    "title": "Open Studio from Pawabase Cloud",
    "summary": "Projects on Pawabase 2 open in Studio straight from your Cloud dashboard.",
-   "art": "studio",
-   "given": {
-    "to": "2.0.1"
+   "cover": {
+    "alt": "Pawabase 2.0.1: Open Studio from Pawabase Cloud",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.0.1/cover.webp",
+    "art": "studio",
+    "given": {
+     "to": "2.0.1"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.0.1/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -566,10 +754,15 @@
    "date": "2026-12-27",
    "title": "One program. That is all of it.",
    "summary": "Pawabase is rebuilt in Rust as a single program beside Postgres.",
-   "art": "one",
-   "given": {
-    "to": "2.0.0"
+   "cover": {
+    "alt": "Pawabase 2.0.0: One program. That is all of it.",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.0.0/cover.webp",
+    "art": "one",
+    "given": {
+     "to": "2.0.0"
+    }
    },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.0.0/share.jpg",
    "sections": [
     {
      "blocks": [
@@ -590,8 +783,11 @@
      ],
      "picture": {
       "alt": "A gate that lets one request through and stops two",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.0.0/rules.webp",
       "art": "rules",
-      "given": {}
+      "given": {
+       "to": "2.0.0"
+      }
      }
     },
     {
@@ -606,8 +802,11 @@
      ],
      "picture": {
       "alt": "Jobs going through your code and coming out finished",
+      "src": "https://github.com/Pawabase/pawabase/releases/download/2.0.0/work.webp",
       "art": "work",
-      "given": {}
+      "given": {
+       "to": "2.0.0"
+      }
      }
     },
     {
@@ -623,6 +822,27 @@
  ],
  "parts": [
   {
+   "tag": "control-v1.3.0",
+   "date": "2026-12-26",
+   "title": "Made for Functions",
+   "name": "Control",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "tablo-v1.3.0",
+   "date": "2026-12-26",
+   "title": "Errors that say why",
+   "name": "Data API",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "storage_api-v1.2.1",
+   "date": "2026-12-26",
+   "title": "Files, without flows",
+   "name": "Files",
+   "version": "1.2.1"
+  },
+  {
    "tag": "functions-v1.1.1",
    "date": "2026-12-26",
    "title": "Functions on arm64",
@@ -637,18 +857,11 @@
    "version": "1.1.0"
   },
   {
-   "tag": "studio-v1.5.0",
+   "tag": "gateway-v1.2.0",
    "date": "2026-12-26",
-   "title": "An editor for your functions",
-   "name": "Studio",
-   "version": "1.5.0"
-  },
-  {
-   "tag": "control-v1.3.0",
-   "date": "2026-12-26",
-   "title": "Made for Functions",
-   "name": "Control",
-   "version": "1.3.0"
+   "title": "Two new doors",
+   "name": "Gateway",
+   "version": "1.2.0"
   },
   {
    "tag": "logs-v1.2.1",
@@ -658,17 +871,17 @@
    "version": "1.2.1"
   },
   {
-   "tag": "gateway-v1.2.0",
-   "date": "2026-12-26",
-   "title": "Two new doors",
-   "name": "Gateway",
-   "version": "1.2.0"
-  },
-  {
    "tag": "mail-v1.2.0",
    "date": "2026-12-26",
    "title": "Mail, without flows",
    "name": "Mail",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "realtime-v1.2.0",
+   "date": "2026-12-26",
+   "title": "Live, without flows",
+   "name": "Realtime",
    "version": "1.2.0"
   },
   {
@@ -679,25 +892,11 @@
    "version": "1.5.0"
   },
   {
-   "tag": "realtime-v1.2.0",
+   "tag": "studio-v1.5.0",
    "date": "2026-12-26",
-   "title": "Live, without flows",
-   "name": "Realtime",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "storage_api-v1.2.1",
-   "date": "2026-12-26",
-   "title": "Files, without flows",
-   "name": "Files",
-   "version": "1.2.1"
-  },
-  {
-   "tag": "tablo-v1.3.0",
-   "date": "2026-12-26",
-   "title": "Errors that say why",
-   "name": "Data API",
-   "version": "1.3.0"
+   "title": "An editor for your functions",
+   "name": "Studio",
+   "version": "1.5.0"
   },
   {
    "tag": "pawabase-v1.5.0",
@@ -707,38 +906,10 @@
    "version": "1.5.0"
   },
   {
-   "tag": "idhub-v1.4.0",
-   "date": "2026-12-25",
-   "title": "No mail password on your server",
-   "name": "Sign-in",
-   "version": "1.4.0"
-  },
-  {
-   "tag": "deploy-v1.3.0",
-   "date": "2026-12-25",
-   "title": "Move a server to Postgres",
-   "name": "Servers",
-   "version": "1.3.0"
-  },
-  {
    "tag": "pawabase-v1.4.0",
    "date": "2026-12-25",
    "title": "From SQLite to Postgres",
    "name": "All-in-one",
-   "version": "1.4.0"
-  },
-  {
-   "tag": "tablo-v1.2.0",
-   "date": "2026-12-25",
-   "title": "Check before you move",
-   "name": "Data API",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "studio-v1.4.0",
-   "date": "2026-12-25",
-   "title": "Resize from Studio",
-   "name": "Studio",
    "version": "1.4.0"
   },
   {
@@ -749,18 +920,11 @@
    "version": "1.3.0"
   },
   {
-   "tag": "storage_api-v1.2.0",
+   "tag": "pawabase-v1.2.0",
    "date": "2026-12-25",
-   "title": "Stored files are counted",
-   "name": "Files",
+   "title": "Half the memory",
+   "name": "All-in-one",
    "version": "1.2.0"
-  },
-  {
-   "tag": "studio-v1.3.0",
-   "date": "2026-12-25",
-   "title": "Studio says what a plan includes",
-   "name": "Studio",
-   "version": "1.3.0"
   },
   {
    "tag": "control-v1.2.0",
@@ -770,59 +934,17 @@
    "version": "1.2.0"
   },
   {
-   "tag": "mail-v1.1.0",
+   "tag": "control-v1.1.0",
    "date": "2026-12-25",
-   "title": "Mail knows the plan",
-   "name": "Mail",
+   "title": "Less work for each request",
+   "name": "Control",
    "version": "1.1.0"
   },
   {
-   "tag": "flowrun-v1.2.0",
+   "tag": "tablo-v1.2.0",
    "date": "2026-12-25",
-   "title": "Flows know the plan",
-   "name": "Flows",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "idhub-v1.3.0",
-   "date": "2026-12-25",
-   "title": "Active users, counted",
-   "name": "Sign-in",
-   "version": "1.3.0"
-  },
-  {
-   "tag": "logs-v1.2.0",
-   "date": "2026-12-25",
-   "title": "Analytics that follow the plan",
-   "name": "Logs",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "deploy-v1.2.0",
-   "date": "2026-12-25",
-   "title": "Checked as a whole",
-   "name": "Servers",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "pawabase-v1.2.0",
-   "date": "2026-12-25",
-   "title": "Half the memory",
-   "name": "All-in-one",
-   "version": "1.2.0"
-  },
-  {
-   "tag": "flowrun-v1.1.0",
-   "date": "2026-12-25",
-   "title": "Flows that keep up",
-   "name": "Flows",
-   "version": "1.1.0"
-  },
-  {
-   "tag": "studio-v1.2.0",
-   "date": "2026-12-25",
-   "title": "Connect your coding agent",
-   "name": "Studio",
+   "title": "Check before you move",
+   "name": "Data API",
    "version": "1.2.0"
   },
   {
@@ -833,18 +955,11 @@
    "version": "1.1.0"
   },
   {
-   "tag": "control-v1.1.0",
+   "tag": "storage_api-v1.2.0",
    "date": "2026-12-25",
-   "title": "Less work for each request",
-   "name": "Control",
-   "version": "1.1.0"
-  },
-  {
-   "tag": "logs-v1.1.0",
-   "date": "2026-12-25",
-   "title": "Logs that stay small",
-   "name": "Logs",
-   "version": "1.1.0"
+   "title": "Stored files are counted",
+   "name": "Files",
+   "version": "1.2.0"
   },
   {
    "tag": "storage_api-v1.1.0",
@@ -854,10 +969,45 @@
    "version": "1.1.0"
   },
   {
-   "tag": "realtime-v1.1.0",
+   "tag": "flowrun-v1.2.0",
    "date": "2026-12-25",
-   "title": "See if messages arrive",
-   "name": "Realtime",
+   "title": "Flows know the plan",
+   "name": "Flows",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "flowrun-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Flows that keep up",
+   "name": "Flows",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "gateway-v1.1.0",
+   "date": "2026-12-25",
+   "title": "A way to the new Mail service",
+   "name": "Gateway",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "logs-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Analytics that follow the plan",
+   "name": "Logs",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "logs-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Logs that stay small",
+   "name": "Logs",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "mail-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Mail knows the plan",
+   "name": "Mail",
    "version": "1.1.0"
   },
   {
@@ -868,6 +1018,41 @@
    "version": "1.0.0"
   },
   {
+   "tag": "realtime-v1.1.0",
+   "date": "2026-12-25",
+   "title": "See if messages arrive",
+   "name": "Realtime",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "deploy-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Move a server to Postgres",
+   "name": "Servers",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "deploy-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Checked as a whole",
+   "name": "Servers",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "idhub-v1.4.0",
+   "date": "2026-12-25",
+   "title": "No mail password on your server",
+   "name": "Sign-in",
+   "version": "1.4.0"
+  },
+  {
+   "tag": "idhub-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Active users, counted",
+   "name": "Sign-in",
+   "version": "1.3.0"
+  },
+  {
    "tag": "idhub-v1.2.0",
    "date": "2026-12-25",
    "title": "Sign-in email that sends itself",
@@ -875,11 +1060,25 @@
    "version": "1.2.0"
   },
   {
-   "tag": "gateway-v1.1.0",
+   "tag": "studio-v1.4.0",
    "date": "2026-12-25",
-   "title": "A way to the new Mail service",
-   "name": "Gateway",
-   "version": "1.1.0"
+   "title": "Resize from Studio",
+   "name": "Studio",
+   "version": "1.4.0"
+  },
+  {
+   "tag": "studio-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Studio says what a plan includes",
+   "name": "Studio",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "studio-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Connect your coding agent",
+   "name": "Studio",
+   "version": "1.2.0"
   },
   {
    "tag": "pawabase-v1.1.1",
@@ -889,17 +1088,17 @@
    "version": "1.1.1"
   },
   {
-   "tag": "studio-v1.1.0",
-   "date": "2026-12-24",
-   "title": "A calmer Studio",
-   "name": "Studio",
-   "version": "1.1.0"
-  },
-  {
    "tag": "pawabase-v1.1.0",
    "date": "2026-12-24",
    "title": "One image, any size of server",
    "name": "All-in-one",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "deploy-v1.1.0",
+   "date": "2026-12-24",
+   "title": "Servers that size themselves",
+   "name": "Servers",
    "version": "1.1.0"
   },
   {
@@ -910,10 +1109,10 @@
    "version": "1.1.0"
   },
   {
-   "tag": "deploy-v1.1.0",
+   "tag": "studio-v1.1.0",
    "date": "2026-12-24",
-   "title": "Servers that size themselves",
-   "name": "Servers",
+   "title": "A calmer Studio",
+   "name": "Studio",
    "version": "1.1.0"
   },
   {
@@ -931,10 +1130,31 @@
    "version": "1.0.0"
   },
   {
-   "tag": "studio-v1.0.0",
+   "tag": "control-v1.0.0",
    "date": "2026-12-23",
-   "title": "Studio, on its own",
-   "name": "Studio",
+   "title": "Control, on its own",
+   "name": "Control",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "tablo-v1.0.0",
+   "date": "2026-12-23",
+   "title": "The Data API, on its own",
+   "name": "Data API",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "storage_api-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Files, on its own",
+   "name": "Files",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "flowrun-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Flows, on their own",
+   "name": "Flows",
    "version": "1.0.0"
   },
   {
@@ -952,31 +1172,10 @@
    "version": "1.0.0"
   },
   {
-   "tag": "control-v1.0.0",
-   "date": "2026-12-23",
-   "title": "Control, on its own",
-   "name": "Control",
-   "version": "1.0.0"
-  },
-  {
-   "tag": "flowrun-v1.0.0",
-   "date": "2026-12-23",
-   "title": "Flows, on their own",
-   "name": "Flows",
-   "version": "1.0.0"
-  },
-  {
    "tag": "realtime-v1.0.0",
    "date": "2026-12-23",
    "title": "Realtime, on its own",
    "name": "Realtime",
-   "version": "1.0.0"
-  },
-  {
-   "tag": "idhub-v1.0.0",
-   "date": "2026-12-23",
-   "title": "Sign-in, on its own",
-   "name": "Sign-in",
    "version": "1.0.0"
   },
   {
@@ -987,17 +1186,17 @@
    "version": "1.0.0"
   },
   {
-   "tag": "storage_api-v1.0.0",
+   "tag": "idhub-v1.0.0",
    "date": "2026-12-23",
-   "title": "Files, on its own",
-   "name": "Files",
+   "title": "Sign-in, on its own",
+   "name": "Sign-in",
    "version": "1.0.0"
   },
   {
-   "tag": "tablo-v1.0.0",
+   "tag": "studio-v1.0.0",
    "date": "2026-12-23",
-   "title": "The Data API, on its own",
-   "name": "Data API",
+   "title": "Studio, on its own",
+   "name": "Studio",
    "version": "1.0.0"
   }
  ]

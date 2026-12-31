@@ -4,7 +4,7 @@ import { Blocks, Command, Line, Picture } from "@/components/releases/parts";
 import { Skyline } from "@/components/releases/Skyline";
 import { SitePage } from "@/components/site/SitePage";
 import { SOURCE } from "@/lib/links";
-import { anchor, featuresOf, introOf, isSmall, longDay, onGithub, PARTS, RELEASES, restOf, type Release } from "@/lib/releases";
+import { anchor, featuresOf, introOf, isSmall, longDay, onGithub, restOf, useReleases, type PartRelease, type Release } from "@/lib/releases";
 
 /*
  * Every release, newest first. The version stays beside its notes while they are read; a release's features are cards that lead to its own
@@ -33,7 +33,7 @@ function Entry({ release: r, newest }: { release: Release; newest: boolean }) {
           </div>
         ) : (
           <div className="min-w-0">
-            <a href={page} tabIndex={-1} aria-hidden="true"><Picture art={r.art} given={r.given} className="aspect-[2/1] max-lg:aspect-[3/2]" /></a>
+            <a href={page} tabIndex={-1} aria-hidden="true"><Picture shown={r.cover} className="aspect-[2/1] max-lg:aspect-[3/2]" /></a>
             <h2 id={`t${r.version}`} className="m-0 mt-8 text-[30px] font-medium leading-[1.12] tracking-[-0.028em] max-lg:text-[23px]"><a href={page} className="text-(--ink) no-underline">{r.title}</a></h2>
             <div className="mt-4 max-w-[680px]"><Blocks blocks={introOf(r)} /></div>
 
@@ -42,7 +42,7 @@ function Entry({ release: r, newest }: { release: Release; newest: boolean }) {
                 {features.map((f) => (
                   <li key={f.heading} className="group/card odd:last:col-span-2 max-lg:odd:last:col-span-1">
                     <a href={`${page}#${anchor(f.heading!)}`} className="group block text-inherit no-underline">
-                      <Picture art={f.picture!.art} given={f.picture!.given} className="aspect-[16/10] group-odd/card:group-last/card:aspect-[5/2] max-lg:group-odd/card:group-last/card:aspect-[16/10]" />
+                      <Picture shown={f.picture!} className="aspect-[16/10] group-odd/card:group-last/card:aspect-[5/2] max-lg:group-odd/card:group-last/card:aspect-[16/10]" />
                       <h3 className="m-0 mt-4 text-[17px] font-medium tracking-[-0.015em] text-(--ink) group-hover:underline group-hover:underline-offset-4">{f.heading}</h3>
                     </a>
                     <p className="m-0 mt-1.5 text-[14.5px] leading-[1.55] text-(--soft)"><Line>{f.blocks[0]?.text ?? ""}</Line></p>
@@ -70,20 +70,20 @@ function Entry({ release: r, newest }: { release: Release; newest: boolean }) {
 }
 
 /** The releases before 2.0: a day, and what came out on it. */
-function First() {
+function First({ parts }: { parts: PartRelease[] }) {
   const [all, setAll] = useState(false);
-  const days = [...new Set(PARTS.map((p) => p.date))];
+  const days = [...new Set(parts.map((p) => p.date))];
   const shown = all ? days : days.slice(0, 1);
   return (
     <section className="relative" aria-labelledby="first-title">
       <div className={`${WRAP} py-20 max-lg:py-12`}>
         <h2 id="first-title" className="m-0 text-[30px] font-medium leading-[1.12] tracking-[-0.028em] text-(--ink) max-lg:text-[23px]">Pawabase 1</h2>
-        <p className="m-0 mt-4 max-w-[620px] text-[15px] leading-[1.6] text-(--soft)">Before 2.0, every part of Pawabase had a version of its own. These are all {PARTS.length} of those releases.</p>
+        <p className="m-0 mt-4 max-w-[620px] text-[15px] leading-[1.6] text-(--soft)">Before 2.0, every part of Pawabase had a version of its own. These are all {parts.length} of those releases.</p>
         {shown.map((day) => (
           <div key={day} className="mt-10 grid grid-cols-[200px_minmax(0,1fr)] gap-x-14 gap-y-3 max-lg:grid-cols-1">
             <time dateTime={day} className="pt-3 text-[13.5px] text-(--soft)">{longDay(day)}</time>
             <ul className="m-0 list-none p-0">
-              {PARTS.filter((p) => p.date === day).map((p) => (
+              {parts.filter((p) => p.date === day).map((p) => (
                 <li key={p.tag} className="border-b border-(--line)">
                   <a href={onGithub(p.tag)} className="group grid grid-cols-[180px_minmax(0,1fr)] gap-4 py-3 text-[14.5px] text-(--soft) no-underline max-lg:grid-cols-1 max-lg:gap-0.5">
                     <span className="text-(--ink)">{p.name} {p.version}</span><span className="group-hover:text-(--ink)">{p.title}</span>
@@ -93,13 +93,14 @@ function First() {
             </ul>
           </div>
         ))}
-        {!all && <button type="button" onClick={() => setAll(true)} className="mt-8 h-11 cursor-pointer rounded-[6px] border border-(--line) bg-transparent px-5 font-[inherit] text-[13.5px] text-(--ink) transition-colors hover:bg-(--tone)/[0.08]">Show the other {PARTS.filter((p) => p.date !== days[0]).length}</button>}
+        {!all && <button type="button" onClick={() => setAll(true)} className="mt-8 h-11 cursor-pointer rounded-[6px] border border-(--line) bg-transparent px-5 font-[inherit] text-[13.5px] text-(--ink) transition-colors hover:bg-(--tone)/[0.08]">Show the other {parts.filter((p) => p.date !== days[0]).length}</button>}
       </div>
     </section>
   );
 }
 
 export function Changelog() {
+  const { releases, parts } = useReleases();
   return (
     <SitePage title="Changelog" description="Every release of Pawabase, newest first.">
       <section className="relative overflow-hidden border-b border-(--line)" aria-labelledby="page-title">
@@ -109,11 +110,11 @@ export function Changelog() {
             <p className="m-0 mt-5 text-[15.5px] leading-[1.6] text-(--soft)">Every release, newest first. The taller the block, the more is new in it.</p>
             <a href={`${SOURCE}/releases.atom`} className={`${LINK} mt-7 inline-block`}>Follow releases by RSS</a>
           </div>
-          <div className="-mr-[56px] h-[520px] max-lg:m-0 max-lg:mt-4 max-lg:h-[260px]"><Skyline /></div>
+          <div className="-mr-[56px] h-[520px] max-lg:m-0 max-lg:mt-4 max-lg:h-[260px]"><Skyline releases={releases} /></div>
         </div>
       </section>
-      <div className="relative">{RELEASES.map((r, i) => <Entry key={r.version} release={r} newest={i === 0} />)}</div>
-      <First />
+      <div className="relative">{releases.map((r, i) => <Entry key={r.version} release={r} newest={i === 0} />)}</div>
+      <First parts={parts} />
     </SitePage>
   );
 }
