@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ChangelogIndexRouteImport } from './routes/changelog/index'
+import { Route as ChangelogVersionRouteImport } from './routes/changelog/$version'
 import { Route as CompanyIndexRouteImport } from './routes/company/index'
 import { Route as CompanyCareersRouteImport } from './routes/company/careers'
 import { Route as CompanyContactRouteImport } from './routes/company/contact'
@@ -56,6 +58,16 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogIndexRoute = ChangelogIndexRouteImport.update({
+  id: '/changelog/',
+  path: '/changelog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogVersionRoute = ChangelogVersionRouteImport.update({
+  id: '/changelog/$version',
+  path: '/changelog/$version',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompanyIndexRoute = CompanyIndexRouteImport.update({
@@ -183,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/changelog/$version': typeof ChangelogVersionRoute
   '/company/careers': typeof CompanyCareersRoute
   '/company/contact': typeof CompanyContactRoute
   '/legal/acceptable-use': typeof LegalAcceptableUseRoute
@@ -205,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog/': typeof BlogIndexRoute
+  '/changelog/': typeof ChangelogIndexRoute
   '/company/': typeof CompanyIndexRoute
   '/blog/page/$page': typeof BlogPagePageRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
@@ -213,6 +227,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/changelog/$version': typeof ChangelogVersionRoute
   '/company/careers': typeof CompanyCareersRoute
   '/company/contact': typeof CompanyContactRoute
   '/legal/acceptable-use': typeof LegalAcceptableUseRoute
@@ -235,6 +250,7 @@ export interface FileRoutesByTo {
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog': typeof BlogIndexRoute
+  '/changelog': typeof ChangelogIndexRoute
   '/company': typeof CompanyIndexRoute
   '/blog/page/$page': typeof BlogPagePageRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
@@ -244,6 +260,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/changelog/$version': typeof ChangelogVersionRoute
   '/company/careers': typeof CompanyCareersRoute
   '/company/contact': typeof CompanyContactRoute
   '/legal/acceptable-use': typeof LegalAcceptableUseRoute
@@ -266,6 +283,7 @@ export interface FileRoutesById {
   '/products/storage': typeof ProductsStorageRoute
   '/products/webhooks': typeof ProductsWebhooksRoute
   '/blog/': typeof BlogIndexRoute
+  '/changelog/': typeof ChangelogIndexRoute
   '/company/': typeof CompanyIndexRoute
   '/blog/page/$page': typeof BlogPagePageRoute
   '/blog/tag/$tag': typeof BlogTagTagRoute
@@ -276,6 +294,7 @@ export interface FileRouteTypes {
     | '/'
     | '/pricing'
     | '/blog/$slug'
+    | '/changelog/$version'
     | '/company/careers'
     | '/company/contact'
     | '/legal/acceptable-use'
@@ -298,6 +317,7 @@ export interface FileRouteTypes {
     | '/products/storage'
     | '/products/webhooks'
     | '/blog/'
+    | '/changelog/'
     | '/company/'
     | '/blog/page/$page'
     | '/blog/tag/$tag'
@@ -306,6 +326,7 @@ export interface FileRouteTypes {
     | '/'
     | '/pricing'
     | '/blog/$slug'
+    | '/changelog/$version'
     | '/company/careers'
     | '/company/contact'
     | '/legal/acceptable-use'
@@ -328,6 +349,7 @@ export interface FileRouteTypes {
     | '/products/storage'
     | '/products/webhooks'
     | '/blog'
+    | '/changelog'
     | '/company'
     | '/blog/page/$page'
     | '/blog/tag/$tag'
@@ -336,6 +358,7 @@ export interface FileRouteTypes {
     | '/'
     | '/pricing'
     | '/blog/$slug'
+    | '/changelog/$version'
     | '/company/careers'
     | '/company/contact'
     | '/legal/acceptable-use'
@@ -358,6 +381,7 @@ export interface FileRouteTypes {
     | '/products/storage'
     | '/products/webhooks'
     | '/blog/'
+    | '/changelog/'
     | '/company/'
     | '/blog/page/$page'
     | '/blog/tag/$tag'
@@ -367,6 +391,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PricingRoute: typeof PricingRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ChangelogVersionRoute: typeof ChangelogVersionRoute
   CompanyCareersRoute: typeof CompanyCareersRoute
   CompanyContactRoute: typeof CompanyContactRoute
   LegalAcceptableUseRoute: typeof LegalAcceptableUseRoute
@@ -389,6 +414,7 @@ export interface RootRouteChildren {
   ProductsStorageRoute: typeof ProductsStorageRoute
   ProductsWebhooksRoute: typeof ProductsWebhooksRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ChangelogIndexRoute: typeof ChangelogIndexRoute
   CompanyIndexRoute: typeof CompanyIndexRoute
   BlogPagePageRoute: typeof BlogPagePageRoute
   BlogTagTagRoute: typeof BlogTagTagRoute
@@ -422,6 +448,20 @@ declare module '@tanstack/react-router' {
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog/': {
+      id: '/changelog/'
+      path: '/changelog'
+      fullPath: '/changelog/'
+      preLoaderRoute: typeof ChangelogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog/$version': {
+      id: '/changelog/$version'
+      path: '/changelog/$version'
+      fullPath: '/changelog/$version'
+      preLoaderRoute: typeof ChangelogVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/company/': {
@@ -599,6 +639,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PricingRoute: PricingRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ChangelogVersionRoute: ChangelogVersionRoute,
   CompanyCareersRoute: CompanyCareersRoute,
   CompanyContactRoute: CompanyContactRoute,
   LegalAcceptableUseRoute: LegalAcceptableUseRoute,
@@ -621,6 +662,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsStorageRoute: ProductsStorageRoute,
   ProductsWebhooksRoute: ProductsWebhooksRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ChangelogIndexRoute: ChangelogIndexRoute,
   CompanyIndexRoute: CompanyIndexRoute,
   BlogPagePageRoute: BlogPagePageRoute,
   BlogTagTagRoute: BlogTagTagRoute,

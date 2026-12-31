@@ -20,6 +20,8 @@ import { esc, ROOT } from "./lib.mjs";
 import { buildShortSkill, buildSkill } from "../skill/bundle.mjs";
 import blog from "../../src/content/blog.json" with { type: "json" };
 import { cardPng } from "../blog/og.mjs";
+import { readReleases } from "../releases/collect.mjs";
+import { githubNotes, tagBefore } from "../releases/github.mjs";
 import { articleHtml, jsonFeed, rss } from "../blog/feeds.mjs";
 
 
@@ -227,6 +229,10 @@ ${PLANS.map((p) => `- ${p.name}: ${dollars(Number(p.price))} per month, or ${dol
 - [Pawabase Cloud](${SITE.dashboard}/signup): create a project.
 - [GitHub](https://github.com/Pawabase): open source repositories.
 
+## Releases
+
+${link(PAGES.find((p) => p.path === "/changelog"))}
+
 ## Company
 
 ${byKind("company").filter((p) => !p.noindex).map(link).join("\n")}
@@ -242,6 +248,11 @@ write(`${DIST}/llms.txt`, llms);
 const feed = { posts: blog.posts, authors: blog.authors, site: SITE_URL, html: articles, title: "Pawabase Blog", description: "Product updates, engineering notes and guides from the people building Pawabase." };
 write(`${DIST}/blog/rss.xml`, rss(feed));
 write(`${DIST}/blog/feed.json`, jsonFeed(feed));
+
+// ── the release notes as GitHub shows them; Pawabase's release workflow takes them from here ──
+
+const notes = readReleases();
+for (const r of notes.releases) write(`${DIST}/releases/${r.tag}.md`, githubNotes(r, tagBefore(r, notes)));
 
 const planTable = `| | ${PLANS.map((p) => p.name).join(" | ")} |
 | --- | ${PLANS.map(() => "---").join(" | ")} |
@@ -280,6 +291,9 @@ write(
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/releases/*
+  Cache-Control: public, max-age=86400
+
 /og/*
   Cache-Control: public, max-age=86400
 
@@ -303,7 +317,7 @@ write(
 );
 
 // Pages that are gone, and where what they were about is now.
-write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n/changelog https://cloud.pawabase.com/changelog 302\n");
+write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n");
 
 // ── SKILL.md: the Pawabase skill for coding agents, built from skill/ on every build ──
 try {

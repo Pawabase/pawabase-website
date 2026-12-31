@@ -569,3 +569,7 @@ main > section#platform::before, main > section#platform::after { display: none;
 [data-theme="light"] .pxxl-link { color: #7e22ce; }
 .pxxl-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pxxl-arc { display: none; } }
+
+/* the pictures of the changelog stand still */
+.rl-still * { animation: none !important; }
+.rl-still svg:first-child { overflow: visible; }

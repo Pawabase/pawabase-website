@@ -1,4 +1,5 @@
 import blog from "../content/blog.json" with { type: "json" };
+import notes from "../content/release-names.json" with { type: "json" };
 import { absolute } from "./site.ts";
 
 /**
@@ -15,7 +16,7 @@ export type Page = {
   title: string;
   /** The search result snippet and the text under a shared link. */
   description: string;
-  kind: "home" | "product" | "pricing" | "company" | "legal" | "blog" | "post";
+  kind: "home" | "product" | "pricing" | "company" | "legal" | "blog" | "post" | "release";
   /** The page's own name: breadcrumbs and link text. */
   name: string;
   /** The file that holds the page, for the sitemap's last-modified date. */
@@ -104,6 +105,37 @@ const postPage = (post: BlogPost): Page => ({
     slug: post.slug,
   },
 });
+
+// ── the changelog, from src/content/releases.json (scripts/releases/collect.mjs) ──
+
+const releasePages: Page[] = [
+  {
+    path: "/changelog",
+    title: "Changelog | What's new in Pawabase",
+    description: "Every release of Pawabase, newest first: what is new, what was fixed, and how to get it on your own server or on Pawabase Cloud.",
+    kind: "release",
+    name: "Changelog",
+    source: "src/pages/changelog/Changelog.tsx",
+    route: "src/routes/changelog/index.tsx",
+    priority: 0.6,
+    changefreq: "weekly",
+    image: `/releases/${notes.releases[0]!.tag}/share.jpg`,
+    modified: notes.releases[0]!.date,
+  },
+  ...notes.releases.map((r): Page => ({
+    path: `/changelog/${r.version}`,
+    title: `Pawabase ${r.version}: ${r.title}`,
+    description: `What is new in Pawabase ${r.version}, released on ${r.date}. ${r.summary}`,
+    kind: "release",
+    name: `Pawabase ${r.version}`,
+    source: `content/releases/${r.version}.md`,
+    route: "src/routes/changelog/$version.tsx",
+    priority: 0.3,
+    changefreq: "yearly",
+    image: `/releases/${r.tag}/share.jpg`,
+    modified: r.date,
+  })),
+];
 
 const product = (
   slug: string,
@@ -207,6 +239,7 @@ export const PAGES: Page[] = [
   ...blogIndexPages,
   ...blog.posts.map(postPage),
   ...blogTagPages,
+  ...releasePages,
 
   legal("privacy", "Privacy Policy", "How Pawabase collects, uses, and protects your personal information when you use our website, products, and services.", "Privacy"),
   legal("terms", "Terms of Service", "The terms and conditions governing your use of Pawabase's website, products, and services.", "Terms"),
