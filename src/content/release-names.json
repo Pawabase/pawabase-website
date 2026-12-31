@@ -1,6 +1,13 @@
 {
  "releases": [
   {
+   "version": "2.7.0",
+   "tag": "2.7.0",
+   "date": "2026-12-31",
+   "title": "Pawa, over any page",
+   "summary": "Pawa opens beside what you are working on, knows what it is, and writes the code or the rule for you."
+  },
+  {
    "version": "2.6.5",
    "tag": "2.6.5",
    "date": "2026-12-31",

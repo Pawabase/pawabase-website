@@ -501,6 +501,34 @@ export function ArtNotices() {
   );
 }
 
+/** A page of code, and Pawa's panel standing over its right side with two lines it would change. */
+export function ArtPawa() {
+  return (
+    <Pic whole box="-330 -300 660 480" label="Pawa's panel standing over a page of code, offering a change">
+      {(id) => (
+        <>
+          <defs><Shade id={`${id}p`} from="#ffffff" to="#cfd9f8" /></defs>
+          <Floor />
+          <Box x={-200} y={-70} w={400} d={170} h={12} c={DARK} edge={FAINT} />
+          <Box x={-180} y={-40} z={12} w={340} d={14} h={200} c={MID} />
+          <Left p={[-174, -26, 206]}>
+            <rect width="328" height="188" rx="4" fill="#0b0e1f" />
+            {[[0, 120], [0, 74], [1, 150], [1, 96], [2, 130], [1, 60], [0, 40]].map(([depth, w], i) => <rect key={i} x={18 + depth * 18} y={20 + i * 22} width={w} height="7" rx="3.5" fill={i === 3 ? "#8fb0ff" : "#46558a"} />)}
+          </Left>
+          <Box x={30} y={50} z={12} w={160} d={14} h={226} c={VIOLET} />
+          <Left p={[36, 64, 232]}>
+            <rect width="148" height="214" rx="4" fill={`url(#${id}p)`} />
+            <T x={14} y={28} size={16} fill={INK}>Pawa</T>
+            <rect x="46" y="44" width="90" height="24" rx="8" fill="#d6defa" /><rect x="56" y="53" width="66" height="6" rx="3" fill="#6d86d8" />
+            {[96, 116].map((y, i) => <g key={y}><rect x="12" y={y - 8} width="124" height="17" rx="3" fill={i ? "#c9efd6" : "#fbd3d5"} /><rect x="22" y={y - 3} width={i ? 98 : 70} height="6" rx="3" fill={i ? "#2f8f56" : "#c0525c"} /></g>)}
+            <rect x="12" y="142" width="66" height="22" rx="6" fill={DEEP} /><T x={33} y={158} size={13} fill="#fff">Yes</T>
+          </Left>
+        </>
+      )}
+    </Pic>
+  );
+}
+
 /** Studio as a standing window: its list of pages, and a table with a row picked. */
 export function ArtStudio() {
   const w = 350, h = 232;
@@ -575,6 +603,6 @@ type Given = { from?: string; to?: string };
 export const ART: Record<string, (p: Given) => ReactElement> = {
   updates: ArtUpdates, choice: ArtChoice, postgres: ArtPostgres, status: ArtStatus, inside: ArtInside, folder: ArtFolder, guide: ArtGuide,
   parts: ArtParts, import: ArtImport, company: ArtCompany, roles: ArtRoles, machines: ArtMachines, person: ArtPerson, meter: ArtMeter, one: ArtOne,
-  address: ArtAddress, notices: ArtNotices, studio: ArtStudio, version: ArtVersion, checks: ArtChecks,
+  address: ArtAddress, notices: ArtNotices, studio: ArtStudio, pawa: ArtPawa, version: ArtVersion, checks: ArtChecks,
   "sign-in": ArtSignIn, rules: ArtRules, data: ArtData, files: ArtFiles, live: ArtLive, work: ArtWork, layers: ArtLayers, versions: ArtVersions, found: ArtFound, webhooks: ArtHooks,
 };
