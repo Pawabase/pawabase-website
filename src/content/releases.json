@@ -1,0 +1,951 @@
+{
+ "releases": [
+  {
+   "version": "2.6.5",
+   "tag": "2.6.5",
+   "date": "2026-12-31",
+   "title": "Mail through Sendly, at its new address",
+   "summary": "Sendly moved. This version sends your mail to the new address.",
+   "art": "address",
+   "given": {
+    "from": "api.sendlyai.com",
+    "to": "api.sendlyai.app"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Sendly's old address, `api.sendlyai.com`, no longer exists. Pawabase now talks to `api.sendlyai.app`, so mail that goes out through Sendly keeps arriving."
+      },
+      {
+       "text": "**If your project sends mail with Sendly, you need this version.** Other mail providers are not affected."
+      },
+      {
+       "text": "[Set up a mail provider →](https://docs.pawabase.com/mail/providers)"
+      }
+     ]
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "The last traces of SQLite are gone from Studio. Every project runs on Postgres."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.6.4",
+   "tag": "2.6.4",
+   "date": "2026-12-31",
+   "title": "A test of update notices",
+   "summary": "Nothing changes in how Pawabase works.",
+   "art": "version",
+   "given": {
+    "to": "2.6.4"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "A small release made to try update notices on real projects. It works exactly like 2.6.3, so there is no reason to hurry to it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.6.3",
+   "tag": "2.6.3",
+   "date": "2026-12-31",
+   "title": "A test of update notices",
+   "summary": "Nothing changes in how Pawabase works.",
+   "art": "version",
+   "given": {
+    "to": "2.6.3"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "A small release made to try update notices on real projects. It works exactly like 2.6.2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.6.2",
+   "tag": "2.6.2",
+   "date": "2026-12-31",
+   "title": "Know when there is something new",
+   "summary": "The bell in Studio tells you about new versions, waiting security fixes and updates that did not work.",
+   "art": "notices",
+   "given": {
+    "to": "2.6.2"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Projects on Pawabase Cloud now say so when something needs your attention. The bell in Studio shows three things: a new version is out, a security fix is waiting, or an update did not finish."
+      },
+      {
+       "text": "[How updates work →](https://docs.pawabase.com/host/updates)"
+      }
+     ]
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "**Fixed:** Settings → AI builder opens again on plans that include the builder."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.6.1",
+   "tag": "2.6.1",
+   "date": "2026-12-31",
+   "title": "A test of updates",
+   "summary": "Nothing changes in how Pawabase works.",
+   "art": "version",
+   "given": {
+    "to": "2.6.1"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "A small release made to try updates on real projects. It works exactly like 2.6.0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.6.0",
+   "tag": "2.6.0",
+   "date": "2026-12-31",
+   "title": "Updates, the way you want them",
+   "summary": "Choose what installs itself and how often, and move to a newer Postgres with one button.",
+   "art": "updates",
+   "given": {
+    "from": "2.5.0",
+    "to": "2.6.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Projects on Pawabase Cloud can now keep themselves up to date. You decide how far that goes, in Settings → Updates."
+      }
+     ]
+    },
+    {
+     "heading": "Choose what installs itself",
+     "blocks": [
+      {
+       "text": "Take security fixes only, patches, minor versions, or everything. You also choose how often updates are looked for. When you would rather not wait, there is a button to update now."
+      },
+      {
+       "text": "[Choose your updates →](https://docs.pawabase.com/host/updates)"
+      }
+     ],
+     "picture": {
+      "alt": "Four steps from security fixes to every version",
+      "art": "choice",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Move to a newer Postgres",
+     "blocks": [
+      {
+       "text": "The same page has a button that moves your project to a newer version of Postgres. This one always waits for you, because the project is away while its data moves."
+      }
+     ],
+     "picture": {
+      "alt": "Postgres 16, 17 and 18, with the data moving to the newest",
+      "art": "postgres",
+      "given": {}
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.5.0",
+   "tag": "2.5.0",
+   "date": "2026-12-31",
+   "title": "A status page for every project",
+   "summary": "Every project has a public page that says whether it is working.",
+   "art": "status",
+   "given": {
+    "to": "2.5.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Each project now serves its own status page at `/status-page`, under the project's address. Send people there when they ask if something is down."
+      },
+      {
+       "text": "The same answer is at `/status-page.json`, for your own tools."
+      },
+      {
+       "text": "[See what is watched →](https://docs.pawabase.com/monitor/health)"
+      }
+     ]
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "**Fixed:** the link to the status page in Studio pointed to an address that nothing answered."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.4.0",
+   "tag": "2.4.0",
+   "date": "2026-12-30",
+   "title": "A new guide in Studio",
+   "summary": "A picture for every step, from your first table to live updates.",
+   "art": "guide",
+   "given": {
+    "to": "2.4.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "The guide that greets you in Studio is new. Each step has a picture, and it was checked against the page it opens. There are now guides for files and for realtime as well."
+      },
+      {
+       "text": "[Find your way around Studio →](https://docs.pawabase.com/start/studio)"
+      }
+     ]
+    },
+    {
+     "heading": "Quicker to build from source",
+     "blocks": [
+      {
+       "text": "Pawabase is now built from separate parts. Changing one no longer compiles all the others, which helps anyone who works on the code. If you only run Pawabase, nothing changes."
+      }
+     ],
+     "picture": {
+      "alt": "Six parts of the program, one of them made again",
+      "art": "parts",
+      "given": {}
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "tag": "2.3.0",
+   "date": "2026-12-29",
+   "title": "One command, database included",
+   "summary": "The Pawabase image now comes with Postgres inside. Bring your own if you prefer.",
+   "art": "inside",
+   "given": {
+    "to": "2.3.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Pawabase used to need a Postgres beside it. Now `pawabase/pawabase` brings its own, with pgvector, so one `docker run` gives you a complete backend."
+      },
+      {
+       "text": "[Pick the right image →](https://docs.pawabase.com/host/images)"
+      }
+     ]
+    },
+    {
+     "heading": "Already have a Postgres?",
+     "blocks": [
+      {
+       "text": "Use `pawabase/core`, the same program without the database. And if you set `DATABASE_URL` on the full image, it uses that database and starts none of its own, so an existing setup carries on as before."
+      },
+      {
+       "text": "[Connect your own Postgres →](https://docs.pawabase.com/host/own-postgres)"
+      }
+     ]
+    },
+    {
+     "heading": "Functions with more than one file",
+     "blocks": [
+      {
+       "text": "Split a function into as many files as it needs and import between them, in Studio and through the API."
+      },
+      {
+       "text": "[Share code between functions →](https://docs.pawabase.com/functions/share-code)"
+      }
+     ],
+     "picture": {
+      "alt": "Three files going into one function",
+      "art": "folder",
+      "given": {}
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.2.0",
+   "tag": "2.2.0",
+   "date": "2026-12-29",
+   "title": "Ready for companies",
+   "summary": "Company sign-in, keys for services and AI agents, tools for personal data, and an import from Supabase.",
+   "art": "company",
+   "given": {
+    "to": "2.2.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Our largest release since 2.0. It is about the moment a real company asks how your product handles sign-in, access and personal data."
+      }
+     ]
+    },
+    {
+     "heading": "Move over from Supabase",
+     "blocks": [
+      {
+       "text": "Bring a whole project from Studio: tables, row level security, files, sign-in settings, and people with their passwords and authenticator apps. You see the full plan before anything changes. A rule Pawabase cannot understand is closed and listed, never guessed."
+      },
+      {
+       "text": "[Import from Supabase →](https://docs.pawabase.com/guides/import-from-supabase)"
+      }
+     ],
+     "picture": {
+      "alt": "Tables, rules, people and files crossing over",
+      "art": "import",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Companies sign in their own way",
+     "blocks": [
+      {
+       "text": "An organization can connect Okta, Microsoft Entra ID, Google Workspace or any OpenID Connect provider, make it the only way in, and give roles by group. It can also prove its email domain, so colleagues are offered the organization or join by themselves."
+      },
+      {
+       "text": "[Set up organizations →](https://docs.pawabase.com/auth/organizations)"
+      }
+     ],
+     "picture": {
+      "alt": "A company's sign-in giving three groups their roles",
+      "art": "roles",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Keys for services, agents and people",
+     "blocks": [
+      {
+       "text": "Services and AI agents get accounts of their own, with their own access and keys that start with `pbm_`. People can make personal keys, which start with `pbu_`. Token profiles make short-lived tokens for other services, with the claims you choose."
+      },
+      {
+       "text": "[Read about keys →](https://docs.pawabase.com/reference/keys)"
+      }
+     ],
+     "picture": {
+      "alt": "A machine with two keys, one for a service and one for a person",
+      "art": "machines",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Harder to break into",
+     "blocks": [
+      {
+       "text": "Bot protection comes with a widget for any form. New passwords can be checked against known leaks, and only the start of a hash ever leaves your server. Old passwords can be refused, devices remembered, and a second step asked of admins only."
+      },
+      {
+       "text": "[Tighten sign-in →](https://docs.pawabase.com/auth/security)"
+      }
+     ],
+     "picture": {
+      "alt": "A gate that lets one request through and stops two",
+      "art": "rules",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Personal data on request",
+     "blocks": [
+      {
+       "text": "Export everything you keep about one person, or erase it. Each request stays on record, with no personal data in the record itself. You can also ask extra questions at sign-up, and have people accept your terms again when they change."
+      }
+     ],
+     "picture": {
+      "alt": "One person's card lifted out of a drawer",
+      "art": "person",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "People have a `phone` in what the API answers. It is `null` when there is none.",
+        "`GET /auth/v1/settings` also says the sign-up questions, the terms and the bot protection.",
+        "Organization owners and admins have a new permission, `org:domains.manage`.",
+        "Three optional server settings: `LEAKED_PASSWORDS_URL`, `CAPTCHA_VERIFY_URL` and `DNS_SERVERS`."
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Good to know",
+     "blocks": [
+      {
+       "list": [
+        "Company sign-in does not support SAML.",
+        "The import was tested against a stand-in for Supabase, not yet a hosted project. Read the plan and check the result before you switch over."
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Upgrading",
+     "blocks": [
+      {
+       "text": "From 2.0 or 2.1, use the new image. The database is changed at the first start, so back it up first. There is no upgrade from 1.x."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.1.1",
+   "tag": "2.1.1",
+   "date": "2026-12-28",
+   "title": "Studio, in the dark",
+   "summary": "Studio takes the look of pawabase.com, and is dark by default.",
+   "art": "studio",
+   "given": {
+    "to": "2.1.1"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Studio now looks like the rest of Pawabase: near-black, the same typeface as our website, and dark from the first time you open it. You can still switch to light."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.1.0",
+   "tag": "2.1.0",
+   "date": "2026-12-27",
+   "title": "See what your project uses",
+   "summary": "Requests, traffic, realtime messages, active users and files, counted in one place.",
+   "art": "meter",
+   "given": {
+    "to": "2.1.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Every project now counts what it uses: requests, traffic, realtime messages, active users and stored files. On Pawabase Cloud those numbers are measured against your plan."
+      },
+      {
+       "text": "**On your own server nothing is limited.** There is no plan, and no ceiling."
+      },
+      {
+       "text": "[How usage is counted →](https://docs.pawabase.com/cloud/usage)"
+      }
+     ]
+    },
+    {
+     "heading": "Also in this release",
+     "blocks": [
+      {
+       "list": [
+        "In Studio, API reference and Integrations are marked as coming soon."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.0.1",
+   "tag": "2.0.1",
+   "date": "2026-12-27",
+   "title": "Open Studio from Pawabase Cloud",
+   "summary": "Projects on Pawabase 2 open in Studio straight from your Cloud dashboard.",
+   "art": "studio",
+   "given": {
+    "to": "2.0.1"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Open a project in Pawabase Cloud and you land in its Studio, with no second sign-in. Every release now carries the matching Studio for Cloud with it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.0.0",
+   "tag": "2.0.0",
+   "date": "2026-12-27",
+   "title": "One program. That is all of it.",
+   "summary": "Pawabase is rebuilt in Rust as a single program beside Postgres.",
+   "art": "one",
+   "given": {
+    "to": "2.0.0"
+   },
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Pawabase 1 was a set of services that had to be run, updated and watched one by one. Pawabase 2 is one program, written in Rust, next to a Postgres database. No Redis, no separate workers."
+      },
+      {
+       "text": "[How Pawabase works →](https://docs.pawabase.com/start/how-it-works)"
+      }
+     ]
+    },
+    {
+     "heading": "Rules that live in the database",
+     "blocks": [
+      {
+       "text": "An access rule you write in Pawabase becomes SQL, and is part of every query. A row someone may not see never leaves the database."
+      }
+     ],
+     "picture": {
+      "alt": "A gate that lets one request through and stops two",
+      "art": "rules",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Functions in a sandbox",
+     "blocks": [
+      {
+       "text": "Your own code runs on Spin, each call in a sandbox of its own: on a request, on an event, or on a schedule."
+      },
+      {
+       "text": "[Write a function →](https://docs.pawabase.com/functions/overview)"
+      }
+     ],
+     "picture": {
+      "alt": "Jobs going through your code and coming out finished",
+      "art": "work",
+      "given": {}
+     }
+    },
+    {
+     "heading": "Upgrading",
+     "blocks": [
+      {
+       "text": "Pawabase 2 is a new start. There is no upgrade from 1.x."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "tag": "functions-v1.1.1",
+   "date": "2026-12-26",
+   "title": "Functions on arm64",
+   "name": "Functions",
+   "version": "1.1.1"
+  },
+  {
+   "tag": "functions-v1.1.0",
+   "date": "2026-12-26",
+   "title": "Functions",
+   "name": "Functions",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "studio-v1.5.0",
+   "date": "2026-12-26",
+   "title": "An editor for your functions",
+   "name": "Studio",
+   "version": "1.5.0"
+  },
+  {
+   "tag": "control-v1.3.0",
+   "date": "2026-12-26",
+   "title": "Made for Functions",
+   "name": "Control",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "logs-v1.2.1",
+   "date": "2026-12-26",
+   "title": "Logs, without flows",
+   "name": "Logs",
+   "version": "1.2.1"
+  },
+  {
+   "tag": "gateway-v1.2.0",
+   "date": "2026-12-26",
+   "title": "Two new doors",
+   "name": "Gateway",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "mail-v1.2.0",
+   "date": "2026-12-26",
+   "title": "Mail, without flows",
+   "name": "Mail",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "idhub-v1.5.0",
+   "date": "2026-12-26",
+   "title": "Sign-in, without flows",
+   "name": "Sign-in",
+   "version": "1.5.0"
+  },
+  {
+   "tag": "realtime-v1.2.0",
+   "date": "2026-12-26",
+   "title": "Live, without flows",
+   "name": "Realtime",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "storage_api-v1.2.1",
+   "date": "2026-12-26",
+   "title": "Files, without flows",
+   "name": "Files",
+   "version": "1.2.1"
+  },
+  {
+   "tag": "tablo-v1.3.0",
+   "date": "2026-12-26",
+   "title": "Errors that say why",
+   "name": "Data API",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "pawabase-v1.5.0",
+   "date": "2026-12-25",
+   "title": "No mail password on your server",
+   "name": "All-in-one",
+   "version": "1.5.0"
+  },
+  {
+   "tag": "idhub-v1.4.0",
+   "date": "2026-12-25",
+   "title": "No mail password on your server",
+   "name": "Sign-in",
+   "version": "1.4.0"
+  },
+  {
+   "tag": "deploy-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Move a server to Postgres",
+   "name": "Servers",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "pawabase-v1.4.0",
+   "date": "2026-12-25",
+   "title": "From SQLite to Postgres",
+   "name": "All-in-one",
+   "version": "1.4.0"
+  },
+  {
+   "tag": "tablo-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Check before you move",
+   "name": "Data API",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "studio-v1.4.0",
+   "date": "2026-12-25",
+   "title": "Resize from Studio",
+   "name": "Studio",
+   "version": "1.4.0"
+  },
+  {
+   "tag": "pawabase-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Plans, in one image",
+   "name": "All-in-one",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "storage_api-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Stored files are counted",
+   "name": "Files",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "studio-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Studio says what a plan includes",
+   "name": "Studio",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "control-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Projects can have a plan",
+   "name": "Control",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "mail-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Mail knows the plan",
+   "name": "Mail",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "flowrun-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Flows know the plan",
+   "name": "Flows",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "idhub-v1.3.0",
+   "date": "2026-12-25",
+   "title": "Active users, counted",
+   "name": "Sign-in",
+   "version": "1.3.0"
+  },
+  {
+   "tag": "logs-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Analytics that follow the plan",
+   "name": "Logs",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "deploy-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Checked as a whole",
+   "name": "Servers",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "pawabase-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Half the memory",
+   "name": "All-in-one",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "flowrun-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Flows that keep up",
+   "name": "Flows",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "studio-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Connect your coding agent",
+   "name": "Studio",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "tablo-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Lists that only count when you ask",
+   "name": "Data API",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "control-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Less work for each request",
+   "name": "Control",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "logs-v1.1.0",
+   "date": "2026-12-25",
+   "title": "Logs that stay small",
+   "name": "Logs",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "storage_api-v1.1.0",
+   "date": "2026-12-25",
+   "title": "See what fills your storage",
+   "name": "Files",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "realtime-v1.1.0",
+   "date": "2026-12-25",
+   "title": "See if messages arrive",
+   "name": "Realtime",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "mail-v1.0.0",
+   "date": "2026-12-25",
+   "title": "Mail, a service of its own",
+   "name": "Mail",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "idhub-v1.2.0",
+   "date": "2026-12-25",
+   "title": "Sign-in email that sends itself",
+   "name": "Sign-in",
+   "version": "1.2.0"
+  },
+  {
+   "tag": "gateway-v1.1.0",
+   "date": "2026-12-25",
+   "title": "A way to the new Mail service",
+   "name": "Gateway",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "pawabase-v1.1.1",
+   "date": "2026-12-24",
+   "title": "A calmer Studio, in one image",
+   "name": "All-in-one",
+   "version": "1.1.1"
+  },
+  {
+   "tag": "studio-v1.1.0",
+   "date": "2026-12-24",
+   "title": "A calmer Studio",
+   "name": "Studio",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "pawabase-v1.1.0",
+   "date": "2026-12-24",
+   "title": "One image, any size of server",
+   "name": "All-in-one",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "idhub-v1.1.0",
+   "date": "2026-12-24",
+   "title": "Start with sign-ups closed",
+   "name": "Sign-in",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "deploy-v1.1.0",
+   "date": "2026-12-24",
+   "title": "Servers that size themselves",
+   "name": "Servers",
+   "version": "1.1.0"
+  },
+  {
+   "tag": "pawabase-v1.0.1",
+   "date": "2026-12-23",
+   "title": "It says why it did not start",
+   "name": "All-in-one",
+   "version": "1.0.1"
+  },
+  {
+   "tag": "pawabase-v1.0.0",
+   "date": "2026-12-23",
+   "title": "All of Pawabase in one container",
+   "name": "All-in-one",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "studio-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Studio, on its own",
+   "name": "Studio",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "gateway-v1.0.0",
+   "date": "2026-12-23",
+   "title": "The gateway, on its own",
+   "name": "Gateway",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "logs-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Logs, on their own",
+   "name": "Logs",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "control-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Control, on its own",
+   "name": "Control",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "flowrun-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Flows, on their own",
+   "name": "Flows",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "realtime-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Realtime, on its own",
+   "name": "Realtime",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "idhub-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Sign-in, on its own",
+   "name": "Sign-in",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "deploy-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Servers that update in turns",
+   "name": "Servers",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "storage_api-v1.0.0",
+   "date": "2026-12-23",
+   "title": "Files, on its own",
+   "name": "Files",
+   "version": "1.0.0"
+  },
+  {
+   "tag": "tablo-v1.0.0",
+   "date": "2026-12-23",
+   "title": "The Data API, on its own",
+   "name": "Data API",
+   "version": "1.0.0"
+  }
+ ]
+}

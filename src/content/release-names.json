@@ -1,0 +1,102 @@
+{
+ "releases": [
+  {
+   "version": "2.6.5",
+   "tag": "2.6.5",
+   "date": "2026-12-31",
+   "title": "Mail through Sendly, at its new address",
+   "summary": "Sendly moved. This version sends your mail to the new address."
+  },
+  {
+   "version": "2.6.4",
+   "tag": "2.6.4",
+   "date": "2026-12-31",
+   "title": "A test of update notices",
+   "summary": "Nothing changes in how Pawabase works."
+  },
+  {
+   "version": "2.6.3",
+   "tag": "2.6.3",
+   "date": "2026-12-31",
+   "title": "A test of update notices",
+   "summary": "Nothing changes in how Pawabase works."
+  },
+  {
+   "version": "2.6.2",
+   "tag": "2.6.2",
+   "date": "2026-12-31",
+   "title": "Know when there is something new",
+   "summary": "The bell in Studio tells you about new versions, waiting security fixes and updates that did not work."
+  },
+  {
+   "version": "2.6.1",
+   "tag": "2.6.1",
+   "date": "2026-12-31",
+   "title": "A test of updates",
+   "summary": "Nothing changes in how Pawabase works."
+  },
+  {
+   "version": "2.6.0",
+   "tag": "2.6.0",
+   "date": "2026-12-31",
+   "title": "Updates, the way you want them",
+   "summary": "Choose what installs itself and how often, and move to a newer Postgres with one button."
+  },
+  {
+   "version": "2.5.0",
+   "tag": "2.5.0",
+   "date": "2026-12-31",
+   "title": "A status page for every project",
+   "summary": "Every project has a public page that says whether it is working."
+  },
+  {
+   "version": "2.4.0",
+   "tag": "2.4.0",
+   "date": "2026-12-30",
+   "title": "A new guide in Studio",
+   "summary": "A picture for every step, from your first table to live updates."
+  },
+  {
+   "version": "2.3.0",
+   "tag": "2.3.0",
+   "date": "2026-12-29",
+   "title": "One command, database included",
+   "summary": "The Pawabase image now comes with Postgres inside. Bring your own if you prefer."
+  },
+  {
+   "version": "2.2.0",
+   "tag": "2.2.0",
+   "date": "2026-12-29",
+   "title": "Ready for companies",
+   "summary": "Company sign-in, keys for services and AI agents, tools for personal data, and an import from Supabase."
+  },
+  {
+   "version": "2.1.1",
+   "tag": "2.1.1",
+   "date": "2026-12-28",
+   "title": "Studio, in the dark",
+   "summary": "Studio takes the look of pawabase.com, and is dark by default."
+  },
+  {
+   "version": "2.1.0",
+   "tag": "2.1.0",
+   "date": "2026-12-27",
+   "title": "See what your project uses",
+   "summary": "Requests, traffic, realtime messages, active users and files, counted in one place."
+  },
+  {
+   "version": "2.0.1",
+   "tag": "2.0.1",
+   "date": "2026-12-27",
+   "title": "Open Studio from Pawabase Cloud",
+   "summary": "Projects on Pawabase 2 open in Studio straight from your Cloud dashboard."
+  },
+  {
+   "version": "2.0.0",
+   "tag": "2.0.0",
+   "date": "2026-12-27",
+   "title": "One program. That is all of it.",
+   "summary": "Pawabase is rebuilt in Rust as a single program beside Postgres."
+  }
+ ]
+}

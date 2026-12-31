@@ -37,7 +37,7 @@ export function headTags(page: Page): Tag[] {
     meta("property", "og:url", url),
     meta("property", "og:image", image),
     meta("property", "og:image:secure_url", image),
-    meta("property", "og:image:type", "image/png"),
+    meta("property", "og:image:type", image.endsWith(".jpg") ? "image/jpeg" : "image/png"),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
     meta("property", "og:image:alt", alt),

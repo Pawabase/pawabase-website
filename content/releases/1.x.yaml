@@ -1,0 +1,424 @@
+# The releases before 2.0, when every part of Pawabase had its own version. scripts/releases writes their notes on GitHub from this.
+- tag: functions-v1.1.1
+  date: '2026-12-26'
+  title: Functions on arm64
+  summary: The image for arm64 servers works.
+  art: work
+- tag: functions-v1.1.0
+  date: '2026-12-26'
+  title: Functions
+  summary: Write JavaScript or TypeScript and it runs in your project.
+  art: work
+  items:
+  - Every call runs in a sandbox of its own.
+  - Import packages from npm.
+  - Run on a request, an event or a schedule.
+  - 'Webhooks both ways: send signed events, and receive them from Stripe, Paystack, GitHub and others.'
+  - Work that fails is tried again, and any run can be replayed.
+  - Every deploy is kept as a version.
+- tag: studio-v1.5.0
+  date: '2026-12-26'
+  title: An editor for your functions
+  summary: Write, try and deploy functions without leaving Studio.
+  art: folder
+  items:
+  - Try your code before you deploy it.
+  - See every run, what it logged, and replay it.
+  - Go back to an earlier version.
+  - Webhooks have a page of their own.
+  - Flows are gone. Functions do that work now.
+- tag: control-v1.3.0
+  date: '2026-12-26'
+  title: Made for Functions
+  summary: Control now looks after functions, where it looked after flows.
+  art: layers
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: logs-v1.2.1
+  date: '2026-12-26'
+  title: Logs, without flows
+  summary: Logs work on their own, now that flows are gone.
+  art: found
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: gateway-v1.2.0
+  date: '2026-12-26'
+  title: Two new doors
+  summary: Functions and webhooks each have an address of their own.
+  art: webhooks
+  items:
+  - '`/functions/v1` for your code.'
+  - '`/webhooks/v1` for messages from other services.'
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: mail-v1.2.0
+  date: '2026-12-26'
+  title: Mail, without flows
+  summary: Mail works on its own, now that flows are gone.
+  art: address
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: idhub-v1.5.0
+  date: '2026-12-26'
+  title: Sign-in, without flows
+  summary: Sign-in works on its own, now that flows are gone.
+  art: sign-in
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: realtime-v1.2.0
+  date: '2026-12-26'
+  title: Live, without flows
+  summary: Realtime works on its own, now that flows are gone.
+  art: live
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: storage_api-v1.2.1
+  date: '2026-12-26'
+  title: Files, without flows
+  summary: Files work on their own, now that flows are gone.
+  art: files
+  items:
+  - Flows are gone. A project that had them loses them with this update, so move their work to functions first.
+- tag: tablo-v1.3.0
+  date: '2026-12-26'
+  title: Errors that say why
+  summary: A wrong value in a list field now says what is wrong with it.
+  art: data
+  items:
+  - JSON columns work in `sql` inside a function.
+- tag: pawabase-v1.5.0
+  date: '2026-12-25'
+  title: No mail password on your server
+  summary: The all-in-one image with sign-in email through Pawabase Cloud.
+  art: address
+  items:
+  - The project never holds the credentials.
+- tag: idhub-v1.4.0
+  date: '2026-12-25'
+  title: No mail password on your server
+  summary: Sign-in email can go out through Pawabase Cloud.
+  art: sign-in
+  items:
+  - The project never holds the credentials.
+  - A message that fails is tried five times over about 13 minutes.
+- tag: deploy-v1.3.0
+  date: '2026-12-25'
+  title: Move a server to Postgres
+  summary: The scripts that take a project from SQLite to Postgres, and back it up.
+  art: import
+  items:
+  - Tables, people and passwords, files, flows, settings and logs all go along.
+  - If anything fails, the project starts on SQLite as before.
+  - Backups go straight from the server to their own address.
+- tag: pawabase-v1.4.0
+  date: '2026-12-25'
+  title: From SQLite to Postgres
+  summary: A project can outgrow SQLite without starting over.
+  art: postgres
+  items:
+  - Tables, people and passwords, files, flows, settings and logs all go along.
+  - Both sides are compared row by row first.
+  - Addresses and keys stay the same.
+- tag: tablo-v1.2.0
+  date: '2026-12-25'
+  title: Check before you move
+  summary: See what Postgres would refuse before you move a project from SQLite.
+  art: import
+  items:
+  - Both sides are compared row by row before Postgres is used.
+- tag: studio-v1.4.0
+  date: '2026-12-25'
+  title: Resize from Studio
+  summary: On Pawabase Cloud, Settings has a Compute page.
+  art: studio
+  items:
+  - See the server your project runs on, and its other sizes and disks.
+  - Move the project from SQLite to Postgres.
+- tag: pawabase-v1.3.0
+  date: '2026-12-25'
+  title: Plans, in one image
+  summary: The all-in-one image with plans and usage.
+  art: meter
+  items:
+  - On your own server there is no plan, and nothing is limited.
+- tag: storage_api-v1.2.0
+  date: '2026-12-25'
+  title: Stored files are counted
+  summary: Storage says how much space a project uses, and follows its plan.
+  art: files
+  items:
+  - On your own server there is no plan, and nothing is limited.
+- tag: studio-v1.3.0
+  date: '2026-12-25'
+  title: Studio says what a plan includes
+  summary: A page your plan leaves out now says so, and which plan has it.
+  art: studio
+  items:
+  - Reminds you to add your own mail provider before you go live.
+  - On your own server there is no plan, and nothing is limited.
+- tag: control-v1.2.0
+  date: '2026-12-25'
+  title: Projects can have a plan
+  summary: 'A project knows its plan: its limits and the parts it includes.'
+  art: meter
+  items:
+  - On your own server there is no plan, and nothing is limited.
+  - Only the server's admin token can set it.
+- tag: mail-v1.1.0
+  date: '2026-12-25'
+  title: Mail knows the plan
+  summary: Mail and its analytics follow the plan of the project.
+  art: meter
+  items:
+  - On your own server there is no plan, and nothing is limited.
+- tag: flowrun-v1.2.0
+  date: '2026-12-25'
+  title: Flows know the plan
+  summary: Flows follow the plan of the project.
+  art: meter
+  items:
+  - On your own server there is no plan, and nothing is limited.
+- tag: idhub-v1.3.0
+  date: '2026-12-25'
+  title: Active users, counted
+  summary: Sign-in counts the people who were active this month, and follows the plan.
+  art: sign-in
+  items:
+  - On your own server there is no plan, and nothing is limited.
+  - '**Fixed:** the owner of a project could change its own limits.'
+- tag: logs-v1.2.0
+  date: '2026-12-25'
+  title: Analytics that follow the plan
+  summary: How far back analytics goes, and how long logs are kept, comes from the plan.
+  art: found
+  items:
+  - On your own server there is no plan, and nothing is limited.
+- tag: deploy-v1.2.0
+  date: '2026-12-25'
+  title: Checked as a whole
+  summary: A new version is now tried on a complete server before it goes out.
+  art: checks
+  items:
+  - Several services can share a process on servers with up to 4 CPUs.
+- tag: pawabase-v1.2.0
+  date: '2026-12-25'
+  title: Half the memory
+  summary: On a small server, Pawabase now runs as one process.
+  art: one
+  items:
+  - 179 MB for the services, down from 497 MB, on 1 CPU with SQLite.
+  - Starts in 11 seconds, down from 23.
+  - On 2 CPUs with Postgres, about 50% more writes a second.
+- tag: flowrun-v1.1.0
+  date: '2026-12-25'
+  title: Flows that keep up
+  summary: Flows do less work around each step, and stopped losing changes.
+  art: work
+  items:
+  - A step that reads or writes a table is one trip to the database, where it was six to eight.
+  - '**Fixed:** many flows writing at once could wait on each other until they timed out.'
+  - '**Fixed:** two increments at the same moment could count as one.'
+  - '**Fixed:** an event could run its flows twice.'
+- tag: studio-v1.2.0
+  date: '2026-12-25'
+  title: Connect your coding agent
+  summary: Copy one command, sign in through the browser, and your agent can work on your project.
+  art: studio
+  items:
+  - Works with Claude Code, Codex, Cursor and others. There is no token to make.
+  - See which agents are connected and every call they make.
+  - Every service has its own analytics page.
+  - A page now loads with one request. Some needed twenty.
+- tag: tablo-v1.1.0
+  date: '2026-12-25'
+  title: Lists that only count when you ask
+  summary: A list no longer counts every match unless you want the number.
+  art: data
+  items:
+  - Add `count=true` to a list to get `total` on every page.
+  - '**Update the client libraries with this one:** `count()` in an older one fails on a table with more than one match.'
+  - '**Fixed:** the SQL editor in Studio works on Postgres.'
+  - Only statements that fail or take 50 ms get a log line.
+  - A project can run on SQLite, for small ones. Dropped again in 2.0.
+- tag: control-v1.1.0
+  date: '2026-12-25'
+  title: Less work for each request
+  summary: Requests are recorded in batches, and mail moved to a service of its own.
+  art: layers
+- tag: logs-v1.1.0
+  date: '2026-12-25'
+  title: Logs that stay small
+  summary: Postgres no longer writes down every query.
+  art: found
+  items:
+  - Only queries slower than 500 ms are logged, without the values sent.
+  - Log files are kept for a day.
+  - An idle project asks the database nothing.
+- tag: storage_api-v1.1.0
+  date: '2026-12-25'
+  title: See what fills your storage
+  summary: A page that shows where the space goes.
+  art: files
+  items:
+  - Loads less at the start, so it needs less memory.
+- tag: realtime-v1.1.0
+  date: '2026-12-25'
+  title: See if messages arrive
+  summary: A page that shows connections, and whether messages get through.
+  art: live
+  items:
+  - Loads less at the start, so it needs less memory.
+- tag: mail-v1.0.0
+  date: '2026-12-25'
+  title: Mail, a service of its own
+  summary: Mail has its own version, its own database and its own analytics.
+  art: address
+  items:
+  - See what was sent, delivered, opened and clicked, and why something did not arrive.
+  - Filter sent mail by result, sender, template and period.
+  - A project can leave Mail out.
+  - '**Fixed:** a mail template could be read without a key.'
+- tag: idhub-v1.2.0
+  date: '2026-12-25'
+  title: Sign-in email that sends itself
+  summary: Sign-in email no longer depends on Mail.
+  art: sign-in
+  items:
+  - Uses its own SMTP server or Sendly key.
+  - Signing up no longer waits for the message to be sent.
+  - Wording for each of the nine messages, in Studio.
+  - Limits for each hour and each month on mail sent with Pawabase's own credentials.
+- tag: gateway-v1.1.0
+  date: '2026-12-25'
+  title: A way to the new Mail service
+  summary: The gateway sends mail requests to the service that now owns them.
+  art: webhooks
+  items:
+  - The addresses your apps use stay the same.
+  - Uses less of the processor when nothing happens.
+- tag: pawabase-v1.1.1
+  date: '2026-12-24'
+  title: A calmer Studio, in one image
+  summary: The all-in-one image with Studio 1.1.0. Its other parts are unchanged.
+  art: studio
+- tag: studio-v1.1.0
+  date: '2026-12-24'
+  title: A calmer Studio
+  summary: Lists, tables and empty pages are clearer.
+  art: studio
+  items:
+  - Search and filters above every list, also when it is empty.
+  - Tables are more compact, with a count at the bottom.
+  - Empty pages have a short line and one button.
+  - Studio says why a project refused your session, instead of asking you to sign in again and again.
+- tag: pawabase-v1.1.0
+  date: '2026-12-24'
+  title: One image, any size of server
+  summary: The all-in-one image fits itself to the container it runs in.
+  art: meter
+  items:
+  - From half a CPU and 1 GB up to a large server.
+  - '`PAWABASE_OFF` leaves out Studio, realtime or logs.'
+  - '`LOGS_DAYS` and `RATE_PER_MINUTE` can be set.'
+- tag: idhub-v1.1.0
+  date: '2026-12-24'
+  title: Start with sign-ups closed
+  summary: A project can be closed to new people from its first minute.
+  art: sign-in
+  items:
+  - '`SIGNUP_ENABLED=false` closes it at the start.'
+  - After that it is a setting in Studio.
+- tag: deploy-v1.1.0
+  date: '2026-12-24'
+  title: Servers that size themselves
+  summary: Pawabase now fits itself to the server it is on.
+  art: meter
+  items:
+  - Processes grow with the CPUs, and Postgres with the memory.
+  - An idle project on a 2 GB server uses about 810 MB.
+- tag: pawabase-v1.0.1
+  date: '2026-12-23'
+  title: It says why it did not start
+  summary: When a start fails, the container now prints the reason.
+  art: found
+  items:
+  - '`ADMIN_PASSWORD` sets the password for Studio.'
+- tag: pawabase-v1.0.0
+  date: '2026-12-23'
+  title: All of Pawabase in one container
+  summary: Postgres, every service and Studio in a single image, to try Pawabase or develop with it.
+  art: inside
+- tag: studio-v1.0.0
+  date: '2026-12-23'
+  title: Studio, on its own
+  summary: The place where you look after a project. The first release with a version of its own.
+  art: studio
+  items:
+  - Can be served by Pawabase Cloud under your organization and project.
+- tag: gateway-v1.0.0
+  date: '2026-12-23'
+  title: The gateway, on its own
+  summary: The one door in front of every service. The first release with a version of its own.
+  art: rules
+  items:
+  - Holds a request for a few seconds while a service is being replaced.
+- tag: logs-v1.0.0
+  date: '2026-12-23'
+  title: Logs, on their own
+  summary: Requests and log lines in one place. The first release with a version of its own.
+  art: found
+  items:
+  - Built for amd64 and arm64.
+- tag: control-v1.0.0
+  date: '2026-12-23'
+  title: Control, on its own
+  summary: The settings, secrets and health of a project. The first release with a version of its own.
+  art: layers
+  items:
+  - Built for amd64 and arm64.
+- tag: flowrun-v1.0.0
+  date: '2026-12-23'
+  title: Flows, on their own
+  summary: Work that runs on an event, a schedule or a request. The first release with a version of its own.
+  art: work
+  items:
+  - Later replaced by Functions.
+- tag: realtime-v1.0.0
+  date: '2026-12-23'
+  title: Realtime, on its own
+  summary: Live updates as one service. The first release with a version of its own.
+  art: live
+  items:
+  - Built for amd64 and arm64.
+- tag: idhub-v1.0.0
+  date: '2026-12-23'
+  title: Sign-in, on its own
+  summary: Accounts, passwords and sessions as one service. The first release with a version of its own.
+  art: sign-in
+  items:
+  - Answers at `/auth/v1`.
+  - Built for amd64 and arm64.
+- tag: deploy-v1.0.0
+  date: '2026-12-23'
+  title: Servers that update in turns
+  summary: The files and scripts that run Pawabase on a server.
+  art: updates
+  items:
+  - A second copy starts and must be healthy before the old one stops.
+  - An update that fails is put back.
+  - Each service can move to a new version without the rest.
+- tag: storage_api-v1.0.0
+  date: '2026-12-23'
+  title: Files, on its own
+  summary: Uploads, downloads and image sizes as one service. The first release with a version of its own.
+  art: files
+  items:
+  - Answers at `/storage/v1`.
+  - Keeps files on a local disk by default. S3 is optional.
+- tag: tablo-v1.0.0
+  date: '2026-12-23'
+  title: The Data API, on its own
+  summary: 'Tables over HTTP: lists, filters, pages and rules for who may see what. The first release with a version of its own.'
+  art: data
+  items:
+  - Reads and writes your tables at `/rest/v1`.
+  - Built for amd64 and arm64.
