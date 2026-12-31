@@ -123,11 +123,13 @@ async function publish(name) {
   const all = index(), list = pick(all, name), missing = [];
   await each(list.flatMap(picturesOf), async (f) => { if (!(await answers(absolute(`/${f}`), "image/"))) missing.push(f); });
   if (missing.length) stop(`Not on ${absolute("/")} yet, so nothing was published:\n${missing.map((f) => `  ${f}`).join("\n")}`);
+  // Pawabase Cloud starts new projects on the release GitHub calls the latest, so an edit must never move that mark
+  const latest = execFileSync("gh", ["api", `repos/${REPO}/releases/latest`, "-q", ".tag_name"], { encoding: "utf8" }).trim();
   const work = mkdtempSync(join(tmpdir(), "pb-notes-")), file = join(work, "notes.md");
   try {
     for (const r of list) {
       writeFileSync(file, githubNotes(r, tagBefore(r, all)));
-      execFileSync("gh", ["release", "edit", r.tag, "-R", REPO, "--title", releaseName(r), "--notes-file", file], { stdio: ["ignore", "ignore", "inherit"] });
+      execFileSync("gh", ["release", "edit", r.tag, "-R", REPO, "--title", releaseName(r), "--notes-file", file, ...(r.tag === latest ? [] : ["--latest=false"])], { stdio: ["ignore", "ignore", "inherit"] });
       console.log(`${r.tag}  ${releaseName(r)}`);
     }
   } finally { rmSync(work, { recursive: true, force: true }); }
