@@ -20,8 +20,8 @@ import { esc, ROOT } from "./lib.mjs";
 import { buildShortSkill, buildSkill } from "../skill/bundle.mjs";
 import blog from "../../src/content/blog.json" with { type: "json" };
 import { cardPng } from "../blog/og.mjs";
-import { readReleases } from "../releases/collect.mjs";
-import { githubNotes, tagBefore } from "../releases/github.mjs";
+import notes from "../../src/content/release-names.json" with { type: "json" };
+import { REPO } from "../../src/lib/release-notes.ts";
 import { articleHtml, jsonFeed, rss } from "../blog/feeds.mjs";
 
 
@@ -103,6 +103,22 @@ const modified = (file) => {
     return null;
   }
 };
+
+// ── the releases' share cards ─────────────────────────────────────────────
+// They are files of the releases on GitHub, which hands them out as downloads; link previews want a picture from the site itself.
+
+await Promise.all(notes.releases.filter((r) => r.share).map(async (r) => {
+  const card = `/og/releases/${r.version}.jpg`;
+  for (const url of [r.share, r.share, absolute(card)]) {
+    const answer = await fetch(url, { signal: AbortSignal.timeout(20_000) }).catch(() => undefined);
+    const bytes = answer?.ok && Buffer.from(await answer.arrayBuffer().catch(() => []));
+    if (!bytes || bytes[0] !== 0xff || bytes[1] !== 0xd8) continue;
+    mkdirSync(`${DIST}/og/releases`, { recursive: true });
+    writeFileSync(`${DIST}${card}`, bytes);
+    return;
+  }
+  problems.push(`/changelog/${r.version}: its share card could not be fetched from ${r.share}`);
+}));
 
 // ── the blog's share cards, one per post ──────────────────────────────────
 
@@ -249,10 +265,9 @@ const feed = { posts: blog.posts, authors: blog.authors, site: SITE_URL, html: a
 write(`${DIST}/blog/rss.xml`, rss(feed));
 write(`${DIST}/blog/feed.json`, jsonFeed(feed));
 
-// ── the release notes as GitHub shows them; Pawabase's release workflow takes them from here ──
+// ── what the pages know about the releases, for a build on a day GitHub does not answer ──
 
-const notes = readReleases();
-for (const r of notes.releases) write(`${DIST}/releases/${r.tag}.md`, githubNotes(r, tagBefore(r, notes)));
+copyFileSync(`${ROOT}/src/content/releases.json`, `${DIST}/releases.json`);
 
 const planTable = `| | ${PLANS.map((p) => p.name).join(" | ")} |
 | --- | ${PLANS.map(() => "---").join(" | ")} |
@@ -291,9 +306,6 @@ write(
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/releases/*
-  Cache-Control: public, max-age=86400
-
 /og/*
   Cache-Control: public, max-age=86400
 
@@ -316,8 +328,8 @@ write(
 `,
 );
 
-// Pages that are gone, and where what they were about is now.
-write(`${DIST}/_redirects`, "/products/flows /products/functions 301\n/products/releases / 301\n");
+// Pages that are gone, and where what they were about is now. The pictures of releases were here before they were on GitHub.
+write(`${DIST}/_redirects`, `/products/flows /products/functions 301\n/products/releases / 301\n/releases/:tag/:file https://github.com/${REPO}/releases/download/:tag/:file 302\n`);
 
 // ── SKILL.md: the Pawabase skill for coding agents, built from skill/ on every build ──
 try {

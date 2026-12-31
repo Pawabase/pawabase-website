@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 
 import { Grain } from "@/components/dev/BentoArt";
-import type { Block, Given } from "@/lib/releases";
+import type { Block, Shown } from "@/lib/releases";
 
 import { ART } from "./art";
 
@@ -27,12 +27,13 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-/** A release's picture on its ground. It stands still: the same picture is on GitHub. */
-export function Picture({ art, given, className = "" }: { art: string; given: Given; className?: string }) {
-  const Art = ART[art];
+/** A release's picture on its ground: drawn here when it is one of ours, so it takes the page's colours, or else the one on GitHub. */
+export function Picture({ shown, className = "" }: { shown: Shown; className?: string }) {
+  const Art = ART[shown.art ?? ""] ?? (shown.src ? undefined : ART.version);
+  if (!Art) return <img src={shown.src} alt={shown.alt} loading="lazy" className={`block w-full rounded-[10px] object-cover [background:var(--art)] ${className}`} />;
   return (
     <div className={`rl-still relative overflow-hidden rounded-[10px] [background:var(--art)] ${className}`}>
-      <div className="absolute inset-x-[4%] inset-y-[5%]"><Art {...given} /></div>
+      <div className="absolute inset-x-[4%] inset-y-[5%]"><Art {...shown.given} /></div>
       <Grain soft />
     </div>
   );

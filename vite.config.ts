@@ -16,8 +16,6 @@ import { buildShortSkill, buildSkill } from "./scripts/skill/bundle.mjs";
 // @ts-expect-error: a plain ES module without types
 import { CONTENT, writeIndex } from "./scripts/blog/collect.mjs";
 // @ts-expect-error: a plain ES module without types
-import { CONTENT as RELEASES, writeReleases } from "./scripts/releases/collect.mjs";
-// @ts-expect-error: a plain ES module without types
 import remarkBlog from "./scripts/blog/remark-blog.mjs";
 
 /** Serve /SKILL.md in development too, rebuilt from skill/ on every request. (The build writes it in the post-build step.) */
@@ -66,32 +64,6 @@ const blogIndex = (): Plugin => {
   };
 };
 
-/** The release notes' index (src/content/releases.json), rebuilt from content/releases in the same way. */
-const releaseIndex = (): Plugin => {
-  let dev = false;
-  const run = () => {
-    const problems: string[] = writeReleases();
-    if (!problems.length) return;
-    const text = `releases: ${problems.length} problem(s)\n${problems.map((p) => `  - ${p}`).join("\n")}`;
-    if (dev) console.warn(text);
-    else throw new Error(text);
-  };
-  return {
-    name: "pawabase-release-index",
-    configResolved(config) {
-      dev = config.command === "serve";
-    },
-    buildStart: run,
-    configureServer(server) {
-      server.watcher.add(RELEASES);
-      const changed = (file: string) => {
-        if (file.startsWith(RELEASES)) run();
-      };
-      server.watcher.on("add", changed).on("change", changed).on("unlink", changed);
-    },
-  };
-};
-
 /** Image presets for posts: ?blog is a responsive picture (AVIF, WebP and JPEG at four widths), ?lqip a tiny blurred placeholder inlined in the page. */
 const blogImages = () =>
   imagetools({
@@ -104,7 +76,7 @@ const blogImages = () =>
 
 export default defineConfig({
   plugins: [
-    blogIndex(), releaseIndex(),
+    blogIndex(),
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     {
       enforce: "pre",

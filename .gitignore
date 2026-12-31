@@ -7,3 +7,9 @@ dist
 .tanstack/
 brag-output/
 dist-ssr
+
+# from GitHub, on every build (scripts/releases/collect.mjs)
+src/content/releases.json
+src/content/release-names.json
+# release notes being written (scripts/releases)
+drafts/
