@@ -1,6 +1,61 @@
 {
-  "posts": [],
-  "authors": {},
-  "tags": [],
+  "posts": [
+    {
+      "slug": "introducing-pawabase",
+      "id": "2027/01-01-introducing-pawabase",
+      "title": "Introducing Pawabase: your whole backend, open source",
+      "description": "You build the app, Pawabase is everything else. Sign-in, data, files, live updates and more, ready on day one. Fast, open source, and from $10 a month.",
+      "date": "2027-01-01",
+      "updated": null,
+      "authors": [
+        "team"
+      ],
+      "tags": [
+        "Pawabase",
+        "Open source",
+        "Backend"
+      ],
+      "category": "Announcement",
+      "cover": "./assets/cover.png",
+      "coverAlt": "Someone with a laptop on the small tip of an iceberg under a full moon, and the huge part under the water carrying the Pawabase mark",
+      "featured": true,
+      "draft": false,
+      "words": 1039,
+      "readingTime": 5,
+      "source": "content/blog/2027/01-01-introducing-pawabase/index.mdx",
+      "related": []
+    }
+  ],
+  "authors": {
+    "team": {
+      "id": "team",
+      "name": "The Pawabase team",
+      "role": "Building Pawabase",
+      "avatar": "/icon-512.png",
+      "bio": "We build Pawabase, the complete backend for anything you build. We write about what we ship and how it works.",
+      "links": {
+        "x": "https://x.com/getpawabase",
+        "github": "https://github.com/Pawabase",
+        "linkedin": "https://www.linkedin.com/company/pawabase/"
+      }
+    }
+  },
+  "tags": [
+    {
+      "slug": "backend",
+      "name": "Backend",
+      "count": 1
+    },
+    {
+      "slug": "open-source",
+      "name": "Open source",
+      "count": 1
+    },
+    {
+      "slug": "pawabase",
+      "name": "Pawabase",
+      "count": 1
+    }
+  ],
   "perPage": 9
 }
