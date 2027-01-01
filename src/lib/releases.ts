@@ -47,7 +47,7 @@ export const releaseNamed = async (version: string): Promise<Release | undefined
 export const introOf = (r: Release) => r.sections.find((s) => !s.heading)?.blocks ?? [];
 export const featuresOf = (r: Release): Section[] => r.sections.filter((s) => s.heading && s.picture);
 export const restOf = (r: Release) => r.sections.filter((s) => s.heading && !s.picture);
-/** A release made to try something, or with a line or two in it: shown small. */
+/** A release made to try something, or with a line or two in it: a low block in the changelog's picture. */
 export const isSmall = (r: Release) => r.cover.art === "version" && r.sections.filter((s) => s.heading).length < 2;
 
 export const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
