@@ -182,8 +182,8 @@ function Nav() {
   );
 }
 
-/** The page frame. `cta` adds the shared call to start above the footer. */
-export function Shell({ children, cta = true, title, description }: { children: ReactNode; cta?: boolean; title?: string; description?: string }) {
+/** The page frame. `cta` adds the shared call to start above the footer. `rails` are the column's side lines: off where a page is only text. */
+export function Shell({ children, cta = true, rails = true, title, description }: { children: ReactNode; cta?: boolean; rails?: boolean; title?: string; description?: string }) {
   usePageMeta(title ?? "Pawabase", description ?? "The open source backend you don't have to build.");
   const [theme, setThemeState] = useState<Theme>("dark");
   useEffect(() => { try { if (localStorage.getItem("pawabase.look") === "light") setThemeState("light"); } catch { /* no storage */ } }, []);
@@ -202,10 +202,10 @@ export function Shell({ children, cta = true, title, description }: { children: 
   return (
     <div data-theme={theme} style={theme === "dark" ? DARK : LIGHT}
       className="relative min-h-screen overflow-x-clip bg-(--page) font-['Timeless_Sans',system-ui,sans-serif] font-normal text-(--text) antialiased transition-colors duration-500 [font-optical-sizing:auto] motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[72px] z-0" aria-hidden="true">
+      {rails && <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[72px] z-0" aria-hidden="true">
         <span className="absolute inset-y-0 left-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
         <span className="absolute inset-y-0 right-[max(16px,calc(50%-660px))] w-px bg-(--line)" />
-      </div>
+      </div>}
       <Nav />
       {children}
       {cta && <Cta />}

@@ -21,7 +21,7 @@ export function BlogPost({ post, loaded }: { post: Post; loaded: Loaded }) {
   const { Content, toc, cover } = loaded;
   const related = relatedTo(post);
   return (
-    <SitePage title={post.title} description={post.description}>
+    <SitePage title={post.title} description={post.description} rails={false}>
       <section className="bp-layout relative z-[1] mx-auto w-[1320px] max-w-[calc(100%-32px)] pt-20" data-plain="" aria-label={post.title}>
         <div className="bp-post-head">
           <a href="/blog" className="bp-back"><Icon name="arrowRight" size={14} /> Blog</a>

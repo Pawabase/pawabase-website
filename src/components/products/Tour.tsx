@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight2 } from "iconsax-react";
 
+import { HeroGround } from "@/components/site/HeroFloor";
 import { DOCS, SIGN_UP } from "@/lib/links";
 
 /*
@@ -111,11 +112,11 @@ export function Tour({ name, title, rest, docs, chapters }: { name: string; titl
     return () => io.disconnect();
   }, []);
   return (
-    <section className="relative z-[1] border-b border-(--line)">
-      <div className="relative mx-auto w-[1320px] max-w-[calc(100%-32px)]">
-        <div className="px-10 pb-20 pt-24 max-lg:px-6 max-lg:pt-16">
+    <>
+      <HeroGround name={name}>
+        <div className="mx-auto w-[1320px] max-w-[calc(100%-32px)] px-10 pb-20 pt-24 max-lg:px-6 max-lg:pt-16">
           <span className="text-[13px] font-normal" style={{ color: INK }}>{name}</span>
-          <h1 className="m-0 mt-5 max-w-[960px] text-[30px] font-[350] leading-[1.18] tracking-[-0.035em] max-lg:text-[24px]" style={{ color: INK }}>
+          <h1 id="page-title" className="m-0 mt-5 max-w-[960px] text-[30px] font-[350] leading-[1.18] tracking-[-0.035em] max-lg:text-[24px]" style={{ color: INK }}>
             {title}<br /><span style={{ color: SOFT }}>{rest}</span>
           </h1>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -123,7 +124,9 @@ export function Tour({ name, title, rest, docs, chapters }: { name: string; titl
             <a href={link} className="inline-flex h-10 items-center rounded-[6px] border border-(--line) px-4 text-[13px] text-(--ink) no-underline">Read the docs</a>
           </div>
         </div>
-        <div className="grid grid-cols-[240px_1fr] border-t border-(--line) max-lg:grid-cols-1">
+      </HeroGround>
+      <section className="relative z-[1] border-b border-(--line)">
+        <div className="relative mx-auto grid w-[1320px] max-w-[calc(100%-32px)] grid-cols-[240px_1fr] max-lg:grid-cols-1">
           <nav aria-label={name} className="sticky top-14 self-start border-x border-(--line) pt-16 max-lg:hidden" style={{ height: "calc(100vh - 56px)" }}>
             <ol className="relative m-0 list-none p-0">
               <span className="absolute -left-px w-px transition-[top] duration-700 ease-[cubic-bezier(.22,1,.36,1)]" style={{ top: active * 32 + 4, height: 24, background: "var(--ink)" }} />
@@ -141,7 +144,7 @@ export function Tour({ name, title, rest, docs, chapters }: { name: string; titl
           </nav>
           <div>{chapters.map((c, i) => <ChapterView key={c.nav} c={c} i={i} setRef={setRef} />)}</div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

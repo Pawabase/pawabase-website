@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import { ArrowDown2, TickCircle } from "iconsax-react";
 import { QUESTIONS } from "@/seo/pricingFaq";
+import { HeroGround } from "@/components/site/HeroFloor";
 
 import { Shell } from "@/components/dev/Shell";
 import { CurrencyPicker } from "@/components/pricing/CurrencyPicker";
@@ -49,15 +50,17 @@ function Choice<T extends string>({ label, options, value, onChange }: { label: 
 
 function Hero({ yearly, setYearly }: { yearly: boolean; setYearly: (next: boolean) => void }) {
   return (
-    <Band className="flex flex-col items-center px-[56px] pb-16 pt-24 text-center max-lg:px-6 max-lg:pt-14">
-      <h1 className="m-0 max-w-[820px] text-balance text-[45px] font-[350] leading-[1.04] tracking-[-0.03em] text-(--ink) max-lg:text-[30px]">Run it yourself for free. Or let us run it.</h1>
+    <HeroGround name="Pricing" sides>
+      <div className="mx-auto flex w-[1320px] max-w-[calc(100%-32px)] flex-col items-center px-[56px] pb-16 pt-24 text-center max-lg:px-6 max-lg:pt-14">
+      <h1 id="page-title" className="m-0 max-w-[820px] text-balance text-[45px] font-[350] leading-[1.04] tracking-[-0.03em] text-(--ink) max-lg:text-[30px]">Run it yourself for free. Or let us run it.</h1>
       <p className="m-0 mt-5 max-w-[540px] text-balance text-[15px] leading-[1.5] text-(--soft)">Every plan comes with credit for servers, so your first project is already paid for.</p>
       <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
         <Choice label="How often you pay" value={yearly ? "year" : "month"} onChange={(next) => setYearly(next === "year")}
           options={[["month", "Monthly"], ["year", <>Yearly <span>2 months free</span></>]]} />
         <CurrencyPicker />
       </div>
-    </Band>
+      </div>
+    </HeroGround>
   );
 }
 

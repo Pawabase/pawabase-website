@@ -103,7 +103,7 @@ export function Changelog() {
   const { releases, parts } = useReleases();
   return (
     <SitePage title="Changelog" description="Every release of Pawabase, newest first.">
-      <section className="relative overflow-hidden border-b border-(--line)" aria-labelledby="page-title">
+      <section className="relative z-[1] overflow-hidden border-b border-(--line) bg-(--page)" aria-labelledby="page-title">
         <div className={`${WRAP} grid min-h-[520px] grid-cols-[380px_minmax(0,1fr)] items-center max-lg:min-h-0 max-lg:grid-cols-1 max-lg:py-12`}>
           <div className="relative z-[1]">
             <h1 id="page-title" className="m-0 text-[46px] font-medium leading-[1.05] tracking-[-0.032em] text-(--ink) max-lg:text-[32px]">What's new in Pawabase</h1>

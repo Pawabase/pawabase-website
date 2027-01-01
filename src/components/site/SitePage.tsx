@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
 
 import { Shell } from "@/components/dev/Shell";
+import { HeroGround } from "./HeroFloor";
 
 /*
  * The frame for every page that isn't the home page or a product page: the shared shell (theme, rails, nav, footer), a headline
  * block in the same manner as the product pages, and bands of content with a line across the window under each. Flat: no shadows.
  */
 
-export function SitePage({ title, description, closing = true, children }: { title: string; description: string; closing?: boolean; children: ReactNode }) {
-  return <Shell title={`${title} | Pawabase`} description={description} cta={closing}>{children}</Shell>;
+export function SitePage({ title, description, closing = true, rails = true, children }: { title: string; description: string; closing?: boolean; rails?: boolean; children: ReactNode }) {
+  return <Shell title={`${title} | Pawabase`} description={description} cta={closing} rails={rails}>{children}</Shell>;
 }
 
 /** A page's opening: a two-part headline (the second part quiet), a line, actions, and an optional picture under them. */
 export function PageHero({ title, quiet, line, note, label, compact = false, picture, children }: { title: string; quiet?: string; line?: string; note?: string; label?: string; compact?: boolean; picture?: ReactNode; children?: ReactNode }) {
   return (
-    <section className="relative z-[1] border-b border-(--line)" aria-labelledby="page-title">
+    <HeroGround name={title}>
       <div className={`relative mx-auto w-[1320px] max-w-[calc(100%-32px)] px-[56px] max-lg:px-6 ${compact ? "pb-16 pt-24" : "pb-20 pt-28"} max-lg:pt-16`}>
         {label && <span className="text-[13px] text-(--ink)">{label}</span>}
         <h1 id="page-title" className={`m-0 ${label ? "mt-5" : ""} max-w-[900px] text-[42px] font-medium leading-[1.06] tracking-[-0.025em] text-(--ink) max-lg:text-[28px]`}>
@@ -25,7 +26,7 @@ export function PageHero({ title, quiet, line, note, label, compact = false, pic
         {children && <div className="mt-10 flex flex-wrap items-center gap-3">{children}</div>}
         {picture && <div className="mt-14">{picture}</div>}
       </div>
-    </section>
+    </HeroGround>
   );
 }
 
