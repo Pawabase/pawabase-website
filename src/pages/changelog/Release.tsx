@@ -18,7 +18,7 @@ export function ReleasePage({ release }: { release: Release }) {
   const core = major > 2 || (major === 2 && minor >= 2);
   const listed = [...sections.map((s) => s.heading!), "Get it"];
   return (
-    <SitePage title={`Pawabase ${r.version}`} description={r.summary}>
+    <SitePage title={`Pawabase ${r.version}`} description={r.summary} rails={false}>
       <div className={`${WRAP} grid grid-cols-[200px_minmax(0,1fr)] gap-x-14 pb-24 pt-20 max-lg:grid-cols-1 max-lg:pt-12`}>
         <aside className="max-lg:hidden">
           <nav className="sticky top-24" aria-label="On this page">

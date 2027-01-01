@@ -4,6 +4,7 @@ import { Activity, ArrowRight2, Code1, Data, FolderOpen, Hierarchy, Profile2User
 import { GithubMark, useStars } from "@/components/dev/GithubStars";
 import { Shell } from "@/components/dev/Shell";
 import { Terminal } from "@/components/dev/Terminal";
+import { HeroGround } from "@/components/site/HeroFloor";
 import { SOURCE } from "@/lib/links";
 
 /*
@@ -67,16 +68,18 @@ export default function OpenSourcePage() {
   const stars = useStars();
   return (
     <Shell title="Open Source Backend You Can Host Yourself | Pawabase" description="Pawabase is open source under the MIT license. Every feature is in the free version, and it runs as one program and one Postgres on your own server.">
-      <Band className="px-10 pb-20 pt-28 max-lg:!px-6 max-lg:pt-16">
+      <HeroGround name="Open source">
+        <div className="mx-auto w-[1320px] max-w-[calc(100%-32px)] px-10 pb-20 pt-28 max-lg:px-6 max-lg:pt-16">
         <span className="text-[13px] text-(--ink)">Open source</span>
-        <h1 className="m-0 mt-5 max-w-[900px] text-[30px] font-[350] leading-[1.18] tracking-[-0.035em] text-(--ink) max-lg:text-[24px]">
+        <h1 id="page-title" className="m-0 mt-5 max-w-[900px] text-[30px] font-[350] leading-[1.18] tracking-[-0.035em] text-(--ink) max-lg:text-[24px]">
           Free to run, free to change.<br /><span className="text-(--soft)">All of Pawabase, MIT licensed.</span>
         </h1>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href={SOURCE} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[6px] bg-(--key) px-4 text-[13px] text-(--key-ink) no-underline"><GithubMark className="size-4" />Star on GitHub{stars && <span className="tabular-nums opacity-60">{stars}</span>}</a>
           <a href={`${SOURCE}/blob/main/LICENSE`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center rounded-[6px] border border-(--line) px-4 text-[13px] text-(--ink) no-underline">Read the license</a>
         </div>
-      </Band>
+        </div>
+      </HeroGround>
 
       <Band className="grid grid-cols-[1fr_1.35fr] items-center gap-14 px-10 py-20 max-lg:grid-cols-1 max-lg:gap-8 max-lg:!px-6 max-lg:py-14">
         <div><Heading title="Yours in five minutes." line="You only need Docker. Three commands, and Studio is waiting for you to sign in." /></div>

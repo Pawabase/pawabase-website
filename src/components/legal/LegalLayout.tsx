@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { HeroGround } from "@/components/site/HeroFloor";
 import { SitePage } from "@/components/site/SitePage";
 import { Link } from "@tanstack/react-router";
 
@@ -29,14 +30,14 @@ export function LegalShell({
 }) {
   return (
     <SitePage title={title} description={description} closing={false}>
-      <section className="relative z-[1] border-b border-(--line)" aria-labelledby="page-title">
+      <HeroGround name={title}>
         <div className="relative mx-auto w-[1320px] max-w-[calc(100%-32px)] px-[56px] pb-16 pt-28 max-lg:px-6 max-lg:pt-16">
           <span className="text-[15px] text-(--ink)">Legal</span>
           <h1 id="page-title" className="m-0 mt-5 text-[48px] font-medium leading-[1.06] tracking-[-0.025em] text-(--ink) max-lg:text-[34px]">{title}</h1>
           <p className="m-0 mt-5 max-w-[640px] text-[17px] leading-[1.55] text-(--soft)">{description}</p>
           {lastUpdated && <p className="m-0 mt-4 font-['JetBrains_Mono',ui-monospace,monospace] text-[12px] text-(--faint)">Last updated {lastUpdated}</p>}
         </div>
-      </section>
+      </HeroGround>
       <section className="relative z-[1] border-b border-(--line)" aria-label={title}>
         <div className="relative mx-auto grid w-[1320px] max-w-[calc(100%-32px)] grid-cols-[320px_1fr] max-lg:grid-cols-1">
           <aside className="sticky top-14 self-start border-r border-(--line) bg-(--sunk) pt-16 max-lg:static max-lg:border-b max-lg:border-r-0 max-lg:py-6" style={{ minHeight: "calc(100vh - 56px)" }}>

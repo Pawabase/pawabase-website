@@ -1,6 +1,80 @@
 {
  "releases": [
   {
+   "version": "2.9.1",
+   "tag": "2.9.1",
+   "date": "2027-01-01",
+   "title": "What's new in 2.9.1",
+   "summary": "Studio says when a project's server is billed by the month, as it is in Nigeria on Pawabase Cloud.",
+   "cover": {
+    "alt": "Pawabase 2.9.1",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.9.1/cover.webp",
+    "art": "version",
+    "given": {
+     "to": "2.9.1"
+    }
+   },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.9.1/share.jpg",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Studio says when a project's server is billed by the month, as it is in Nigeria on Pawabase Cloud."
+      }
+     ]
+    },
+    {
+     "heading": "Changed",
+     "blocks": [
+      {
+       "list": [
+        "Settings → Compute says that pausing does not pause a monthly bill, and what a bigger size costs now."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.9.0",
+   "tag": "2.9.0",
+   "date": "2027-01-01",
+   "title": "What's new in 2.9.0",
+   "summary": "Deploy from GitHub: connect a repository to a project in Pawabase Cloud, and every push brings its functions and its database up to date.",
+   "cover": {
+    "alt": "Pawabase 2.9.0",
+    "src": "https://github.com/Pawabase/pawabase/releases/download/2.9.0/cover.webp",
+    "art": "version",
+    "given": {
+     "to": "2.9.0"
+    }
+   },
+   "share": "https://github.com/Pawabase/pawabase/releases/download/2.9.0/share.jpg",
+   "sections": [
+    {
+     "blocks": [
+      {
+       "text": "Deploy from GitHub: connect a repository to a project in Pawabase Cloud, and every push brings its functions and its database up to date."
+      }
+     ]
+    },
+    {
+     "heading": "Added",
+     "blocks": [
+      {
+       "list": [
+        "**Deployments** in Studio, for projects in Pawabase Cloud. It lists every push with its steps, says what each one changed and why one failed, and can deploy now, approve, cancel, or go back to an earlier one.",
+        "The settings of a connected repository: its branch and folder, and whether to deploy every push, check pull requests, wait for approval, or replace changes made in Studio."
+       ]
+      },
+      {
+       "text": "On your own server, deploy with the CLI or over HTTP as before."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "version": "2.8.0",
    "tag": "2.8.0",
    "date": "2026-12-31",
