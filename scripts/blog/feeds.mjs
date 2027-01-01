@@ -11,6 +11,7 @@ export function articleHtml(page, site) {
   return match[1]
     .replace(/<p class="bp-end"[\s\S]*?<\/p>/, "")
     .replace(/<button[^>]*class="bp-copy[^"]*"[^>]*>[\s\S]*?<\/button>/g, "")
+    .replace(/<figure class="bp-figure dg">[\s\S]*?<canvas[^>]*aria-label="([^"]*)"[\s\S]*?<\/figure>/g, "<p><em>Diagram, moving on the site: $1</em></p>")
     .replace(/<dialog[\s\S]*?<\/dialog>/g, "")
     .replace(/<a class="bp-anchor"[\s\S]*?<\/a>/g, "")
     .replace(/\s(src|href|srcSet|srcset)="\/(?!\/)/g, (_m, attr) => ` ${attr}="${site}/`)

@@ -6,7 +6,7 @@ the previous cloud-dark.svg, kept in cloud-glyphs.svgfrag (font units), scaled t
 
     python3 scripts/brand/build.py public/brand --kit ../pawabase-brand-kit
     python3 scripts/brand/build.py public/brand --kit ../pawabase-brand-kit --loader   # also print the Cloud loader's dot maps
-    cp public/brand/favicon.svg public/favicon.svg && npm run seo:images && node scripts/email-assets.mjs && node scripts/blog/art.mjs
+    cp public/brand/favicon.svg public/favicon.svg && npm run seo:images && node scripts/email-assets.mjs
 
 Then copy the same files to pawabase-cloud/web/public/brand (and its favicon.svg), and the mono lockups to the docs' logo/ folder.
 """

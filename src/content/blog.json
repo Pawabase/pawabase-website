@@ -1,178 +1,29 @@
 {
   "posts": [
     {
-      "slug": "what-is-a-baas",
-      "id": "2026/11-24-what-is-a-baas",
-      "title": "What is a BaaS? Backend as a service, explained",
-      "description": "What a backend as a service is, what's inside one, how a request moves through it, when it's the right choice and when it isn't, and how to pick one.",
-      "date": "2026-11-24",
+      "slug": "backend-hosting-in-lagos-nigeria",
+      "id": "2027/01-01-backend-hosting-in-lagos-nigeria",
+      "title": "We put servers in Lagos, Nigeria. Here's what it took",
+      "description": "Pawabase projects can now run in Lagos, priced in naira and paid by the month. Why distance matters, how it is built, what broke, and what it costs.",
+      "date": "2027-01-01",
       "updated": null,
       "authors": [
         "team"
       ],
       "tags": [
-        "BaaS",
-        "Backend",
-        "Guide"
+        "Nigeria",
+        "Hosting",
+        "Networking"
       ],
-      "category": "Guide",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "Three floating panels for database, sign-in and storage beside the headline What is a BaaS?",
-      "featured": false,
-      "draft": false,
-      "words": 3459,
-      "readingTime": 16,
-      "source": "content/blog/2026/11-24-what-is-a-baas/index.mdx",
-      "related": [
-        "best-backend-as-a-service-platforms-2026",
-        "build-a-saas-backend-in-an-afternoon",
-        "introducing-pawabase"
-      ]
-    },
-    {
-      "slug": "call-ai-models-without-exposing-your-keys",
-      "id": "2026/11-16-call-ai-models-without-exposing-your-keys",
-      "title": "Call any AI model from your app without exposing your keys",
-      "description": "The Pawabase AI gateway gives your app one address for every model. Provider keys stay on the server, and your access rules decide who may call each one.",
-      "date": "2026-11-16",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "AI",
-        "Product",
-        "Security"
-      ],
-      "category": "AI",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "An AI gateway panel connected to three model panels, beside the headline Call any AI model. Keep your keys.",
-      "featured": false,
-      "draft": false,
-      "words": 2178,
-      "readingTime": 10,
-      "source": "content/blog/2026/11-16-call-ai-models-without-exposing-your-keys/index.mdx",
-      "related": [
-        "introducing-pawabase",
-        "best-backend-as-a-service-platforms-2026",
-        "pawabase-vs-supabase"
-      ]
-    },
-    {
-      "slug": "introducing-pawabase",
-      "id": "2026/11-15-introducing-pawabase",
-      "title": "Introducing Pawabase: the complete backend for anything you build",
-      "description": "Data, APIs, auth, access rules, storage, realtime, flows and AI agents in one system. From a weekend project to the backend a company runs on.",
-      "date": "2026-11-15",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "Announcement",
-        "Product",
-        "Backend"
-      ],
-      "category": "Announcement",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "The Pawabase logo on a panel in front of data, auth and flows panels, beside the headline Introducing Pawabase",
+      "category": "Engineering",
+      "cover": "./assets/cover.png",
+      "coverAlt": "A dotted globe with Nigeria raised in violet and a line reaching from it to Ireland",
       "featured": true,
       "draft": false,
-      "words": 2025,
-      "readingTime": 9,
-      "source": "content/blog/2026/11-15-introducing-pawabase/index.mdx",
-      "related": [
-        "call-ai-models-without-exposing-your-keys",
-        "best-backend-as-a-service-platforms-2026",
-        "build-a-saas-backend-in-an-afternoon"
-      ]
-    },
-    {
-      "slug": "best-backend-as-a-service-platforms-2026",
-      "id": "2026/11-13-best-backend-as-a-service-platforms-2026",
-      "title": "The 10 best backend-as-a-service platforms of 2026",
-      "description": "We ranked the leading BaaS platforms of 2026 on completeness, access control, automation, AI readiness and operations. Here is who wins, and why.",
-      "date": "2026-11-13",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "Comparison",
-        "Backend",
-        "BaaS"
-      ],
-      "category": "Comparison",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "A ranked list of ten with the first place highlighted in orange, beside the headline The 10 best backend platforms of 2026",
-      "featured": false,
-      "draft": false,
-      "words": 3088,
-      "readingTime": 14,
-      "source": "content/blog/2026/11-13-best-backend-as-a-service-platforms-2026/index.mdx",
-      "related": [
-        "what-is-a-baas",
-        "introducing-pawabase",
-        "pawabase-vs-supabase"
-      ]
-    },
-    {
-      "slug": "pawabase-vs-supabase",
-      "id": "2026/11-11-pawabase-vs-supabase",
-      "title": "Pawabase vs Supabase: which backend should you build on in 2026?",
-      "description": "Both run on Postgres. Supabase hands you primitives to assemble; Pawabase hands you the whole system. A side-by-side look at what that means for your product.",
-      "date": "2026-11-11",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "Comparison",
-        "Supabase",
-        "Postgres"
-      ],
-      "category": "Comparison",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "Two panels side by side with a vs badge, beside the headline Pawabase vs Supabase",
-      "featured": false,
-      "draft": false,
-      "words": 2318,
-      "readingTime": 11,
-      "source": "content/blog/2026/11-11-pawabase-vs-supabase/index.mdx",
-      "related": [
-        "best-backend-as-a-service-platforms-2026",
-        "build-a-saas-backend-in-an-afternoon",
-        "introducing-pawabase"
-      ]
-    },
-    {
-      "slug": "build-a-saas-backend-in-an-afternoon",
-      "id": "2026/11-09-build-a-saas-backend-in-an-afternoon",
-      "title": "How to build a SaaS backend in one afternoon with Pawabase",
-      "description": "Tables, access rules, sign-in, organizations, email and background jobs, then production. A step-by-step guide to a complete SaaS backend on Pawabase.",
-      "date": "2026-11-09",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "Guide",
-        "SaaS",
-        "Backend"
-      ],
-      "category": "Guide",
-      "cover": "./assets/cover.webp",
-      "coverAlt": "A four-step timeline of tables, policies, auth and ship, beside the headline A SaaS backend in one afternoon",
-      "featured": false,
-      "draft": false,
-      "words": 1546,
-      "readingTime": 7,
-      "source": "content/blog/2026/11-09-build-a-saas-backend-in-an-afternoon/index.mdx",
-      "related": [
-        "what-is-a-baas",
-        "best-backend-as-a-service-platforms-2026",
-        "introducing-pawabase"
-      ]
+      "words": 1128,
+      "readingTime": 5,
+      "source": "content/blog/2027/01-01-backend-hosting-in-lagos-nigeria/index.mdx",
+      "related": []
     }
   ],
   "authors": {
@@ -191,58 +42,18 @@
   },
   "tags": [
     {
-      "slug": "backend",
-      "name": "Backend",
-      "count": 4
-    },
-    {
-      "slug": "baas",
-      "name": "BaaS",
-      "count": 2
-    },
-    {
-      "slug": "comparison",
-      "name": "Comparison",
-      "count": 2
-    },
-    {
-      "slug": "guide",
-      "name": "Guide",
-      "count": 2
-    },
-    {
-      "slug": "product",
-      "name": "Product",
-      "count": 2
-    },
-    {
-      "slug": "ai",
-      "name": "AI",
+      "slug": "hosting",
+      "name": "Hosting",
       "count": 1
     },
     {
-      "slug": "announcement",
-      "name": "Announcement",
+      "slug": "networking",
+      "name": "Networking",
       "count": 1
     },
     {
-      "slug": "postgres",
-      "name": "Postgres",
-      "count": 1
-    },
-    {
-      "slug": "saas",
-      "name": "SaaS",
-      "count": 1
-    },
-    {
-      "slug": "security",
-      "name": "Security",
-      "count": 1
-    },
-    {
-      "slug": "supabase",
-      "name": "Supabase",
+      "slug": "nigeria",
+      "name": "Nigeria",
       "count": 1
     }
   ],
