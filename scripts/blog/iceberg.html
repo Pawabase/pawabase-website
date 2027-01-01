@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><canvas id="c"></canvas><script>
+// The introduction's picture: an iceberg at night, half under water. The tip is the app people see; the rest is what holds it up.
+const SEAT = [-0.10, 1.10];
+const FRAG = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 size, origin; uniform float shift, zoom, lift;
+float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+vec3 h3(vec3 p){return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))))*43758.5453);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p=p*2.03+7.1;a*=.5;}return s;}
+// one shard: a solid cut by flat planes that face every way, pulled to a point where asked
+float shard(vec3 p,vec3 c,vec3 r,float seed){p=(p-c)/r;float d=-9.;for(int i=0;i<18;i++){float k=float(i)+.5,y=1.-2.*k/18.,a=k*2.39996+seed;vec3 q=vec3(cos(a)*sqrt(1.-y*y),y,sin(a)*sqrt(1.-y*y));q=normalize(q+.55*(h3(vec3(k,seed,seed*1.7))-.5));d=max(d,dot(p,q)-(.72+.26*h1(vec3(seed,k,3.))));}return d*min(r.x,min(r.y,r.z));}
+// noise that is flat inside every tetrahedron of a grid: it breaks a face into smaller flat faces, without seams
+float facet(vec3 p){float sk=(p.x+p.y+p.z)/3.;vec3 i=floor(p+sk);float us=(i.x+i.y+i.z)/6.;vec3 x=p-i+us;vec3 g=step(x.yzx,x.xyz),l=1.-g;vec3 a=min(g,l.zxy),b=max(g,l.zxy);vec3 f=p+sk-i;float hi=max(f.x,max(f.y,f.z)),lo=min(f.x,min(f.y,f.z)),mi=f.x+f.y+f.z-hi-lo;return h1(i)*(1.-hi)+h1(i+a)*(hi-mi)+h1(i+b)*(mi-lo)+h1(i+1.)*lo;}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float map(vec3 p){
+  vec3 q=p; q.x+=.10*sin(p.y*1.3+.6);
+  // the tip: a leaning peak and two lower shoulders
+  float d=shard(q-vec3(.12*(q.y),0,0),vec3(-.12,.02,0),vec3(.62,1.32,.6),17.);
+  d=smin(d,shard(q,vec3(.62,-.1,.1),vec3(.72,.78,.6),21.),.05);
+  d=smin(d,shard(q,vec3(-.85,-.16,.1),vec3(.66,.52,.55),25.),.05);
+  // what is under it: wide at the water, narrowing to a keel
+  d=smin(d,shard(q,vec3(.0,-1.05,0),vec3(2.05,1.15,1.4),2.),.08);
+  d=smin(d,shard(q,vec3(-1.25,-1.15,.15),vec3(1.05,.95,1.),5.),.08);
+  d=smin(d,shard(q,vec3(1.3,-.95,.1),vec3(1.1,.85,1.),8.),.08);
+  d=smin(d,shard(q,vec3(.25,-2.05,.1),vec3(1.5,1.35,1.15),11.),.08);
+  d=smin(d,shard(q,vec3(-.35,-2.75,.05),vec3(.95,1.3,.85),14.),.08);
+  float below=smoothstep(.1,-.4,p.y);
+  d+=(.34*(facet(p*1.35)-.5)+.17*(facet(p*3.1+4.)-.5)+.07*(facet(p*6.7+9.)-.5))*mix(.62,1.,below);
+  d+=.022*(abs(n3(vec3(p.x*7.,p.y*2.2,p.z*7.))-.5)*2.-.5);
+  return d;
+}
+vec3 nor(vec3 p,float e){vec2 k=vec2(1,-1);return normalize(k.xyy*map(p+k.xyy*e)+k.yyx*map(p+k.yyx*e)+k.yxy*map(p+k.yxy*e)+k.xxx*map(p+k.xxx*e));}
+float wave(float x){return .018*sin(x*2.1+.4)+.010*sin(x*5.3+1.)+.005*sin(x*11.7);}
+vec3 scene(vec2 uv){
+  vec3 page=vec3(.031,.035,.039);
+  float w=wave(uv.x); bool under=uv.y<w; vec3 col; float depth=max(0.,w-uv.y);
+  vec3 sky=mix(vec3(.055,.066,.125),page,smoothstep(0.,1.35,uv.y)); sky+=vec3(.075,.085,.20)*exp(-uv.y*3.)*exp(-uv.x*uv.x*.12);
+  
+  vec2 st=floor(uv*95.);float s=h1(vec3(st,4.));vec2 sp=fract(uv*95.)-.5-(h3(vec3(st,2.)).xy-.5)*.6;if(s>.972&&uv.y>.16)sky+=3.2*vec3(.75,.8,1.)*smoothstep(.20,.0,length(sp))*(.25+(s-.972)*34.)*smoothstep(.12,.5,uv.y);
+  vec2 mc=uv-vec2(-.08,1.30);float mr=length(mc),mo=smoothstep(.60,.592,mr);if(mo>0.){float cr=fbm(vec3(mc*3.1+3.,1.));vec3 mn=vec3(.93,.91,1.)*mix(.74,1.,smoothstep(.30,.56,cr+.10))*(1.-.22*smoothstep(.2,.6,mr))*(1.-.30*smoothstep(-.1,.75,mc.x-mc.y*.4));sky=mix(sky,mn,mo);}
+  sky+=vec3(.16,.16,.34)*exp(-max(0.,mr-.6)*2.6)*(1.-mo)*.55;
+  vec3 sea=mix(vec3(.085,.145,.40),vec3(.022,.028,.075),smoothstep(0.,2.6,depth)); sea=mix(sea,page,smoothstep(1.6,4.3,depth));
+  float ray=fbm(vec3((uv.x+uv.y*.32)*1.5,.3,2.))*fbm(vec3((uv.x+uv.y*.26)*4.2,1.,5.)); sea+=vec3(.20,.30,.72)*smoothstep(.16,.48,ray)*exp(-depth*.75)*.85;
+  col=under?sea:sky;
+  // the ice
+  float bend=under?.975:1.; vec3 ro=vec3((uv.x)*bend,uv.y,6.),rd=normalize(vec3(uv.x*.035,uv.y*.03,-1.)); float t=2.6; bool hit=false; vec3 p;
+  for(int i=0;i<190;i++){p=ro+rd*t;float d=map(p);if(d<.0012){hit=true;break;}t+=d*.5;if(t>10.)break;}
+  if(hit){
+    vec3 n=nor(p,.006),soft=nor(p,.16); n=normalize(n+.10*(vec3(fbm(p*16.),fbm(p*16.+4.),fbm(p*16.+8.))-.5));
+    vec3 l=normalize(vec3(-.62,.72,.48)),l2=normalize(vec3(.85,.1,.28)),v=-rd; float df=max(0.,dot(n,l)),d2=max(0.,dot(n,l2)),fr=pow(1.-max(0.,dot(soft,v)),2.6),sp2=pow(max(0.,dot(n,normalize(l+v))),38.);
+    float ao=clamp(map(p+soft*.22)/.22,0.,1.)*.6+.4, thin=clamp(1.+map(p-l*.55)/.55,0.,1.), vein=smoothstep(.44,.5,fbm(vec3(p.x*1.3+p.y*.5,p.y*4.6-p.x*1.3,p.z)*1.25))*smoothstep(.58,.5,fbm(vec3(p.x*1.3+p.y*.5,p.y*4.6-p.x*1.3,p.z)*1.25));
+    if(!under){ vec3 base=mix(vec3(.27,.25,.50),vec3(.97,.95,1.),smoothstep(.05,.85,df)); col=base*(.35+.8*df)*ao+vec3(.36,.27,.78)*d2*.55+vec3(.55,.5,.95)*fr*.35+sp2*.6+vec3(.5,.45,.9)*thin*.16; col+=vec3(.25,.33,.75)*exp(-uv.y*7.)*.35; }
+    else { float fall=exp(-depth*.36); vec3 deep=mix(vec3(.10,.07,.34),vec3(.14,.27,.86),fall),lit=mix(vec3(.30,.26,.80),vec3(.56,.76,1.),fall);
+      col=deep*(.10+.56*ao*ao)+lit*df*(.25+.95*fall)+vec3(.42,.27,.95)*d2*(.34+.1*fall)+vec3(.45,.6,1.)*fr*(.12+.5*fall)+lit*vein*.14+lit*thin*thin*.20+sp2*.28*fall;
+      float ca=pow(1.-abs(fbm(vec3(p.x*3.4,p.y*1.2,p.z*3.4))*2.-1.),11.);col+=vec3(.5,.7,1.)*ca*exp(-depth*1.5)*.5*max(0.,n.y+.35);
+      col=mix(vec3(dot(col,vec3(.3,.5,.2))),col,.86); col*=mix(.98,.62,smoothstep(.3,3.6,depth)); col=mix(col,sea,smoothstep(.4,5.,depth)*.66); }
+  }
+  if(under){ // dust in the water
+    for(int k=0;k<3;k++){float z=18.+float(k)*13.;vec2 g=floor(uv*z),f=fract(uv*z)-.5-(h3(vec3(g,float(k))).xy-.5)*.7;float r=h1(vec3(g,7.+float(k)));if(r>.93)col+=vec3(.5,.65,1.)*smoothstep(.09,.0,length(f))*.22*exp(-depth*.35);}
+    col+=vec3(.16,.26,.62)*exp(-depth*9.)*.8; }
+  // the line where water meets air
+  float e=abs(uv.y-w); col+=vec3(.62,.74,1.)*smoothstep(.011,.0,e)*(.30+.5*exp(-uv.x*uv.x*.35));
+  return col;
+}
+void main(){vec2 f=gl_FragCoord.xy+origin;vec3 c=vec3(0);for(int a=0;a<3;a++)for(int b=0;b<3;b++){vec2 q=(f+(vec2(a,b)+.5)/3.-.5);vec2 uv=(q-.5*size)/size.y*zoom;uv.x-=shift*zoom*size.x/size.y;uv.y-=lift;c+=scene(uv);}
+c/=9.;c=c/(1.+c*.16);c=pow(c,vec3(.92));vec2 g=(f/size-.5)*2.;float ed=smoothstep(1.,.72,abs(g.x))*smoothstep(1.,.80,abs(g.y));c=mix(vec3(.031,.035,.039),c,ed);c+=(h1(vec3(f,1.))-.5)*.012;o=vec4(c,1);}`;
+window.ice = async (w, h, shift, zoom, lift) => {
+  const c = document.getElementById("c"), T = 200; c.width = T; c.height = T;
+  const gl = c.getContext("webgl2", { preserveDrawingBuffer: true }), sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(x); return x; };
+  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, "#version 300 es\nvoid main(){vec2 v=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(v,0,1);}")); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
+  const u = (n) => gl.getUniformLocation(p, n), o = Object.assign(document.createElement("canvas"), { width: w, height: h }), x = o.getContext("2d"); gl.viewport(0, 0, T, T); gl.uniform2f(u("size"), w, h); gl.uniform1f(u("shift"), shift); gl.uniform1f(u("zoom"), zoom); gl.uniform1f(u("lift"), lift);
+  for (let j = 0; j < h; j += T) for (let i = 0; i < w; i += T) { gl.uniform2f(u("origin"), i, h - j - T); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish(); x.drawImage(c, i, j); await new Promise((r) => setTimeout(r)); }
+  // the mark, inside the ice
+  const at = (X, Y) => [(X + shift * zoom * w / h) / zoom * h + w / 2, h / 2 - (Y + lift) / zoom * h], U = h / zoom;
+  const ink = await (async () => { const svg = window.MARK, i = new Image(); i.src = "data:image/svg+xml;base64," + svg; await i.decode(); return i; })();
+  { const [X, Y] = at(0.02, -1.22), d = U * 1.34; x.save(); x.globalCompositeOperation = "soft-light"; x.globalAlpha = 1; x.drawImage(ink, X - d / 2, Y - d / 2, d, d); x.globalCompositeOperation = "source-over"; x.globalAlpha = 0.66; x.drawImage(ink, X - d / 2, Y - d / 2, d, d); x.restore(); }
+  // someone on the tip, with a laptop, late at night
+  { const [X, Y] = at(...SEAT), z = U * 0.46; x.save(); x.translate(X, Y); x.scale(z, z); x.fillStyle = "#0b0a16"; x.strokeStyle = "#0b0a16"; x.lineCap = x.lineJoin = "round";
+    const limb = (width, ...p) => { x.lineWidth = width; x.beginPath(); x.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.stroke(); };
+    limb(0.19, -0.2, -0.10, -0.17, -0.36, -0.08, -0.52); limb(0.13, -0.2, -0.07, 0.16, -0.22, 0.27, 0.10); limb(0.12, -0.18, -0.05, 0.10, -0.15, 0.17, 0.14); limb(0.085, -0.08, -0.50, 0.02, -0.33, 0.19, -0.30); limb(0.07, 0.24, 0.12, 0.33, 0.13);
+    x.beginPath(); x.ellipse(-0.01, -0.73, 0.115, 0.135, 0.15, 0, 7); x.fill(); limb(0.1, -0.06, -0.58, -0.03, -0.66);
+    limb(0.03, 0.08, -0.265, 0.34, -0.265); x.lineWidth = 0.035; x.strokeStyle = "#12101f"; x.beginPath(); x.moveTo(0.34, -0.265); x.lineTo(0.43, -0.50); x.stroke();
+    x.strokeStyle = "#cfe0ff"; x.lineWidth = 0.022; x.beginPath(); x.moveTo(0.318, -0.285); x.lineTo(0.402, -0.49); x.stroke();
+    x.strokeStyle = "rgb(170 200 255 / .85)"; x.lineWidth = 0.022; x.beginPath(); x.ellipse(-0.01, -0.73, 0.112, 0.13, 0.15, -1.0, 0.9); x.stroke(); x.beginPath(); x.moveTo(0.0, -0.53); x.lineTo(0.06, -0.37); x.stroke(); x.restore(); }
+  return o;
+};
+</script>

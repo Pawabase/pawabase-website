@@ -329,7 +329,7 @@ write(
 );
 
 // Pages that are gone, and where what they were about is now. The pictures of releases were here before they were on GitHub.
-const GONE_POSTS = ["build-a-saas-backend-in-an-afternoon", "pawabase-vs-supabase", "best-backend-as-a-service-platforms-2026", "introducing-pawabase", "call-ai-models-without-exposing-your-keys", "what-is-a-baas", "backend-hosting-in-lagos-nigeria"];
+const GONE_POSTS = ["build-a-saas-backend-in-an-afternoon", "pawabase-vs-supabase", "best-backend-as-a-service-platforms-2026", "call-ai-models-without-exposing-your-keys", "what-is-a-baas", "backend-hosting-in-lagos-nigeria"];
 write(`${DIST}/_redirects`, `${GONE_POSTS.map((slug) => `/blog/${slug} /blog 301\n`).join("")}/products/flows /products/functions 301\n/products/releases / 301\n/releases/:tag/:file https://github.com/${REPO}/releases/download/:tag/:file 302\n`);
 
 // ── SKILL.md: the Pawabase skill for coding agents, built from skill/ on every build ──
