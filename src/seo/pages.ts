@@ -1,4 +1,4 @@
-import blog from "../content/blog.json" with { type: "json" };
+import found from "../content/blog.json" with { type: "json" };
 import notes from "../content/release-names.json" with { type: "json" };
 import { clip } from "../lib/release-notes.ts";
 import { absolute } from "./site.ts";
@@ -42,7 +42,9 @@ export type Page = {
 
 // ── the blog's pages, from src/content/blog.json (scripts/blog/collect.mjs) ──
 
-type BlogPost = (typeof blog.posts)[number];
+type BlogPost = { slug: string; title: string; description: string; date: string; updated?: string | null; cover?: string | null; authors: string[]; tags: string[]; category?: string | null; readingTime: number; words: number; source: string };
+/** Typed here, because a file without posts says nothing about what a post is. */
+const blog = found as unknown as { posts: BlogPost[]; tags: { slug: string; name: string; count: number }[]; authors: Record<string, { name: string }>; perPage: number };
 const BLOG_TITLE = "Pawabase Blog | Product updates and engineering notes";
 const BLOG_DESCRIPTION = "Product updates, engineering notes and guides from the people building Pawabase, the complete backend for anything you build.";
 const blogPages = Math.max(1, Math.ceil(Math.max(0, blog.posts.length - 1) / blog.perPage));

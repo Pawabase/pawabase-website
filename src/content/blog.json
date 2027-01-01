@@ -1,61 +1,6 @@
 {
-  "posts": [
-    {
-      "slug": "backend-hosting-in-lagos-nigeria",
-      "id": "2027/01-01-backend-hosting-in-lagos-nigeria",
-      "title": "We put servers in Lagos, Nigeria. Here's what it took",
-      "description": "Pawabase projects can now run in Lagos, priced in naira and paid by the month. Why distance matters, how it is built, what broke, and what it costs.",
-      "date": "2027-01-01",
-      "updated": null,
-      "authors": [
-        "team"
-      ],
-      "tags": [
-        "Nigeria",
-        "Hosting",
-        "Networking"
-      ],
-      "category": "Engineering",
-      "cover": "./assets/cover.png",
-      "coverAlt": "A dotted globe with Nigeria raised in violet and a line reaching from it to Ireland",
-      "featured": true,
-      "draft": false,
-      "words": 1128,
-      "readingTime": 5,
-      "source": "content/blog/2027/01-01-backend-hosting-in-lagos-nigeria/index.mdx",
-      "related": []
-    }
-  ],
-  "authors": {
-    "team": {
-      "id": "team",
-      "name": "The Pawabase team",
-      "role": "Building Pawabase",
-      "avatar": "/icon-512.png",
-      "bio": "We build Pawabase, the complete backend for anything you build. We write about what we ship and how it works.",
-      "links": {
-        "x": "https://x.com/getpawabase",
-        "github": "https://github.com/Pawabase",
-        "linkedin": "https://www.linkedin.com/company/pawabase/"
-      }
-    }
-  },
-  "tags": [
-    {
-      "slug": "hosting",
-      "name": "Hosting",
-      "count": 1
-    },
-    {
-      "slug": "networking",
-      "name": "Networking",
-      "count": 1
-    },
-    {
-      "slug": "nigeria",
-      "name": "Nigeria",
-      "count": 1
-    }
-  ],
+  "posts": [],
+  "authors": {},
+  "tags": [],
   "perPage": 9
 }
